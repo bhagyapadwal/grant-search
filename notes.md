@@ -20,8 +20,8 @@ Start step **1B.1 Load the data** in `plan.md`. Do not start 1B.2 until "Design 
 
 **1A.6 Run it every day.** Finish this before 1B.6. Two checks remain:
 
-- The owner still needs to change the schedule line from their own GitHub account. The live workflow says `17 13 * * *` until then, and `plan.md` says `23 13 * * *`. This difference is expected, so do not edit the line yourself.
-- After that, check the [scheduled runs](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule) and record the first successful one with its link. The next slot is January 1, 2027, at 5:23 a.m. California time, or 5:17 if the line has not changed. If that run is missing too, ask the owner about another way to trigger the job.
+- Owner check: the schedule line was changed to `23 13 * * *` on GitHub on December 31 at 11:47 a.m., under the owner's name (commit `9e318d6`). The owner only needs to confirm it was them. Do not edit the line yourself.
+- Check the [scheduled runs](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule) and record the first successful one with its link. The next slot is January 1, 2027, at 5:23 a.m. California time. If that run is missing too, ask the owner about another way to trigger the job.
 
 At 10:47 a.m. California time on December 31, GitHub still showed no run for the 5:17 a.m. slot. The workflow was active on the default branch `main` with the correct UTC schedule from 9:45 p.m. the prior evening. Both manual runs had finished. The run history and Actions checks on `3c35408` showed no scheduled attempt or job log. The grant collector never started for that slot.
 
@@ -68,7 +68,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Problems and lessons
 
-- The schedule line was last edited by the `codex@localhost` identity. GitHub's documentation says failure emails for scheduled runs go to its last editor, so the owner might not get them. The earlier notification test was a manual run and did not cover this. It is not known whether this also caused the missed run.
+- Until December 31, the schedule line was last edited by the `codex@localhost` identity. GitHub's documentation says failure emails for scheduled runs go to its last editor, so the owner might not get them. The earlier notification test was a manual run and did not cover this. It is not known whether this also caused the missed run.
 - Plain pull with rebase tried to replay the local history again after the merge. Aborted the replay, verified origin/main was already an ancestor and added `--ff-only` to the pull. It succeeded without rewriting local commits.
 - The first pull hit an add/add conflict with GitHub’s initial Python `.gitignore`. Aborted the rebase and merged both histories to preserve the original data commit. Kept both sets of rules with an exception for `src/lib/`, which the Python template would otherwise hide.
 - The sandbox stalled Node's Bash subprocess checks. Stopped that attempt and reran the isolated shell checks with mocked commands and timeouts successfully.
@@ -81,7 +81,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- **1A.6:** change the schedule line to `23 13 * * *` on GitHub from the owner's account, and start the job by hand every day or two until the schedule works. The manual-run notification check passed.
+- **1A.6:** confirm that commit `9e318d6` (the new schedule time) was made from the owner's account. Start the job by hand every day or two until the schedule works. The manual-run notification check passed.
 - **Before 1B.2:** design preferences. See `plan.md`.
 
 ## Parked ideas
@@ -90,7 +90,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
-- **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's approval to start 1B before 1A.6 is finished. Added design preferences, a design check in 1B.2 and the new schedule time to `plan.md`. No code changes.
+- **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's approval to start 1B before 1A.6 is finished. Added design preferences, a design check in 1B.2 and the new schedule time to `plan.md`. Rebased local main onto the schedule change made on GitHub. Nothing pushed.
 - **2026-12-31, Codex:** Traced the missing 1A.6 run to scheduling before job startup. Verified the live workflow, GitHub history and incident timing. No workflow or data changes.
 - **2026-12-30, Codex:** Recorded the owner's confirmation of the failure notification. Only the scheduled run remains for 1A.6.
 - **2026-12-30, Codex:** Pushed main and verified the successful manual run and its data commit. Used the approved temporary credential for the push and workflow tests. Triggered the intentional failure after the owner enabled notifications.
