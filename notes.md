@@ -10,15 +10,16 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 - **Phase:** 1A. Local Git repository on main.
 - **Last finished step:** 1A.2, shared grant format and California dates.
-- **Tests:** `npm run check` passed with 37 tests, no Astro diagnostics and a successful static build (zero pages).
+- **In progress:** 1A.3, federal fetch and conversion. Only the owner check remains.
+- **Tests:** `npm run check` passed with 57 tests, no Astro diagnostics and a successful static build. Live run on 2026-12-30 matched both hitCounts (459 posted, 339 forecasted, 798 converted, 0 failed).
 
 ## Next step
 
-**1A.3 Fetch and convert federal grants.** Start with about 10 real Grants.gov responses in `tests/fixtures/` covering open, forecasted, missing amount and missing deadline. Build and test the converter, add `npm run ingest:dry`, compare live counts with `hitCount` and prepare 5 random listings for the owner check.
+**1A.3 owner check.** Await confirmation of the five records below. Address any discrepancies before marking 1A.3 complete. The owner also requested 1A.4, which has not started.
 
 ## Unfinished work
 
-None.
+The five federal comparisons under “Waiting on owner” are pending.
 
 ## How to run
 
@@ -38,29 +39,42 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
+In the same environment, `npm run ingest:dry` queries Grants.gov and prints counts and five random records without writing grant data. It includes all forecasts before the filtering planned in 1A.5.
+
 ## Decisions
 
 - Use Astro's default static build and empty folder placeholders to keep the layout in Git without starting later steps. The sample test checks the required Node major version.
 - Use a commit-only Codex identity to avoid reading or changing the owner's global Git configuration.
 - Infer both record types from strict Zod schemas so validation and TypeScript stay in sync. Zod was already cached through Astro and is now a direct dependency.
 - Map source labels to unique categories in first-seen order so aliases do not produce duplicate tags. Date helpers accept a clock instant for repeatable tests across California midnight.
+- Keep only the fields used from ten real detail responses in `tests/fixtures/federal/` to exclude response tokens and unrelated data. Use the current status because a posted grant may retain its old forecast.
+- Use four workers and retry failed requests after 1 and 2 seconds. Node 26 runs the TypeScript entry point directly. A local declaration types the approved JavaScript-only html-to-text package.
 
 ## Problems and lessons
 
+- Grants.gov sometimes omits the inactive detail section. Validate only the current one. Fixture tests initially failed on HTML entity decoding and timer mocking. They now check decoded titles and the exact delays requested from Node's promise timers.
+- Three category warnings came from Grants.gov's explanatory “Other” label. All mapped to Other and counted.
 - The read-only sandbox blocked initial writes and npm registry access. Project-scoped writes and an approved registry install worked. npm confirmed the cache and dependency directory are inside `grant`.
 - Both APIs were tested on 2026-12-30 and worked without a key. The field names in `plan.md` come from those live responses.
 - `jq` was not installed on the owner's computer. Use Node or Python to inspect JSON.
 
 ## Waiting on owner
 
-None.
+Please compare the 2026-12-30 random sample with Grants.gov, including the unusual test listing and old forecast. Dates below are opening and deadline. Forecast dates are estimates.
+
+- [PAR-25-211](https://www.grants.gov/search-results-detail/356925) — NIH, Precision Probiotic Therapies, posted grant, 2024-10-31 to 2027-06-02, amount not listed.
+- [PAR-28-030](https://www.grants.gov/search-results-detail/359827) — NIH, ClinGen Genomic Curation Expert Panels, posted grant, 2026-12-03 to 2029-05-25, maximum $175,000.
+- [RFA-RM-28-002](https://www.grants.gov/search-results-detail/363799) — NIH Director's New Innovator Award, forecast grant, 2027-03-15 to 2027-08-19, $475,000 minimum and maximum.
+- [IVV-FT-OPP-11192026112006](https://www.grants.gov/search-results-detail/364292) — IV&V Test Agency, posted grant, 2026-11-19 to 2027-11-19, $1 to $10.
+- [FOR-FD-23-006](https://www.grants.gov/search-results-detail/341723) — FDA OMHHE REACH, forecast cooperative agreement, 2023-01-03 to 2023-03-03, amount not listed.
 
 ## Parked ideas
 
-None.
+- Grants.gov includes IV&V Test Agency listings. Ask the owner about handling these before any exclusion.
 
 ## Session log
 
+- **2026-12-30, Codex:** Implemented the federal dry run and tested ten fixtures. All 798 details converted. Stopped at the 1A.3 owner check.
 - **2026-12-30, Codex:** Completed 1A.2. Added grant and archive validation, category mappings and California date helpers. All 37 tests passed, including winter and summer midnight boundaries.
 - **2026-12-30, Codex:** Set up Git, Astro, TypeScript 6, Vitest, agent instructions and local caches. Verified the offline install and all three checks.
 - **2026-12-30, Claude Code (Opus 5.6):** Added the "Stay on task" scope and stopping rules to `plan.md`, as asked by the owner. No code written.

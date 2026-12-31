@@ -1,0 +1,62 @@
+{
+  "data": {
+    "id": 363546,
+    "opportunityNumber": "HRSA-27-072",
+    "opportunityTitle": "Women's Initiative for Screening and Health (WISH)",
+    "ost": "POSTED",
+    "agencyDetails": {
+      "agencyName": "Health Resources and Services Administration"
+    },
+    "forecast": {
+      "forecastDesc": "<p>The purpose of Women's Initiative for Screening and Health (WISH) is to improve women’s health across the lifespan by increasing access to and availability of preventive health services. Through a multidisciplinary coalition of healthcare providers, academic institutions, and patient-centered organizations, WISH drives a comprehensive strategy to: (1) review and recommend evidence-based updates to the HRSA-supported women’s preventive service guidelines (Guidelines), (2) raise awareness and knowledge of the (Guidelines), and (3) increase adoption and use of the Guidelines in clinical practice.&nbsp;</p>",
+      "postingDateStr": "2026-08-12-00-00-00",
+      "estSynopsisPostingDateStr": "2026-08-21-00-00-00",
+      "estApplicationResponseDateStr": "2026-09-20-00-00-00",
+      "estApplicationResponseDateDesc": "Electronically submitted applications must be submitted no later than 11:59 p.m., ET, on the listed application due date.",
+      "awardFloor": "0",
+      "awardCeiling": "1000000",
+      "costSharing": false,
+      "fundingInstruments": [
+        {
+          "id": "CA",
+          "description": "Cooperative Agreement"
+        }
+      ],
+      "fundingActivityCategories": [
+        {
+          "id": "HL",
+          "description": "Health"
+        }
+      ],
+      "agencyContactName": "Maternal and Child Health Bureau",
+      "agencyContactEmail": "&#8203;&#8203;wellwomancare@hrsa.gov&#8203;",
+      "agencyContactPhone": "&#8203;&#8203;301-443-5692&#8203;",
+      "lastUpdatedDate": "Nov 06, 2026 09:01:54 AM EST"
+    },
+    "synopsis": {
+      "synopsisDesc": "<p>The purpose of Women's Initiative for Screening and Health (WISH) is to improve women’s health across the lifespan by increasing access to and availability of preventive health services. Through a multidisciplinary coalition of healthcare providers, academic institutions, and patient-centered organizations, WISH drives a comprehensive strategy to: (1) review and recommend evidence-based updates to the HRSA-supported women’s preventive service guidelines (Guidelines), (2) raise awareness and knowledge of the (Guidelines), and (3) increase adoption and use of the Guidelines in clinical practice.&nbsp;</p>",
+      "postingDateStr": "2026-11-06-00-00-00",
+      "responseDateStr": "2027-01-08-00-00-00",
+      "responseDateDesc": "Electronically submitted applications must be submitted no later than 11:59 p.m., ET, on the listed application due date.",
+      "awardFloor": "0",
+      "awardCeiling": "1000000",
+      "costSharing": false,
+      "fundingInstruments": [
+        {
+          "id": "CA",
+          "description": "Cooperative Agreement"
+        }
+      ],
+      "fundingActivityCategories": [
+        {
+          "id": "HL",
+          "description": "Health"
+        }
+      ],
+      "agencyContactName": "Health Resources and Services Administration",
+      "agencyContactEmail": "&#8203;&#8203;wellwomancare@hrsa.gov&#8203;",
+      "agencyContactPhone": "301-443-7432",
+      "lastUpdatedDate": "Nov 06, 2026 08:59:45 AM EST"
+    }
+  }
+}

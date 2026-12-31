@@ -1,0 +1,36 @@
+{
+  "data": {
+    "id": 280970,
+    "opportunityNumber": "DE-SOL-0008318",
+    "opportunityTitle": "RFI - DOE Infrastructure Work Scope Development",
+    "ost": "POSTED",
+    "agencyDetails": {
+      "agencyName": "Idaho Field Office"
+    },
+    "synopsis": {
+      "synopsisDesc": "<p>DOE is seeking information, comments, feedback, and recommendations from interested parties to determine what capabilities supporting research, training and technology demonstration are of highest interest to the nuclear energy research community.All responses are to be made at NEUP.gov per the attached instructions.</p>",
+      "postingDateStr": "2016-01-14-00-00-00",
+      "responseDateDesc": "see attached instructions",
+      "awardFloor": "0",
+      "awardCeiling": "0",
+      "costSharing": false,
+      "fundingInstruments": [
+        {
+          "id": "O",
+          "description": "Other"
+        }
+      ],
+      "fundingActivityCategories": [
+        {
+          "id": "EN",
+          "description": "Energy"
+        }
+      ],
+      "agencyContactName": "Department of Energy",
+      "agencyContactEmail": "fordaj@id.doe.gov",
+      "agencyContactPhone": "2022871878",
+      "fundingDescLinkUrl": "neup.gov",
+      "lastUpdatedDate": "Apr 03, 2024 11:46:16 AM EDT"
+    }
+  }
+}

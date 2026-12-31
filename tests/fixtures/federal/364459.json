@@ -1,0 +1,37 @@
+{
+  "data": {
+    "id": 364459,
+    "opportunityNumber": "F27AS00034",
+    "opportunityTitle": "F27AS00034 Yukon River Salmon Research and Management (R&amp;M) Assistance",
+    "ost": "POSTED",
+    "agencyDetails": {
+      "agencyName": "Fish and Wildlife Service"
+    },
+    "synopsis": {
+      "synopsisDesc": "<p style=\"margin-left:.1in;\">The Yukon River Salmon Research and Management Assistance (R&amp;M Fund) is administered by the Fisheries Program of Region 7.&nbsp;</p><p style=\"margin-left:.1in;\">The U.S. Fish and Wildlife Service (Service) receives funds for implementation of the Yukon River Salmon Agreement of 2000 (Agreement) with Canada. The Agreement authorizes funds for the implementation of the Agreement including funds for cooperative research and management projects on the Alaska Portion of the Yukon River. The Service administers these funds through financial assistance on a competitive basis for projects, studies, and events that advance the scientific and public community's understanding of the biology and management of salmon, with focus on Yukon River Chinook and Chum salmon stocks in Alaska. The following is a request for Detailed Project Proposal of one year in length addressing the needs of the priority general Categories and Factors and specific near-term needs listed below.&nbsp;</p><p style=\"margin-left:.1in;\">Funding will support work beginning in May 2027 with project activities completed in 2028. Applicants are strongly encouraged to develop projects that incorporate local capacity with members of Yukon River communities in which they may be working. Coordinating projects with state and federal regulatory agencies is also recommended, but not mandatory.</p><p style=\"margin-left:.1in;\"><strong>Executive Order Alignment:&nbsp;</strong>Sections 1 and 2 of Executive Order (EO) 14276, <strong>\"Restoring American Seafood Competitiveness\"</strong>, call for the United States to be the world's dominant seafood producer and support American fishermen. Section 1 of EO 14303, <strong>\"Restoring Gold Standard Science\"</strong>, calls for \"federal decisions to be informed by the most credible, reliable, and impartial scientific evidence available\" and Section 3 of the EO describes the types of scientific activities agencies should be carrying out. Section 2 of EO 14430, <strong>\"Restoring American Saltwater Angling and Recreation\"</strong>, calls for \"cutting-edge data collection and empower State-Federal partnerships to produce the information needed for responsible management\" and Section 8 calls for habitat restoration products to focus on production-based outcomes. Finally, Secretary of the Interior's Order 3447, <strong>\"Expanding Hunting and Fishing Access, Removing Unnecessary Barriers, and Ensuring Consistency Across the Department of the Interior Lands and Waters\"</strong>, to review regulatory frameworks and burdens while enhancing clarity of legal provisions for the public. This NOFO would support these four Administration actions by improving the scientific data collection and management of important salmon fisheries in Alaska.</p>",
+      "postingDateStr": "2026-12-18-00-00-00",
+      "responseDateStr": "2027-03-18-00-00-00",
+      "responseDateDesc": "All proposals and required information from the Application Checklist are to be submitted by March 18, 2027, no later than 11:59 PM Eastern Standard Time. Completed applications should be submitted electronically through GrantSolutions.gov. Applicants submitting proposals using GrantSolutions.gov should note that they use Eastern Standard Time. Late applications are neither reviewed nor considered. Failure to provide complete information may cause delays, postponement, or rejection of the application. APPLICANT CHECKLIAll applicants except Federal Entities; Federal Entities see below. &bull; SF-424, Application for Federal Assistance or Application for Federal Assistance Individual&bull; SF-424A Budget form: A complete SF-424A Budget Information form &bull; SF-LLL form: If applicable, completed SF-LLL Disclosure of Lobbying Activities form &bull; Project Abstract &bull; Project Narrative/Investigation Plan (including Letters of Support from partnering organizations) &bull; Budget Table and Budget Narrative &bull; Indirect Cost statement and related documentation (when applicable) &bull; A document with required statements including: Conflict of Interest Disclosure, Single Audit Reporting Statement, and Overlap and Duplication of Effort Statement. The required statements should be addressed on letterhead and signed by an authorized representative of the organization receiving funding. &bull; Evidence of non-profit status: If a non-profit organization, a copy of their Section 501(c)(3) or (4) status determination letter received from the Internal Revenue Service. FEDERAL ENTITIES Please contact Shane Ransbury at shane_ransbury@fws.gov or 907-334-5389.",
+      "awardFloor": "0",
+      "awardCeiling": "100000",
+      "costSharing": false,
+      "fundingInstruments": [
+        {
+          "id": "G",
+          "description": "Grant"
+        }
+      ],
+      "fundingActivityCategories": [
+        {
+          "id": "NR",
+          "description": "Natural Resources"
+        }
+      ],
+      "applicantEligibilityDesc": "Individuals and organizations submitting proposals should have the necessary technical and administrative abilities and resources to ensure successful completion of studies. Entities submitting proposals may be of Commercial, Individuals, Institutions of Higher Education, Hospitals, Other Non-Profit Organizations, State Government, Local Government, Federally recognized Indian Tribal Governments, Native American tribal organizations, Cooperative Ecosystem Studies Unit (CESU) Network and/or Federal Entities. United States non-profit, non-governmental organizations must provide a copy of their Section 501(c)(3) or (4) status determination letter received from the Internal Revenue Service. Eligible recipients must appear in the SAM.gov Assistance Listing (CFDA) profile.",
+      "agencyContactName": "Fish and Wildlife Service",
+      "agencyContactEmail": "shane_ransbury@fws.gov",
+      "agencyContactPhone": "22041-3803",
+      "lastUpdatedDate": "Dec 21, 2026 10:23:03 AM EST"
+    }
+  }
+}

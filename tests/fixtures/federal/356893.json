@@ -1,0 +1,54 @@
+{
+  "data": {
+    "id": 356893,
+    "opportunityNumber": "PAR-25-144",
+    "opportunityTitle": "Dissemination and Implementation Research in Health (R01 Clinical Trial Optional)",
+    "ost": "POSTED",
+    "agencyDetails": {
+      "agencyName": "National Institutes of Health"
+    },
+    "synopsis": {
+      "synopsisDesc": "<p>The purpose of this Notice of Funding Opportunity (NOFO) is to support studies that will identify, develop, and/or test strategies for overcoming barriers to the adoption, adaptation, integration, sustainability, scale-up, and spread of evidence-based interventions, practices, programs, tools, treatments, guidelines, and policies (hereafter referred to as evidence-based interventions). Conversely, there is a benefit in understanding circumstances that create a need to stop or reduce (de-implement) the use of practices that are ineffective, unproven, low-value, or harmful. In addition, studies to advance dissemination and implementation research methods and measures are encouraged. Applications that focus on re-implementation of evidence-based health services that may be disrupted amidst disasters (e.g., pandemics) remain relevant. All applications must be within the scope of the mission of one of the Institutes/Centers listed above.</p>",
+      "postingDateStr": "2024-10-29-00-00-00",
+      "responseDateStr": "2028-01-07-00-00-00",
+      "responseDateDesc": "",
+      "awardFloor": "none",
+      "awardCeiling": "none",
+      "costSharing": false,
+      "fundingInstruments": [
+        {
+          "id": "G",
+          "description": "Grant"
+        }
+      ],
+      "fundingActivityCategories": [
+        {
+          "id": "ED",
+          "description": "Education"
+        },
+        {
+          "id": "ENV",
+          "description": "Environment"
+        },
+        {
+          "id": "FN",
+          "description": "Food and Nutrition"
+        },
+        {
+          "id": "HL",
+          "description": "Health"
+        },
+        {
+          "id": "ISS",
+          "description": "Income Security and Social Services"
+        }
+      ],
+      "applicantEligibilityDesc": "Other Eligible Applicants include the following: Alaska Native and Native Hawaiian Serving Institutions; Asian American Native American Pacific Islander Serving Institutions (AANAPISISs); Eligible Agencies of the Federal Government; Faith-based or Community-based Organizations; Hispanic-serving Institutions; Historically Black Colleges and Universities (HBCUs); Indian/Native American Tribal Governments (Other than Federally Recognized); Non-domestic (non-U.S.) Entities (Foreign Organizations); Regional Organizations; Tribally Controlled Colleges and Universities (TCCUs) ; U.S. Territory or Possession.",
+      "agencyContactName": "National Institutes of Health",
+      "agencyContactEmail": "grantsinfo@nih.gov",
+      "agencyContactPhone": "301-402-2541",
+      "fundingDescLinkUrl": "http://grants.nih.gov/grants/guide/pa-files/PAR-25-144.html",
+      "lastUpdatedDate": "Mar 31, 2025 09:46:29 AM EDT"
+    }
+  }
+}

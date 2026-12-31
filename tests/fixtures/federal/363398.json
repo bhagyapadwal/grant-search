@@ -1,0 +1,38 @@
+{
+  "data": {
+    "id": 363398,
+    "opportunityNumber": "CDC-RFA-CE-27-0039",
+    "opportunityTitle": "Core State Injury Prevention Program (Core SIPP)",
+    "ost": "FORECASTED",
+    "agencyDetails": {
+      "agencyName": "Centers for Disease Control - NCIPC"
+    },
+    "forecast": {
+      "forecastDesc": "<p>This forecast is for CDC's Core State Injury Prevention Program (Core SIPP), a cooperative agreement to support public health infrastructure, data systems, and partnerships to strengthen the use of data to prevent injury. This approach includes building capacity to engage in robust, state-based data collection and surveillance and strengthening collaborations and partnerships to build capacity to collect and use actionable data to prevent injuries. While all recipients will focus on at least two of five topic areas [traumatic brain injury (TBI), adverse childhood experiences (ACEs), transportation safety, older adult falls, or drowning], recipients can use up to 25% of their award funds to address priority topics of local concern identified together with their partners.&nbsp;&nbsp;</p><p>Key outcomes include increased knowledge and use of emerging data sources, increased dissemination of surveillance data, increased engagement of community and multi-sector partners in injury prevention efforts, and increased partner capacity to collect and access surveillance data for planning and decision-making. Additional outcomes include enhanced access to injury-related data and systems; increased use of data to identify populations with high rates of injury, increased use of injury surveillance data to inform planning, prioritization, and decision-making; increased availability and application of injury-focused epidemiologic skills; increased partner access to and use of injury-related data and information; increased partner participation in identifying and reaching populations with high rates of injury; increased incorporation of surveillance findings into partner planning and decision-making; and strengthened coordination among partners to support data-informed injury prevention efforts. &nbsp;</p><p style=\"margin-left:0in;\">Applications are not being solicited currently. This forecast is provided to allow potential applicants time to begin planning, review relevant data, and consider partnerships and prevention strategies that may align with this anticipated opportunity.</p>",
+      "postingDateStr": "2026-07-30-00-00-00",
+      "estSynopsisPostingDateStr": "2027-01-07-00-00-00",
+      "estApplicationResponseDateStr": "2027-03-08-00-00-00",
+      "estApplicationResponseDateDesc": "Electronically submitted applications must be submitted no later than 11:59 pm ET on the listed application due date.",
+      "awardFloor": "0",
+      "awardCeiling": "0",
+      "costSharing": false,
+      "fundingInstruments": [
+        {
+          "id": "CA",
+          "description": "Cooperative Agreement"
+        }
+      ],
+      "fundingActivityCategories": [
+        {
+          "id": "HL",
+          "description": "Health"
+        }
+      ],
+      "applicantEligibilityDesc": "Bona fide agents are eligible to apply. For more information about bona fide agents, please see the CDC webpage on Expediting the Federal Grant Process with an Administrative Partner located at https://www.cdc.gov/publichealthgateway/grantsfunding/expediting.html#Q2. Applicants are expected to have current experience, partnerships and organizational capacity to complete planned activities. Eligible applications must include the following to demonstrate their capacity and be responsive:   One letter of commitment (LOC) from state health department leadership on official letterhead supporting proposed activities. Two letters of support (LOS) from existing partners. One from a multi-sectoral partner and one from an organization serving the population with high rates of injury. The letters of support from existing partners should include a description of existing partnerships with relevant organizations, including other NCIPC-funded programs within the state that support described workplan activities, documented partnerships with academic and university partners, multi-sectoral partners, multidisciplinary partners and other diverse partnerships. One letter of support (LOS) from entities within the state that own mortality, hospitalization, and if available, emergency department data. The letter(s) should state the nature of the applicant's ongoing access to these data (via MOA, contract, housed within the recipient organization, etc.). Documentation of access to the most current years of state level primary data. This includes 2023 or 2024 mortality, hospitalization, and if available, emergency department data. Documentation can include mortality, hospitalization, and if available, emergency department State Injury Indicator data spreadsheets for 2023 or 2024. An organizational chart is required.",
+      "agencyContactName": "Khiya Mullins",
+      "agencyContactEmail": "coresipp@cdc.gov",
+      "agencyContactPhone": "770-488-3911",
+      "lastUpdatedDate": "Dec 10, 2026 03:51:27 PM EST"
+    }
+  }
+}

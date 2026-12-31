@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isBefore } from "./dates";
+import { isBefore } from "./dates.ts";
 
 const sourceSchema = z.enum(["federal", "california"]);
 type Source = z.infer<typeof sourceSchema>;

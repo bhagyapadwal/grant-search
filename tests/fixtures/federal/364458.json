@@ -1,0 +1,36 @@
+{
+  "data": {
+    "id": 364458,
+    "opportunityNumber": "O-BJA-2026-172844",
+    "opportunityTitle": "BJA FY 2026 Veterans Treatment Court Training and Technical Assistance Program",
+    "ost": "POSTED",
+    "agencyDetails": {
+      "agencyName": "Bureau of Justice Assistance"
+    },
+    "synopsis": {
+      "synopsisDesc": "This is a notice of funding opportunity (NOFO) for the BJA FY 2026 Veterans Treatment Court Training and Technical Assistance (VTC TTA) Program. This opportunity will support Veterans Treatment Court (VTC) grantees’ efforts to address technical operational challenges that directly affect their ability to improve outcomes for veterans who have substance use disorder (SUD) and/or co-occurring mental health disorder in four core areas: \n•\tCourt Operations and Accountability: Support VTC grantees with operational challenges related to veteran identification, multidisciplinary team coordination, accountability responses, supervision, participant monitoring, drug testing, sanctions and incentives, and appropriate, consistent court decision-making. \n•\tClinical Coordination and Access to Treatment: Assistance with coordinated case planning that integrates criminogenic, behavioral health, and substance use needs; improved access to clinically appropriate medications and treatment; and support for veterans who require community‑based care outside Department of Veterans Affairs (VA) services.\n•\tPrivacy-Compliant Information Sharing: Guidance on federal and state confidentiality requirements affecting information exchange among criminal justice agencies and healthcare providers, including 42 CFR Part 2, HIPAA, and VA privacy regulations; resolution of operational conflicts between provider confidentiality obligations and supervision needs; and development of compliant information‑sharing procedures essential for safe and effective court operations.\n•\tPerformance Measurement Infrastructure: Support in building secure, privacy compliant data connections across justice and treatment systems; improving data quality; and developing reporting tools and dashboards.",
+      "postingDateStr": "2026-12-18-00-00-00",
+      "responseDateStr": "2027-02-08-00-00-00",
+      "awardFloor": "0",
+      "awardCeiling": "2000000",
+      "costSharing": false,
+      "fundingInstruments": [
+        {
+          "id": "CA",
+          "description": "Cooperative Agreement"
+        }
+      ],
+      "fundingActivityCategories": [
+        {
+          "id": "LJL",
+          "description": "Law, Justice and Legal Services"
+        }
+      ],
+      "agencyContactName": "Bureau of Justice Assistance",
+      "agencyContactEmail": "OJP.ResponseCenter@usdoj.gov",
+      "agencyContactPhone": "202-514-9354",
+      "fundingDescLinkUrl": "https://bja.ojp.gov/user/login?destination=/funding/opportunities/o-bja-2026-172844",
+      "lastUpdatedDate": "Dec 18, 2026 03:39:32 PM EST"
+    }
+  }
+}
