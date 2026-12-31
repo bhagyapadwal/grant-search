@@ -14,11 +14,13 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Next step
 
-**1A.6 Run it every day (unfinished).** Verify the first [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule), due December 31 at 5:17 a.m. California time. Record its link and result. This is the only remaining check.
+**1A.6 Run it every day (unfinished).** Check for a successful [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule) and record its link and result. This is the only remaining check.
 
 ## Unfinished work
 
-The [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) passed with both options off. It fetched 26 California and 798 federal records without failures. The [workflow commit](https://github.com/bhagyapadwal/grant-search/commit/3c354080a6059a49eb2802369a36a679032a42ac) changed only the two source timestamps. The owner confirmed receiving GitHub's notification for the [deliberate failure](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673), which stopped before checkout. No scheduled run yet.
+As of December 31 at 10:36 a.m. California time, GitHub showed zero scheduled runs after the 5:17 a.m. slot. The workflow was active on the default branch `main` with the expected cron. The cause is unknown.
+
+The [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) passed with both options off. It fetched 26 California and 798 federal records without failures. The [workflow commit](https://github.com/bhagyapadwal/grant-search/commit/3c354080a6059a49eb2802369a36a679032a42ac) changed only the two source timestamps. The owner confirmed receiving GitHub's notification for the [deliberate failure](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673), which stopped before checkout.
 
 ## How to run
 
@@ -79,6 +81,7 @@ Nothing for 1A.6. The notification check passed.
 
 ## Session log
 
+- **2026-12-31, Codex:** Checked GitHub Actions for 1A.6. Only the two manual runs appeared, and remote main still pointed to `3c35408`.
 - **2026-12-30, Codex:** Recorded the owner's confirmation of the failure notification. Only the scheduled run remains for 1A.6.
 - **2026-12-30, Codex:** Pushed main and verified the successful manual run and its data commit. Used the approved temporary credential for the push and workflow tests. Triggered the intentional failure after the owner enabled notifications.
 - **2026-12-30, Codex:** Connected the approved public repository and resolved the initial ignore file conflict for 1A.6.
