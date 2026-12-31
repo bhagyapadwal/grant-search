@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { convertCalifornia } from "../scripts/ingest/california";
 import { convertFederal } from "../scripts/ingest/federal";
-import { compactList, loadGrants, searchText } from "../src/lib/grants";
+import { compactList, grantPages, loadGrants, searchText } from "../src/lib/grants";
 import {
   award, findListings, matchesAmount, readSearch, searchAddress, type Listing,
 } from "../src/lib/search";
@@ -148,14 +148,16 @@ test("newest is first seen open even if the source posted it earlier", () => {
     .toEqual([newlyOpen.id, earlierSeen.id]);
 });
 
-test("the built list has official links and eligibility for every open row, with search text separate", () => {
+test("the compact list keeps eligibility for every open row and leaves official links to the grant page", () => {
   const { grants } = loadGrants();
   const { listingInfo } = compactList();
   const index = searchText();
+  const officialLinks = new Map(grantPages().map(({ params, props }) => [params.id, props.record.officialUrl]));
   const open = grants.filter(g => g.status === "open");
   expect(Object.keys(listingInfo)).toEqual(ids(open));
   for (const { id, officialUrl, eligibilityNotes, geography, description } of open) {
-    expect(listingInfo[id]).toEqual({ officialUrl, eligibilityNotes, geography });
+    expect(officialLinks.get(id)).toBe(officialUrl);
+    expect(listingInfo[id]).toEqual({ eligibilityNotes, geography });
     expect(index[id]).toContain(description);
   }
 });

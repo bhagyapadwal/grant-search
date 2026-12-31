@@ -8,17 +8,16 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Current status
 
-- **Phase:** 1B. 1B.2 Search page is implemented in the owner’s Professional list design and unfinished pending phone verification and owner approval. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
-- **Last finished step:** 1B.1, load the data. Only `src/lib/grants.ts` accesses the current and archived snapshots for the website.
-- **Tests:** `npm run check` passed with 127 tests, no Astro diagnostics and a successful static build. A temporary DOM stand-in ran the built script against the snapshot and checked 26 California and 459 federal listings, links, paging, tab keys, filters, lazy search, no matches, reload, reset, date rollover and stale warnings.
+- **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
+- **Last finished step:** 1B.3, grant pages and a static 404. On 2026-12-31, after being asked to check the 1B.2 Professional list search page at computer and phone width, the owner replied "everything looks fine". Only `src/lib/grants.ts` accesses the current and archived snapshots for the website.
+- **Tests:** `npm run check` passed with 136 tests, zero Astro diagnostics and 696 pages built. All 485 open and 209 forecast pages returned HTTP 200 and matched the snapshot text and links. Two unknown paths returned the custom 404. The snapshot has no archive or cross-listings and no completely missing contacts. Tests model these cases with source fixtures.
+- **Verification limits:** Temporary DOM stand-ins checked the built scripts, including all 485 search links, California midnight closure, forecasts and stale warnings. The grant layout was not checked visually. T3’s browser needs missing system libraries and there is no project-local test browser.
 
 ## Next step
 
-Stay on **1B.2 Search page**. Start the preview for the owner and get their computer and phone-width checks below. Do not start 1B.3.
+Wait for the owner to start **1B.4 Saved and upcoming grants** in `plan.md`. No work on 1B.4 yet.
 
 ## Unfinished work
-
-**1B.2 Search page.** The layout and phone interaction remain unverified in a real browser. No test browser was installed inside the project, and T3 preview needs missing system libraries. The DOM stand-in cannot check layout. The local Astro preview was tested and stopped.
 
 **1A.6 Run it every day.** Finish this before 1B.6. One check remains:
 
@@ -70,14 +69,18 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Manual `test_failure` exits before checkout so the notification check cannot affect grant data. Both manual options default to off.
 
 - The owner confirmed changing the schedule line to `23 13 * * *` from their own GitHub account (commit `9e318d6`). That 1A.6 owner check is complete. Do not edit the line.
-- Reuse the daily job's read-only `readState` validation at build time. Keep the archive separate for grant pages. Generate `/grant-list.json` with summaries and source timestamps and `/grant-search.json` with the four keyword fields keyed by ID so the browser can defer the larger download. The list now includes official links, eligibility notes and geography for open results only. Measured 99,548 and 258,766 bytes gzipped, respectively, on December 31.
-- Sort Newest by `firstSeenOpen` so a former forecast counts when first seen open. Until 1B.3, titles go directly to the official listing. Show the other official link for a cross-listing.
+- Reuse the daily job's read-only `readState` validation at build time. Keep the archive separate for grant pages. Generate `/grant-list.json` with summaries and source timestamps and `/grant-search.json` with the four keyword fields keyed by ID so the browser can defer the larger download. The list includes eligibility notes and geography for open results only. Removing the primary official URLs in 1B.3 reduced it to 97,512 bytes gzipped on December 31.
+- Sort Newest by `firstSeenOpen` so a former forecast counts when first seen open. Search titles go to the local grant page. Keep the second source link in results for cross-listings and show both links on the grant page.
 
 - Use the largest listed amount (maximum, otherwise minimum) for amount sorting. Break sort ties by deadline. Stack the two amount menus to fit the sidebar. Stack row contents at 900px and collapse filters at 700px to leave room for long titles.
 - Use California calendar days for source age, and check the date again on return to the page and once a minute while open.
 
+- Use one static route for current and archived grants so the address survives closure. Recompute forecast labels when the California date changes. Hide details on closure while keeping the title, agency, search and official links.
+- Share the header, footer and date checks with search. Keep contact details as escaped text because source fields can contain free-form notes. Use Astro’s container with Vitest to render fixture pages without adding a browser or dependency.
+
 ## Problems and lessons
 
+- On 2026-12-31, Claude Code ran `astro preview status` without the project-local exports. Going by Astro's code, that created or updated `~/.config/astro/config.json`, outside `grant`, with a notice date and Astro's default telemetry setting. That command's code sends no telemetry. With the owner's permission, the file was checked and deleted the same day. It held only those two values. The empty `~/.config/astro` folder was then removed too, also with permission. Use the exports for every Astro command, including `status` and `stop`.
 - Until December 31, the schedule line was last edited by the `codex@localhost` identity. GitHub's documentation says failure emails for scheduled runs go to its last editor, so the owner might not get them. The earlier notification test was a manual run and did not cover this. It is not known whether this also caused the missed run.
 - Plain pull with rebase tried to replay the local history again after the merge. Aborted the replay, verified origin/main was already an ancestor and added `--ff-only` to the pull. It succeeded without rewriting local commits.
 - The first pull hit an add/add conflict with GitHub’s initial Python `.gitignore`. Aborted the rebase and merged both histories to preserve the original data commit. Kept both sets of rules with an exception for `src/lib/`, which the Python template would otherwise hide.
@@ -91,9 +94,6 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- **1B.2 computer:** [Search](http://127.0.0.1:4321/) — check the sidebar, tabs and rows at computer width and confirm the design.
-- **1B.2 phone:** [Search](http://127.0.0.1:4321/) — narrow the same browser to about 390px, try Filters and both tabs, and confirm the layout.
-
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
 - **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
@@ -103,6 +103,9 @@ None.
 
 ## Session log
 
+- **2026-12-31, Codex:** Completed 1B.3 and checked the built site. Left the existing [preview](http://127.0.0.1:4321/) running. Examples include [full details](http://127.0.0.1:4321/grants/ca-193827/), [missing amount](http://127.0.0.1:4321/grants/ca-195684/), [loan](http://127.0.0.1:4321/grants/ca-1848/), [forecast](http://127.0.0.1:4321/grants/fed-359142/) and [long title](http://127.0.0.1:4321/grants/fed-357288/).
+
+- **2026-12-31, Claude Code (Opus 5.6):** Reviewed 1B.2, matched 12 searches and filters against the saved data, and recorded the owner's approval. No code changes.
 - **2026-12-31, Codex:** Built and tested the 1B.2 search page, including the approved design edits below in the local commit. Owner review pending. Left the mockup untracked and data unchanged.
 
 - **2026-12-31, Claude Code (Opus 5.6):** Made `frontend_design.html` with three mockups, as asked by the owner. They chose "2. Professional list", now recorded in `plan.md`. A script with a stand-in browser checked counts, filters and all 485 grant pages. The layout was not checked visually because T3's preview browser needs system libraries that require `sudo`. No website code. Mockup stays untracked.

@@ -48,7 +48,7 @@ form {
 }
 .heading { grid-area: head; display: grid; gap: var(--space); }
 h1 { font-size: 26px; line-height: 1.2; text-wrap: balance; }
-aside { grid-area: side; }
+form aside { grid-area: side; }
 #toggle { display: none; }
 #filters { display: grid; gap: 22px; }
 label, legend { display: block; font-size: 15px; font-weight: bold; }
@@ -93,7 +93,7 @@ input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex: none; accent-
 #count, .muted, .agency, .notice, footer { color: var(--muted); }
 .notice { font-size: 15px; max-width: 75ch; padding-top: 6px; }
 .urgent { color: var(--urgent); font-weight: bold; }
-h2 { padding: 22px 0 var(--small); border-bottom: 1px solid var(--field); font-size: 15px; }
+.list h2 { padding: 22px 0 var(--small); border-bottom: 1px solid var(--field); font-size: 15px; }
 article {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) 150px;

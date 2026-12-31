@@ -1,0 +1,107 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import Site from "../../layouts/Site.astro";
+import { calendarLabels, californiaToday, deadlineTiming, forecastStatus, sourceDates } from "../../lib/dates";
+import { grantPages } from "../../lib/grants";
+import { award, fundingNames } from "../../lib/search";
+import "../../styles/grant.css";
+
+export function getStaticPaths() {
+  return grantPages();
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { record, lastUpdated } = Astro.props;
+const today = californiaToday();
+const { warning } = sourceDates(lastUpdated, today);
+const date = "reason" in record ? record.deadline : record.deadline.date;
+const timing = date ? deadlineTiming(date, today) : null;
+const grant = "status" in record && !timing?.closed ? record : null;
+const upcoming = grant?.status === "upcoming";
+const removed = "reason" in record && record.reason === "removed";
+const status = removed ? "This grant is no longer listed."
+  : date ? `This grant closed on ${calendarLabels(date).full}.` : "This grant closed.";
+const contact = [...new Set(Object.values(grant?.contact ?? {}).filter(Boolean))];
+const matching = grant?.matching;
+const percentage = matching?.note?.match(/^\d+(?:\.\d+)?\s*%$/m)?.[0];
+const other = "alsoListedAt" in record && record.alsoListedAt;
+const portals = { california: "California Grants Portal", federal: "Grants.gov" };
+---
+<Site title={record.title} lastUpdated={lastUpdated}>
+  <div class="grant-top">
+    <a href="/" class="back">Back to search results</a>
+    <p id="warning" class="urgent" role="alert" hidden={!warning}>{warning}</p>
+    {grant && <div class="tags" data-current>
+      {grant.fundingTypes.map(type => <span class={type}>{fundingNames[type]}</span>)}
+      {upcoming && <span>Upcoming · <strong id="forecast" data-opens={grant.opens}>
+        {forecastStatus(grant.opens, date, today)}
+      </strong></span>}
+    </div>}
+    <h1>{record.title}</h1>
+    <p class="muted">{record.agency}</p>
+    <p id="status" role="status" data-deadline={grant?.deadline.date}>{!grant && status}</p>
+  </div>
+  {grant && <dl class="facts" data-current>
+    <div>
+      <dt>{upcoming ? "Expected deadline" : "Deadline"}</dt>
+      <dd>
+        {date ? calendarLabels(date).full : grant.deadline.kind === "ongoing" ? "Ongoing"
+          : upcoming ? "Not announced" : "Deadline not listed"}
+        {timing && <small id="relative" class:list={[{ urgent: timing.urgent }]}>{timing.relative}</small>}
+        {grant.deadline.kind === "ongoing" && <small>No fixed deadline</small>}
+      </dd>
+    </div>
+    <div><dt>Amount</dt><dd>{award(grant)}</dd></div>
+    <div>
+      <dt>Matching funds</dt>
+      <dd>{matching?.required == null ? "Not stated" : matching.required ? "Required" : "Not required"}
+        {percentage && `, ${percentage}`}</dd>
+    </div>
+    <div>
+      <dt>{upcoming ? "Expected opening" : "Opened"}</dt>
+      <dd>{grant.opens ? calendarLabels(grant.opens).full : grant.opensNote || (upcoming ? "Not announced" : "Not listed")}</dd>
+    </div>
+  </dl>}
+  <div class="grant-page">
+    <div>
+      <div class="actions">
+        <a class="primary" href={record.officialUrl}>View official listing</a>
+        {other && <a href={other.url}>Also listed at {portals[other.source]}</a>}
+        {grant?.guidelinesUrl && <a href={grant.guidelinesUrl} data-current>View guidelines</a>}
+      </div>
+      {grant && <div data-current>
+        <p class="muted">Check the details on the official page before you apply.
+          We can’t tell you whether your business qualifies.</p>
+        {grant.deadline.note && grant.deadline.note.toLowerCase() !== "ongoing" &&
+          <p><strong>Deadline note</strong><br />{grant.deadline.note}</p>}
+        <h2>Who can apply</h2>
+        <p>{grant.eligibilityNotes || "The listing has no eligibility notes. Check the official page."}</p>
+        <h2>About this funding</h2>
+        <p>{grant.description || "See the official page for a description."}</p>
+        {(grant.matching.required || grant.matching.note) && <>
+          <h2>Matching funds</h2>
+          {grant.matching.required && <p>Matching funds are money or resources you contribute toward the project.</p>}
+          {grant.matching.note && grant.matching.note !== percentage && <p>{grant.matching.note}</p>}
+        </>}
+        {grant.geography && <><h2>Location</h2><p>{grant.geography}</p></>}
+      </div>}
+    </div>
+    {grant && <aside data-current>
+      <h2>Contact</h2>
+      {contact.length ? contact.map(value => <p>{value}</p>) : <p>See the official page for contact details.</p>}
+      <dl>
+        {grant.number && <div><dt>Opportunity number</dt><dd>{grant.number}</dd></div>}
+        {grant.categories.length > 0 && <div><dt>Categories</dt><dd>{grant.categories.join(", ")}</dd></div>}
+      </dl>
+      {grant.fundingTypes.some(type => type === "loan" || type === "cooperative-agreement") && <>
+        <h2>What the terms mean</h2>
+        {grant.fundingTypes.includes("loan") && <p>A <strong>loan</strong> has to be paid back.</p>}
+        {grant.fundingTypes.includes("cooperative-agreement") &&
+          <p>A <strong>cooperative agreement</strong> works like a grant, with the agency closely involved in the work.</p>}
+      </>}
+    </aside>}
+  </div>
+  <script>
+    import "../../scripts/grant";
+  </script>
+</Site>

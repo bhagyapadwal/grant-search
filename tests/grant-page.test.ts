@@ -1,0 +1,93 @@
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { convertCalifornia } from "../scripts/ingest/california";
+import { convertFederal } from "../scripts/ingest/federal";
+import type { ArchivedGrant, Grant } from "../src/lib/schema";
+import GrantPage from "../src/pages/grants/[id].astro";
+import business from "./fixtures/california/business.json";
+import synopsis from "./fixtures/federal/363546.json";
+import forecast from "./fixtures/federal/364484.json";
+
+const day = "2026-12-31";
+const ca = convertCalifornia(business.result.records[0], day);
+const fed = convertFederal(synopsis.data, day);
+const upcoming = convertFederal(forecast.data, day);
+const lastUpdated = { california: "2026-12-31T12:00:00Z", federal: "2026-12-31T12:00:00Z" };
+
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime("2027-01-01T07:59:59Z");
+});
+afterEach(() => vi.useRealTimers());
+
+async function render(record: Grant | ArchivedGrant) {
+  const container = await AstroContainer.create();
+  return container.renderToString(GrantPage, { props: { record, lastUpdated } });
+}
+
+test("cross-listed pages show both official links, full text and escaped source notes", async () => {
+  const html = await render({
+    ...fed, alsoListedAt: { source: ca.source, url: ca.officialUrl },
+    eligibilityNotes: '<script>alert("test")</script>', geography: ca.geography,
+    matching: { required: true, note: "25%\nTest matching note" },
+    deadline: { ...fed.deadline, note: "Test deadline note" },
+  });
+  expect(html).toContain(`href="${fed.officialUrl}"`);
+  expect(html).toContain(`href="${ca.officialUrl}"`);
+  expect(html).toContain("View official listing");
+  expect(html).toContain(fed.description.slice(-65));
+  expect(html).toContain("&lt;script");
+  expect(html).not.toContain("<script>alert");
+  expect(html).toContain("Test matching note");
+  expect(html).toContain("Test deadline note");
+});
+
+test("missing fields have readable alternatives and vague dates keep their wording", async () => {
+  const html = await render({
+    ...ca, amountMin: null, amountMax: null, contact: { name: null, email: null, phone: null },
+    deadline: { date: null, kind: "not-listed", note: "Late 2027" },
+    opens: null, opensNote: null, eligibilityNotes: null,
+  });
+  for (const phrase of ["Amount not listed", "Deadline not listed", "Late 2027", "Not listed",
+    "See the official page for contact details.", "The listing has no eligibility notes."]) {
+    expect(html).toContain(phrase);
+  }
+  expect(html).not.toMatch(/\$0\b|>null<|>undefined</);
+});
+
+test.each([
+  ["2027-01-10", null, "Expected", "January 10, 2027"],
+  [null, "2027-02-01", "Expected", "February 1, 2027"],
+  ["2026-12-30", null, "May be delayed", "December 30, 2026"],
+  [null, null, "Date not announced", "Late 2027"],
+] as const)("forecast with opening %s and deadline %s", async (opens, date, label, wording) => {
+  const html = await render({
+    ...upcoming, opens, opensNote: !opens && !date ? wording : null,
+    deadline: { kind: date ? "date" : "not-listed", date, note: null },
+  });
+  for (const phrase of ["Upcoming", label, "Expected opening", "Expected deadline", wording, "Not announced"]) {
+    expect(html).toContain(phrase);
+  }
+});
+
+test.each(["closed", "removed"] as const)("a %s archive page gives the reason and a way back", async reason => {
+  const { id, title, agency, source, firstSeen, firstSeenOpen, officialUrl } = fed;
+  const html = await render({
+    id, title, agency, source, firstSeen, firstSeenOpen, officialUrl, reason,
+    deadline: "2026-12-30", archivedOn: day,
+  });
+  expect(html).toContain(reason === "closed" ? "This grant closed on December 30, 2026." : "This grant is no longer listed.");
+  expect(html).toContain(`href="${officialUrl}"`);
+  expect(html).toContain('href="/" class="back"');
+  expect(html).not.toContain("Who can apply");
+});
+
+test("a retained listing stays open through the last California minute and then has a short closed page", async () => {
+  const grant = { ...fed, deadline: { ...fed.deadline, date: day } };
+  expect(await render(grant)).toContain("Closes today");
+  vi.setSystemTime("2027-01-01T08:00:00Z");
+  const html = await render(grant);
+  expect(html).toContain("This grant closed on December 31, 2026.");
+  expect(html).toContain(`href="${fed.officialUrl}"`);
+  expect(html).not.toContain("Who can apply");
+});

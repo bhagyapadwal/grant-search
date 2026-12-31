@@ -2,7 +2,7 @@ import { expect, test, vi } from "vitest";
 import { convertCalifornia } from "../scripts/ingest/california";
 import { convertFederal } from "../scripts/ingest/federal";
 import * as store from "../scripts/ingest/store";
-import { loadGrants } from "../src/lib/grants";
+import { grantPages, loadGrants } from "../src/lib/grants";
 import { GET as getList } from "../src/pages/grant-list.json";
 import { GET as getSearch } from "../src/pages/grant-search.json";
 import business from "./fixtures/california/business.json";
@@ -58,6 +58,10 @@ test("neither endpoint includes archived records or duplicate copies of cross-li
   const reader = vi.spyOn(store, "readState").mockReturnValue(state);
   try {
     expect(loadGrants().archive).toEqual(state.archive);
+    expect(grantPages()).toMatchObject([
+      { params: { id: ca.id }, props: { record: { officialUrl: ca.officialUrl, alsoListedAt } } },
+      { params: { id }, props: { record: state.archive[0] } },
+    ]);
     expect((await getList().json()).grants).toMatchObject([{ id: ca.id, alsoListedAt }]);
     expect(Object.keys(await getSearch().json())).toEqual([ca.id]);
   } finally {

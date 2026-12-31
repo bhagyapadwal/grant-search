@@ -14,6 +14,13 @@ export function loadGrants() {
   return { grants, archive, lastUpdated };
 }
 
+export function grantPages() {
+  const { grants, archive, lastUpdated } = loadGrants();
+  return [...grants, ...archive].map(record => ({
+    params: { id: record.id }, props: { record, lastUpdated },
+  }));
+}
+
 function compactGrant(grant: Grant) {
   const {
     id, source, alsoListedAt, status, title, agency, number, fundingTypes, categories,
@@ -29,9 +36,9 @@ function compactGrant(grant: Grant) {
 
 export function compactList() {
   const { grants, lastUpdated } = loadGrants();
-  // Only open rows need official links and eligibility disclosures on the search page.
+  // Only open rows need eligibility disclosures on the search page.
   const listingInfo = Object.fromEntries(grants.filter(g => g.status === "open").map(
-    ({ id, officialUrl, eligibilityNotes, geography }) => [id, { officialUrl, eligibilityNotes, geography }],
+    ({ id, eligibilityNotes, geography }) => [id, { eligibilityNotes, geography }],
   ));
   return { lastUpdated, grants: grants.map(compactGrant), listingInfo };
 }

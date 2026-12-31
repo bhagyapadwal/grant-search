@@ -1,0 +1,44 @@
+---
+import { californiaToday, sourceDates } from "../lib/dates";
+import type { GrantList } from "../lib/search";
+import "../styles/search.css";
+
+interface Props {
+  title?: string;
+  lastUpdated?: GrantList["lastUpdated"];
+}
+const { title, lastUpdated } = Astro.props;
+const name = "California Business Grant Finder";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? title + " | " + name : name}</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="/">{name}</a>
+        <a href="/" aria-current={title ? undefined : "page"}>Search</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>This is an independent site. It is not run by any government agency.</p>
+        <p>Check the official page for eligibility and details before you apply.</p>
+        {lastUpdated && <p id="updates" data-california={lastUpdated.california} data-federal={lastUpdated.federal}>{sourceDates(lastUpdated, californiaToday()).updates}</p>}
+        <details>
+          <summary>What do the funding terms mean?</summary>
+          <p><strong>Cooperative agreement</strong> works like a grant, with the agency closely involved in the work.</p>
+          <p><strong>Matching funds</strong> are your share of the project costs.</p>
+          <p><strong>Reimbursement</strong> means you pay expenses first and get eligible costs paid back later.</p>
+        </details>
+      </div>
+    </footer>
+  </body>
+</html>

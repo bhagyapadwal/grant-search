@@ -1,4 +1,5 @@
-import { calendarLabels, californiaToday, daysUntil, sourceUpdate } from "../lib/dates";
+import { calendarLabels, deadlineTiming } from "../lib/dates";
+import { watchDates } from "./dates";
 import {
   award, findListings, fundingNames, readSearch, searchAddress, sources,
   type GrantList, type Listing, type SearchIndex, type Source,
@@ -26,11 +27,10 @@ function row(grant: Listing, info: GrantList["listingInfo"][string], today: stri
   const when = element("div", "", "when");
   const { date, kind, note } = grant.deadline;
   if (date) {
-    const days = daysUntil(date, today);
+    const { relative, urgent } = deadlineTiming(date, today);
     const labels = calendarLabels(date);
-    const relative = days === 0 ? "Closes today" : days === 1 ? "Tomorrow" : `In ${days} days`;
     when.append(element("strong", grouped ? labels.short : labels.full),
-      element("span", relative, days <= 7 ? "urgent" : "muted"));
+      element("span", relative, urgent ? "urgent" : "muted"));
   } else {
     when.append(element("strong", kind === "ongoing" ? "Ongoing" : "Deadline not listed"));
   }
@@ -38,7 +38,7 @@ function row(grant: Listing, info: GrantList["listingInfo"][string], today: stri
   const body = element("div");
   const heading = element("h3");
   const link = element("a", grant.title);
-  link.href = info.officialUrl;
+  link.href = `/grants/${grant.id}/`;
   heading.append(link);
   const tags = element("div", "", "tags");
   for (const type of grant.fundingTypes) tags.append(element("span", fundingNames[type], type));
@@ -65,17 +65,6 @@ function row(grant: Listing, info: GrantList["listingInfo"][string], today: stri
 function groupTitle({ deadline }: Listing) {
   if (deadline.date) return "Closing in " + calendarLabels(deadline.date).month;
   return deadline.kind === "ongoing" ? "Ongoing, no fixed deadline" : "Deadline not listed";
-}
-
-function showDates({ california, federal }: GrantList["lastUpdated"], today: string) {
-  const ca = sourceUpdate(california, today);
-  const us = sourceUpdate(federal, today);
-  document.querySelector("#updates")!.textContent =
-    `Last updated — California Grants Portal: ${ca.label}. Grants.gov: ${us.label}.`;
-  const warning = document.querySelector<HTMLElement>("#warning")!;
-  warning.hidden = !ca.stale && !us.stale;
-  const names = [ca.stale && "California", us.stale && "Federal"].filter(Boolean);
-  warning.textContent = names.join(" and ") + " listings may be out of date. Check the official page.";
 }
 
 async function fetchData<T>(path: string): Promise<T> {
@@ -106,10 +95,9 @@ for (const control of form.querySelectorAll<HTMLInputElement | HTMLSelectElement
 
 function start(data: GrantList) {
   let tab = readSearch(initial).tab;
-  let today = californiaToday();
+  let today: string;
   let timer: number | undefined;
   let revision = 0;
-  showDates(data.lastUpdated, today);
 
   function reset() {
     const order = sort.value;
@@ -243,17 +231,10 @@ function start(data: GrantList) {
     event.preventDefault();
     update();
   };
-  function checkDay() {
-    const now = californiaToday();
-    if (now === today) return;
-    today = now;
-    showDates(data.lastUpdated, today);
+  watchDates(data.lastUpdated, day => {
+    today = day;
     update();
-  }
-  window.setInterval(checkDay, 60_000);
-  window.addEventListener("pageshow", checkDay);
-  document.addEventListener("visibilitychange", checkDay);
-  update();
+  });
 }
 
 toggle.onclick = () => toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));

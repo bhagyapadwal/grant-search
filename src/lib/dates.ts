@@ -83,3 +83,24 @@ export function sourceUpdate(timestamp: string | null, today: string) {
   const updated = californiaToday(new Date(timestamp));
   return { label: calendarLabels(updated).full, stale: daysUntil(today, updated) > 3 };
 }
+
+export function deadlineTiming(date: string, today: string) {
+  const days = daysUntil(date, today);
+  const relative = days === 0 ? "Closes today" : days === 1 ? "Tomorrow" : `In ${days} days`;
+  return { closed: isBefore(date, today), relative: days < 0 ? "" : relative, urgent: days >= 0 && days <= 7 };
+}
+
+export function forecastStatus(opens: string | null, deadline: string | null, today: string) {
+  if (opens && isBefore(opens, today)) return "May be delayed";
+  return opens || deadline ? "Expected" : "Date not announced";
+}
+
+export function sourceDates(lastUpdated: Record<"california" | "federal", string | null>, today: string) {
+  const ca = sourceUpdate(lastUpdated.california, today);
+  const us = sourceUpdate(lastUpdated.federal, today);
+  const names = [ca.stale && "California", us.stale && "Federal"].filter(Boolean);
+  return {
+    updates: `Last updated — California Grants Portal: ${ca.label}. Grants.gov: ${us.label}.`,
+    warning: names.length ? names.join(" and ") + " listings may be out of date. Check the official page." : "",
+  };
+}
