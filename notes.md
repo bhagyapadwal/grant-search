@@ -14,11 +14,11 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Next step
 
-**1A.6 Run it every day (unfinished).** Verify the first [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule), due December 31 at 5:17 a.m. California time. Record its link and the owner's notification check below.
+**1A.6 Run it every day (unfinished).** Verify the first [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule), due December 31 at 5:17 a.m. California time. Record its link and result. This is the only remaining check.
 
 ## Unfinished work
 
-The [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) passed with both options off. It fetched 26 California and 798 federal records without failures. The [workflow commit](https://github.com/bhagyapadwal/grant-search/commit/3c354080a6059a49eb2802369a36a679032a42ac) changed only the two source timestamps. No scheduled run yet. The owner enabled notifications and the test failed as intended. Delivery is unconfirmed.
+The [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) passed with both options off. It fetched 26 California and 798 federal records without failures. The [workflow commit](https://github.com/bhagyapadwal/grant-search/commit/3c354080a6059a49eb2802369a36a679032a42ac) changed only the two source timestamps. The owner confirmed receiving GitHub's notification for the [deliberate failure](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673), which stopped before checkout. No scheduled run yet.
 
 ## How to run
 
@@ -71,7 +71,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- **1A.6 owner check pending.** [Deliberate failure](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673) — stopped before checkout, collection or publication. Confirm receipt of GitHub's notification for this run.
+Nothing for 1A.6. The notification check passed.
 
 ## Parked ideas
 
@@ -79,6 +79,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2026-12-30, Codex:** Recorded the owner's confirmation of the failure notification. Only the scheduled run remains for 1A.6.
 - **2026-12-30, Codex:** Pushed main and verified the successful manual run and its data commit. Used the approved temporary credential for the push and workflow tests. Triggered the intentional failure after the owner enabled notifications.
 - **2026-12-30, Codex:** Connected the approved public repository and resolved the initial ignore file conflict for 1A.6.
 - **2026-12-30, Codex:** Added and locally checked the daily and manual workflow for 1A.6.
