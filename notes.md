@@ -8,13 +8,13 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Current status
 
-- **Phase:** 1B, not started. The owner approved doing 1B.1 to 1B.5 while 1A.6 waits for its first scheduled run. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and verification is in progress. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
-- **Last finished step:** 1A.5, combine, check and save. Owner confirmed the five California listings for 1A.4.
-- **Tests:** `npm run check` passed with 108 tests, no Astro diagnostics and a successful build. Two live runs on 2026-12-30 differed only in the two source timestamps. Both read 26 California listings (2,071 total rows) and 798 federal listings, with no fetch failures. Saved 485 open grants and loans and 209 forecasts. No cross-listings or archive entries on this first snapshot.
+- **Phase:** 1B, waiting for design preferences. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
+- **Last finished step:** 1B.1, load the data. Only `src/lib/grants.ts` accesses the current and archived snapshots for the website.
+- **Tests:** `npm run check` passed with 112 tests and a successful static build. Verified both generated files against all 694 published records (485 open and 209 upcoming). The snapshot has no archive entries or secondary listings, so tests model those cases with saved fixtures.
 
 ## Next step
 
-Start step **1B.1 Load the data** in `plan.md`. Do not start 1B.2 until "Design preferences" in `plan.md` is filled in.
+Ask the owner for the design preferences in `plan.md` and record their answers there before starting **1B.2 Search page**.
 
 ## Unfinished work
 
@@ -66,6 +66,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Manual `test_failure` exits before checkout so the notification check cannot affect grant data. Both manual options default to off.
 
 - The owner confirmed changing the schedule line to `23 13 * * *` from their own GitHub account (commit `9e318d6`). That 1A.6 owner check is complete. Do not edit the line.
+- Reuse the daily job's read-only `readState` validation at build time. Keep the archive separate for grant pages. Generate `/grant-list.json` with summaries and source timestamps and `/grant-search.json` with the four keyword fields keyed by ID so the browser can defer the larger download. Measured 81,359 and 258,766 bytes gzipped, respectively, on December 31.
 
 ## Problems and lessons
 
@@ -91,6 +92,7 @@ None.
 
 ## Session log
 
+- **2026-12-31, Codex:** Completed 1B.1 with a shared loader, two static JSON endpoints and four tests. Checked both built files against the snapshot and verified the website's data access. No data changes.
 - **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's schedule confirmation and their decision to hide test listings, now step 1B.8 in `plan.md`. No code changes.
 - **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's approval to start 1B before 1A.6 is finished. Added design preferences, a design check in 1B.2 and the new schedule time to `plan.md`. Rebased local main onto the schedule change made on GitHub. Nothing pushed.
 - **2026-12-31, Codex:** Traced the missing 1A.6 run to scheduling before job startup. Verified the live workflow, GitHub history and incident timing. No workflow or data changes.
