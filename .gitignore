@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.npm-cache/
+.cache/
+.local-home/
+.tmp/
+tmp/
+coverage/
+playwright-report/
+test-results/
