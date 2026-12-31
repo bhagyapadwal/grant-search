@@ -1,7 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import Site from "../../layouts/Site.astro";
-import { calendarLabels, californiaToday, deadlineTiming, forecastStatus, sourceDates } from "../../lib/dates";
+import { calendarLabels, californiaToday, deadlineNote, deadlineTiming, forecastStatus, sourceDates } from "../../lib/dates";
 import { grantPages } from "../../lib/grants";
 import { award, fundingNames } from "../../lib/search";
 import "../../styles/grant.css";
@@ -23,6 +23,7 @@ const status = removed ? "This grant is no longer listed."
   : date ? `This grant closed on ${calendarLabels(date).full}.` : "This grant closed.";
 const contact = [...new Set(Object.values(grant?.contact ?? {}).filter(Boolean))];
 const matching = grant?.matching;
+const note = deadlineNote(grant?.deadline.note ?? null);
 const percentage = matching?.note?.match(/^\d+(?:\.\d+)?\s*%$/m)?.[0];
 const other = "alsoListedAt" in record && record.alsoListedAt;
 const portals = { california: "California Grants Portal", federal: "Grants.gov" };
@@ -72,8 +73,7 @@ const portals = { california: "California Grants Portal", federal: "Grants.gov" 
       {grant && <div data-current>
         <p class="muted">Check the details on the official page before you apply.
           We can’t tell you whether your business qualifies.</p>
-        {grant.deadline.note && grant.deadline.note.toLowerCase() !== "ongoing" &&
-          <p><strong>Deadline note</strong><br />{grant.deadline.note}</p>}
+        {note && <p><strong>Deadline note</strong><br />{note}</p>}
         <h2>Who can apply</h2>
         <p>{grant.eligibilityNotes || "The listing has no eligibility notes. Check the official page."}</p>
         <h2>About this funding</h2>

@@ -23,6 +23,13 @@ export function searchAddress(fields: FormData, source: Source) {
   return params;
 }
 
+// The search page keeps its tab, words and filters in its address.
+export function searchReturn(referrer: string, origin: string): string {
+  if (!URL.canParse(referrer)) return "/";
+  const from = new URL(referrer);
+  return from.origin === origin && from.pathname === "/" ? "/" + from.search : "/";
+}
+
 export function readSearch(params: URLSearchParams) {
   const tab: Source = params.get("tab") === "federal" ? "federal" : "california";
   const sort = params.get("sort");

@@ -90,6 +90,15 @@ export function deadlineTiming(date: string, today: string) {
   return { closed: isBefore(date, today), relative: days < 0 ? "" : relative, urgent: days >= 0 && days <= 7 };
 }
 
+// California supplies its closing time as a timestamp. Midnight means no time was given.
+export function deadlineNote(note: string | null): string | null {
+  const time = note && /^\d{4}-\d{2}-\d{2}[ T](\d{2}):(\d{2})(?::\d{2})?$/.exec(note);
+  if (!time) return note?.toLowerCase() === "ongoing" ? null : note;
+  const hour = Number(time[1]);
+  if (hour === 0 && time[2] === "00") return null;
+  return `The listing gives a closing time of ${hour % 12 || 12}:${time[2]} ${hour < 12 ? "a.m." : "p.m."}`;
+}
+
 export function forecastStatus(opens: string | null, deadline: string | null, today: string) {
   if (opens && isBefore(opens, today)) return "May be delayed";
   return opens || deadline ? "Expected" : "Date not announced";

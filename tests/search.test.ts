@@ -3,7 +3,7 @@ import { convertCalifornia } from "../scripts/ingest/california";
 import { convertFederal } from "../scripts/ingest/federal";
 import { compactList, grantPages, loadGrants, searchText } from "../src/lib/grants";
 import {
-  award, findListings, matchesAmount, readSearch, searchAddress, type Listing,
+  award, findListings, matchesAmount, readSearch, searchAddress, searchReturn, type Listing,
 } from "../src/lib/search";
 import business from "./fixtures/california/business.json";
 import undated from "./fixtures/federal/280970.json";
@@ -159,5 +159,13 @@ test("the compact list keeps eligibility for every open row and leaves official 
     expect(officialLinks.get(id)).toBe(officialUrl);
     expect(listingInfo[id]).toEqual({ eligibilityNotes, geography });
     expect(index[id]).toContain(description);
+  }
+});
+
+test("the way back from a grant page keeps the search, but only from this site's search page", () => {
+  const site = "https://example.org";
+  expect(searchReturn(site + "/?category=Energy&tab=federal", site)).toBe("/?category=Energy&tab=federal");
+  for (const other of ["", site + "/", site + "/grants/ca-1086/?x=1", "https://other.example/?q=water"]) {
+    expect(searchReturn(other, site)).toBe("/");
   }
 });

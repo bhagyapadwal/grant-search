@@ -10,7 +10,7 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
 - **Last finished step:** 1B.3, grant pages and a static 404. On 2026-12-31, after being asked to check the 1B.2 Professional list search page at computer and phone width, the owner replied "everything looks fine". Only `src/lib/grants.ts` accesses the current and archived snapshots for the website.
-- **Tests:** `npm run check` passed with 136 tests, zero Astro diagnostics and 696 pages built. All 485 open and 209 forecast pages returned HTTP 200 and matched the snapshot text and links. Two unknown paths returned the custom 404. The snapshot has no archive or cross-listings and no completely missing contacts. Tests model these cases with source fixtures.
+- **Tests:** `npm run check` passed with 138 tests, zero Astro diagnostics and 696 pages built. All 485 open and 209 forecast pages returned HTTP 200 and matched the snapshot text and links. Two unknown paths returned the custom 404. The snapshot has no archive or cross-listings and no completely missing contacts. Tests model these cases with source fixtures.
 - **Verification limits:** Temporary DOM stand-ins checked the built scripts, including all 485 search links, California midnight closure, forecasts and stale warnings. The grant layout was not checked visually. T3’s browser needs missing system libraries and there is no project-local test browser.
 
 ## Next step
@@ -76,6 +76,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Use California calendar days for source age, and check the date again on return to the page and once a minute while open.
 
 - Use one static route for current and archived grants so the address survives closure. Recompute forecast labels when the California date changes. Hide details on closure while keeping the title, agency, search and official links.
+- The back link on a grant page returns to the visitor's tab, words and filters when they came from search, and otherwise to `/`. Show California's deadline timestamps as a plain closing time, and hide a midnight time because it means none was given.
 - Share the header, footer and date checks with search. Keep contact details as escaped text because source fields can contain free-form notes. Use Astro’s container with Vitest to render fixture pages without adding a browser or dependency.
 
 ## Problems and lessons
@@ -103,6 +104,7 @@ None.
 
 ## Session log
 
+- **2026-12-31, Claude Code (Opus 5.6):** Reviewed 1B.3. All 694 pages matched the saved data. Fixed the back link, which dropped the search, and raw timestamps on eight California pages.
 - **2026-12-31, Codex:** Completed 1B.3 and checked the built site. Left the existing [preview](http://127.0.0.1:4321/) running. Examples include [full details](http://127.0.0.1:4321/grants/ca-193827/), [missing amount](http://127.0.0.1:4321/grants/ca-195684/), [loan](http://127.0.0.1:4321/grants/ca-1848/), [forecast](http://127.0.0.1:4321/grants/fed-359142/) and [long title](http://127.0.0.1:4321/grants/fed-357288/).
 
 - **2026-12-31, Claude Code (Opus 5.6):** Reviewed 1B.2, matched 12 searches and filters against the saved data, and recorded the owner's approval. No code changes.

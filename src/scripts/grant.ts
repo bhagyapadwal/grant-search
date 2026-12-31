@@ -1,5 +1,8 @@
 import { calendarLabels, deadlineTiming, forecastStatus } from "../lib/dates";
+import { searchReturn } from "../lib/search";
 import { watchDates } from "./dates";
+
+document.querySelector<HTMLAnchorElement>(".back")!.href = searchReturn(document.referrer, location.origin);
 
 const { california, federal } = document.querySelector<HTMLElement>("#updates")!.dataset;
 const status = document.querySelector<HTMLElement>("#status")!;

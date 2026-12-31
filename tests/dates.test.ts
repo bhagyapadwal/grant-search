@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { calendarLabels, californiaToday, daysUntil, hasDeadlinePassed, sourceUpdate } from "../src/lib/dates";
+import { calendarLabels, californiaToday, daysUntil, deadlineNote, hasDeadlinePassed, sourceUpdate } from "../src/lib/dates";
 
 test.each([
   ["2026-12-31", "2027-01-01T07:59:59.999Z", "2027-01-01T08:00:00Z"],
@@ -32,4 +32,15 @@ test("last updates use California days and warn only after day three or if missi
   expect(sourceUpdate(updated, "2027-01-02")).toEqual({ label: "December 30, 2026", stale: false });
   expect(sourceUpdate(updated, "2027-01-03").stale).toBe(true);
   expect(sourceUpdate(null, "2027-01-03").stale).toBe(true);
+});
+
+test("deadline notes show a plain closing time and keep any other wording", () => {
+  const time = (value: string) => deadlineNote(`2027-01-05 ${value}`);
+  expect(time("16:00:00")).toBe("The listing gives a closing time of 4:00 p.m.");
+  expect(time("11:59:00")).toBe("The listing gives a closing time of 11:59 a.m.");
+  expect(time("12:30:00")).toBe("The listing gives a closing time of 12:30 p.m.");
+  expect(time("00:00:00")).toBeNull();
+  expect(deadlineNote("Late 2027")).toBe("Late 2027");
+  expect(deadlineNote("Ongoing")).toBeNull();
+  expect(deadlineNote(null)).toBeNull();
 });
