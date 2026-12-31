@@ -8,17 +8,17 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Current status
 
-- **Phase:** 1A. Local Git repository on main.
+- **Phase:** 1A. Step 1A.6 is implemented locally on main, blocked on GitHub setup and first-push approval. No remote is configured.
 - **Last finished step:** 1A.5, combine, check and save. Owner confirmed the five California listings for 1A.4.
 - **Tests:** `npm run check` passed with 108 tests, no Astro diagnostics and a successful build. Two live runs on 2026-12-30 differed only in the two source timestamps. Both read 26 California listings (2,071 total rows) and 798 federal listings, with no fetch failures. Saved 485 open grants and loans and 209 forecasts. No cross-listings or archive entries on this first snapshot.
 
 ## Next step
 
-**1A.6 Run it every day.** Once authorized, check GitHub readiness and add the scheduled and manual workflow. Verify both runs and arrange the owner's failed-run notification check. Ask before the first push.
+**1A.6 Run it every day (unfinished).** Get the repository URL and approval below. Verify the target, main as default branch and free Actions access. Pull with rebase before pushing. If the remote is empty and cannot be pulled, ask the owner how to handle the first push. Verify a normal manual run and a real scheduled run. Record their links and the failed notification test link, then obtain owner confirmation.
 
 ## Unfinished work
 
-None for 1A.5. No scheduling or remote work started.
+`.github/workflows/daily.yml` is local only. No push or GitHub run has occurred. Local Bash syntax checks and mocked Git/npm tests passed for manual options, collection failure, pull and check failures, concurrent data changes, unchanged and changed output. GitHub workflow execution remains unverified. Neither data file changed.
 
 ## How to run
 
@@ -38,7 +38,7 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
-In the same environment, `npm run ingest` fetches both sources and updates `data/grants.json` and `data/archive.json`. The dry command `npm run ingest:dry` uses the same checks and prints samples without saving. Pass `-- --force` only for verified count drops. It bypasses count thresholds for both sources, including zero California business listings, but does not override invalid responses or failed requests.
+Use `npm run ingest:dry` locally for checks and samples without saving. The workflow runs `npm run ingest` to save both files. Manual `force` passes `-- --force` only for verified count drops. It bypasses count thresholds for both sources, including zero California business listings, but does not override invalid responses or failed requests.
 
 ## Decisions
 
@@ -54,9 +54,12 @@ In the same environment, `npm run ingest` fetches both sources and updates `data
 - Source counts track listings before filtering so hidden forecasts do not trigger drop checks. A California business count drop over 50% warns. Invalid or incomplete California results retain the previous source. More than 5% federal detail failures preserves the last good count and timestamp while saving good changes.
 - The public list is `grants`. For matching nonempty numbers prefer an open entry, then an existing public ID, then California. Keep the second source record in `secondaryListings` for recovery during outages. Sort all lists by ID.
 - Use California calendar days. Keep delayed forecasts through day 180 and undated forecasts through the one-year update anniversary. Hide undated forecasts without an update date. Expire archived entries on day 180.
+- Serialize manual and scheduled runs. Pull with autostash after collection and stop if main's data changed during the fetch. Check before publishing only the two data files. Report collection failure after publishing so healthy source updates survive.
+- Manual `test_failure` exits before checkout so the notification check cannot affect grant data. Both manual options default to off.
 
 ## Problems and lessons
 
+- The sandbox stalled Node's Bash subprocess checks. Stopped that attempt and reran the isolated shell checks with mocked commands and timeouts successfully.
 - The first cross-listing transition test incorrectly included the open California row on day one. Corrected the input so it first appears on day two. The original date assertions now pass.
 - Grants.gov sometimes omits the inactive detail section. Validate only the current one. Fixture tests initially failed on HTML entity decoding and timer mocking. They now check decoded titles and the exact delays requested from Node's promise timers.
 - Three category warnings came from Grants.gov's explanatory “Other” label. All mapped to Other and counted.
@@ -66,7 +69,9 @@ In the same environment, `npm run ingest` fetches both sources and updates `data
 
 ## Waiting on owner
 
-Nothing for 1A.5. Before 1A.6 the owner needs a GitHub repository and failed-workflow notifications enabled.
+- Provide the repository URL without credentials and authorize connecting to GitHub, pushing the tracked project and history to main, and testing Actions at no cost.
+- [GitHub notification settings](https://github.com/settings/notifications) — enable Actions notifications for failures. [Who gets notified](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs) — use the owner's account to trigger the test.
+- **1A.6 owner check pending.** Confirm receipt of the deliberate failure notification. No run link exists yet.
 
 ## Parked ideas
 
@@ -74,6 +79,7 @@ Nothing for 1A.5. Before 1A.6 the owner needs a GitHub repository and failed-wor
 
 ## Session log
 
+- **2026-12-30, Codex:** Added and locally checked the daily and manual workflow for 1A.6. Waiting for the repository URL and first-push permission before live checks.
 - **2026-12-30, Codex:** Owner confirmed 1A.4. Completed 1A.5. Two live runs produced the same 694 visible listings, excluding 130 stale forecasts including FDA REACH.
 - **2026-12-30, Codex:** Owner confirmed 1A.3. Added California conversion, fixtures and dry run. All 26 records converted. Stopped at the 1A.4 owner check.
 - **2026-12-30, Codex:** Implemented the federal dry run and tested ten fixtures. All 798 details converted. Stopped at the 1A.3 owner check.

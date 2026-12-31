@@ -1,0 +1,79 @@
+name: Daily grant update
+
+on:
+  schedule:
+    - cron: '17 13 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Allow verified count drops for this run
+        type: boolean
+        default: false
+      test_failure:
+        description: Test failure notifications without updating data
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-grant-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deliberately fail for the owner notification check
+        if: github.event_name == 'workflow_dispatch' && inputs.test_failure
+        run: |
+          echo "::error::Intentional notification test. No data was fetched or saved."
+          exit 1
+
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.x'
+      - run: npm ci --no-fund
+
+      - name: Collect grants
+        id: ingest
+        # A source failure still leaves validated updates from the healthy source.
+        continue-on-error: true
+        env:
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+        run: |
+          if [[ "$FORCE" == true ]]; then
+            npm run ingest -- --force
+          else
+            npm run ingest
+          fi
+
+      - name: Pull latest code and check the update
+        run: |
+          base=$(git rev-parse HEAD)
+          git pull --rebase --autostash origin main
+          if ! git diff --quiet "$base" HEAD -- data/grants.json data/archive.json; then
+            echo "::error::Grant data changed on main during collection. Run again on the latest data."
+            exit 1
+          fi
+          npm run check
+
+      - name: Publish changed data
+        run: |
+          git add -- data/grants.json data/archive.json
+          if git diff --cached --quiet; then
+            echo "No grant changes."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update daily grant data" -- data/grants.json data/archive.json
+          git push origin HEAD:main
+
+      - name: Report collection failure after saving good updates
+        if: steps.ingest.outcome == 'failure'
+        run: exit 1
