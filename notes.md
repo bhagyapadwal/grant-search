@@ -8,17 +8,17 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Current status
 
-- **Phase:** 1A. Step 1A.6 awaits live verification. The owner authorized the first push and no-cost workflow runs. Origin is [grant-search](https://github.com/bhagyapadwal/grant-search), a public repository with main as its default branch.
+- **Phase:** 1A. Step 1A.6 is blocked on Git authentication. The owner authorized the first push and no-cost workflow runs. Origin is [grant-search](https://github.com/bhagyapadwal/grant-search), a public repository with main as its default branch.
 - **Last finished step:** 1A.5, combine, check and save. Owner confirmed the five California listings for 1A.4.
 - **Tests:** `npm run check` passed with 108 tests, no Astro diagnostics and a successful build. Two live runs on 2026-12-30 differed only in the two source timestamps. Both read 26 California listings (2,071 total rows) and 798 federal listings, with no fetch failures. Saved 485 open grants and loans and 209 forecasts. No cross-listings or archive entries on this first snapshot.
 
 ## Next step
 
-**1A.6 Run it every day (unfinished).** Verify the workflow is on main after the first push. Check a normal manual run and a scheduled run in [Daily grant update](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml). Once notifications are enabled, trigger the deliberate failure from the owner's account. Record the run links and obtain owner confirmation.
+**1A.6 Run it every day (unfinished).** With approved authentication, run `git pull --rebase --ff-only origin main` then push main with upstream tracking. Check a normal manual run and a scheduled run in [Daily grant update](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml). Once notifications are enabled, trigger the deliberate failure from the owner's account. Record the run links and obtain owner confirmation.
 
 ## Unfinished work
 
-All three GitHub runs remain unverified. Local Bash syntax checks and mocked Git/npm tests passed for manual options, collection failure, pull and check failures, concurrent data changes, unchanged and changed output. Neither data file changed.
+The first push failed before upload because Git could not authenticate inside the project. GitHub still has only its initial commit. All three workflow runs are pending. Local Bash syntax checks and mocked Git/npm tests passed for manual options, collection failure, pull and check failures, concurrent data changes, unchanged and changed output. Neither data file changed.
 
 ## How to run
 
@@ -59,6 +59,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Problems and lessons
 
+- Plain pull with rebase tried to replay the local history again after the merge. Aborted the replay, verified origin/main was already an ancestor and added `--ff-only` to the pull. It succeeded without rewriting local commits.
 - The first pull hit an add/add conflict with GitHub’s initial Python `.gitignore`. Aborted the rebase and merged both histories to preserve the original data commit. Kept both sets of rules with an exception for `src/lib/`, which the Python template would otherwise hide.
 - The sandbox stalled Node's Bash subprocess checks. Stopped that attempt and reran the isolated shell checks with mocked commands and timeouts successfully.
 - The first cross-listing transition test incorrectly included the open California row on day one. Corrected the input so it first appears on day two. The original date assertions now pass.
@@ -70,6 +71,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
+- Git needs authentication for the approved push. Requested permission for a temporary private credential file because it may be outside the project. No external credentials accessed.
 - [GitHub notification settings](https://github.com/settings/notifications) — the owner has not yet enabled Actions notifications for failures. [Who gets notified](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs) — use the owner's account to trigger the test.
 - **1A.6 owner check pending.** Confirm receipt of the deliberate failure notification. No run link exists yet.
 
