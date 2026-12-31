@@ -35,3 +35,16 @@ export function federalDate(value: string | null): string | null {
 export function portalDate(value: string | null): string | null {
   return value?.match(/^(\d{4}-\d{2}-\d{2})(?:[ T]\d{2}:\d{2}:\d{2})?$/)?.[1] ?? null;
 }
+
+// Calendar arithmetic only. Comparisons still use the original YYYY-MM-DD strings.
+export function daysAgo(today: string, days: number): string {
+  return Temporal.PlainDate.from(today).subtract({ days }).toString();
+}
+
+export function yearAgo(today: string): string {
+  return Temporal.PlainDate.from(today).subtract({ years: 1 }).toString();
+}
+
+export function earliest(a: string, b: string): string {
+  return isBefore(a, b) ? a : b;
+}

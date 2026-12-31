@@ -9,17 +9,16 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 ## Current status
 
 - **Phase:** 1A. Local Git repository on main.
-- **Last finished step:** 1A.3, federal fetch and conversion. Owner confirmed the five listings.
-- **In progress:** 1A.4, California fetch and conversion. Only the owner check remains.
-- **Tests:** `npm run check` passed with 79 tests and a successful static build. The 2026-12-30 dry run converted all 26 California business listings (2,071 rows overall) and 798 federal listings (459 posted, 339 forecasted) with zero failures.
+- **Last finished step:** 1A.5, combine, check and save. Owner confirmed the five California listings for 1A.4.
+- **Tests:** `npm run check` passed with 108 tests, no Astro diagnostics and a successful build. Two live runs on 2026-12-30 differed only in the two source timestamps. Both read 26 California listings (2,071 total rows) and 798 federal listings, with no fetch failures. Saved 485 open grants and loans and 209 forecasts. No cross-listings or archive entries on this first snapshot.
 
 ## Next step
 
-**1A.4 owner check.** Await the owner's confirmation of the five California records below. Resolve any discrepancies before marking this step complete.
+**1A.6 Run it every day.** Once authorized, check GitHub readiness and add the scheduled and manual workflow. Verify both runs and arrange the owner's failed-run notification check. Ask before the first push.
 
 ## Unfinished work
 
-The five California comparisons under “Waiting on owner” are pending. Step 1A.5 has not started.
+None for 1A.5. No scheduling or remote work started.
 
 ## How to run
 
@@ -39,7 +38,7 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
-In the same environment, `npm run ingest:dry` queries California and Grants.gov separately. It prints counts and five random records per source without writing grant data. It includes all forecasts before the filtering planned in 1A.5.
+In the same environment, `npm run ingest` fetches both sources and updates `data/grants.json` and `data/archive.json`. The dry command `npm run ingest:dry` uses the same checks and prints samples without saving. Pass `-- --force` only for verified count drops. It bypasses count thresholds for both sources, including zero California business listings, but does not override invalid responses or failed requests.
 
 ## Decisions
 
@@ -52,8 +51,13 @@ In the same environment, `npm run ingest:dry` queries California and Grants.gov 
 - California fixtures retain ten real rows and the separate table count, omitting search indexes and unused metadata. All 26 live listings were active, so a clearly marked test varies a real row to exercise forecast handling.
 - Preserve the original deadline time and any matching explanation alongside the percentage. Treat a $1 range minimum as a placeholder for both observed maximums ($190,000 and $1,000,000).
 
+- Source counts track listings before filtering so hidden forecasts do not trigger drop checks. A California business count drop over 50% warns. Invalid or incomplete California results retain the previous source. More than 5% federal detail failures preserves the last good count and timestamp while saving good changes.
+- The public list is `grants`. For matching nonempty numbers prefer an open entry, then an existing public ID, then California. Keep the second source record in `secondaryListings` for recovery during outages. Sort all lists by ID.
+- Use California calendar days. Keep delayed forecasts through day 180 and undated forecasts through the one-year update anniversary. Hide undated forecasts without an update date. Expire archived entries on day 180.
+
 ## Problems and lessons
 
+- The first cross-listing transition test incorrectly included the open California row on day one. Corrected the input so it first appears on day two. The original date assertions now pass.
 - Grants.gov sometimes omits the inactive detail section. Validate only the current one. Fixture tests initially failed on HTML entity decoding and timer mocking. They now check decoded titles and the exact delays requested from Node's promise timers.
 - Three category warnings came from Grants.gov's explanatory “Other” label. All mapped to Other and counted.
 - The read-only sandbox blocked initial writes and npm registry access. Project-scoped writes and an approved registry install worked. npm confirmed the cache and dependency directory are inside `grant`.
@@ -62,13 +66,7 @@ In the same environment, `npm run ingest:dry` queries California and Grants.gov 
 
 ## Waiting on owner
 
-Compare these five random listings with the California portal. All five were active with ongoing deadlines and no matching requirement on 2026-12-30.
-
-- [1131](https://www.grants.ca.gov/?p=1131) — State Water Resources Control Board, Replacing, Removing, or Upgrading Underground Storage Tanks, grant, amount not listed.
-- [1848](https://www.grants.ca.gov/?p=1848) — State Treasurer's Office, CPCFA Exempt Facility Bond Financing Program, loan, $1,500,000 to $550,000,000.
-- [1647](https://www.grants.ca.gov/?p=1647) — Department of Public Health, Civil Money Penalty Reinvestment, grant, amount not listed.
-- [129153](https://www.grants.ca.gov/?p=129153) — Department of Housing and Community Development, 2025 Multifamily Finance Super NOFA – Los Angeles, grant and loan, amount not listed.
-- [59151](https://www.grants.ca.gov/?p=59151) — Ocean Protection Council, Senate Bill 1 Sea Level Rise Adaptation – Track 1, grant, $200,000 to $1,500,000.
+Nothing for 1A.5. Before 1A.6 the owner needs a GitHub repository and failed-workflow notifications enabled.
 
 ## Parked ideas
 
@@ -76,6 +74,7 @@ Compare these five random listings with the California portal. All five were act
 
 ## Session log
 
+- **2026-12-30, Codex:** Owner confirmed 1A.4. Completed 1A.5. Two live runs produced the same 694 visible listings, excluding 130 stale forecasts including FDA REACH.
 - **2026-12-30, Codex:** Owner confirmed 1A.3. Added California conversion, fixtures and dry run. All 26 records converted. Stopped at the 1A.4 owner check.
 - **2026-12-30, Codex:** Implemented the federal dry run and tested ten fixtures. All 798 details converted. Stopped at the 1A.3 owner check.
 - **2026-12-30, Codex:** Completed 1A.2. Added grant and archive validation, category mappings and California date helpers. All 37 tests passed, including winter and summer midnight boundaries.
