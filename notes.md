@@ -8,17 +8,17 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Current status
 
-- **Phase:** 1A. Step 1A.6 is implemented locally on main, blocked on GitHub setup and first-push approval. No remote is configured.
+- **Phase:** 1A. Step 1A.6 awaits live verification. The owner authorized the first push and no-cost workflow runs. Origin is [grant-search](https://github.com/bhagyapadwal/grant-search), a public repository with main as its default branch.
 - **Last finished step:** 1A.5, combine, check and save. Owner confirmed the five California listings for 1A.4.
 - **Tests:** `npm run check` passed with 108 tests, no Astro diagnostics and a successful build. Two live runs on 2026-12-30 differed only in the two source timestamps. Both read 26 California listings (2,071 total rows) and 798 federal listings, with no fetch failures. Saved 485 open grants and loans and 209 forecasts. No cross-listings or archive entries on this first snapshot.
 
 ## Next step
 
-**1A.6 Run it every day (unfinished).** Get the repository URL and approval below. Verify the target, main as default branch and free Actions access. Pull with rebase before pushing. If the remote is empty and cannot be pulled, ask the owner how to handle the first push. Verify a normal manual run and a real scheduled run. Record their links and the failed notification test link, then obtain owner confirmation.
+**1A.6 Run it every day (unfinished).** Verify the workflow is on main after the first push. Check a normal manual run and a scheduled run in [Daily grant update](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml). Once notifications are enabled, trigger the deliberate failure from the owner's account. Record the run links and obtain owner confirmation.
 
 ## Unfinished work
 
-`.github/workflows/daily.yml` is local only. No push or GitHub run has occurred. Local Bash syntax checks and mocked Git/npm tests passed for manual options, collection failure, pull and check failures, concurrent data changes, unchanged and changed output. GitHub workflow execution remains unverified. Neither data file changed.
+All three GitHub runs remain unverified. Local Bash syntax checks and mocked Git/npm tests passed for manual options, collection failure, pull and check failures, concurrent data changes, unchanged and changed output. Neither data file changed.
 
 ## How to run
 
@@ -59,6 +59,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Problems and lessons
 
+- The first pull hit an add/add conflict with GitHub’s initial Python `.gitignore`. Aborted the rebase and merged both histories to preserve the original data commit. Kept both sets of rules with an exception for `src/lib/`, which the Python template would otherwise hide.
 - The sandbox stalled Node's Bash subprocess checks. Stopped that attempt and reran the isolated shell checks with mocked commands and timeouts successfully.
 - The first cross-listing transition test incorrectly included the open California row on day one. Corrected the input so it first appears on day two. The original date assertions now pass.
 - Grants.gov sometimes omits the inactive detail section. Validate only the current one. Fixture tests initially failed on HTML entity decoding and timer mocking. They now check decoded titles and the exact delays requested from Node's promise timers.
@@ -69,8 +70,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- Provide the repository URL without credentials and authorize connecting to GitHub, pushing the tracked project and history to main, and testing Actions at no cost.
-- [GitHub notification settings](https://github.com/settings/notifications) — enable Actions notifications for failures. [Who gets notified](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs) — use the owner's account to trigger the test.
+- [GitHub notification settings](https://github.com/settings/notifications) — the owner has not yet enabled Actions notifications for failures. [Who gets notified](https://docs.github.com/en/actions/concepts/workflows-and-actions/notifications-for-workflow-runs) — use the owner's account to trigger the test.
 - **1A.6 owner check pending.** Confirm receipt of the deliberate failure notification. No run link exists yet.
 
 ## Parked ideas
@@ -79,7 +79,8 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
-- **2026-12-30, Codex:** Added and locally checked the daily and manual workflow for 1A.6. Waiting for the repository URL and first-push permission before live checks.
+- **2026-12-30, Codex:** Connected the approved public repository and resolved the initial ignore file conflict for 1A.6.
+- **2026-12-30, Codex:** Added and locally checked the daily and manual workflow for 1A.6.
 - **2026-12-30, Codex:** Owner confirmed 1A.4. Completed 1A.5. Two live runs produced the same 694 visible listings, excluding 130 stale forecasts including FDA REACH.
 - **2026-12-30, Codex:** Owner confirmed 1A.3. Added California conversion, fixtures and dry run. All 26 records converted. Stopped at the 1A.4 owner check.
 - **2026-12-30, Codex:** Implemented the federal dry run and tested ten fixtures. All 798 details converted. Stopped at the 1A.3 owner check.
