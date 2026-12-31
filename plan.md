@@ -608,6 +608,15 @@ Ask 3 to 5 California business owners to find a grant while you watch. Record wh
 
 **Done when:** **[Owner check]** you agree that the most serious problems are fixed.
 
+### 1B.8 Hide test listings
+Approved by the owner on 2026-12-31, to be done after the other 1B steps. Grants.gov publishes test records that are not real opportunities. Change the daily job to leave out every listing whose agency is exactly "IV&V Test Agency" (2 on 2026-12-31: `fed-364105` and `fed-364292`).
+
+- Match the agency name, not the word "test". Real grants use that word too, such as `fed-357434` from the National Institutes of Health.
+- Remove the listings before saving, but after the safety checks count them, so the counts still match `hitCount`.
+- Do not put them in the archive, so they get no "no longer listed" page.
+
+**Done when:** tests cover a test listing, a real grant with "test" in its title, and the archive rule. After the next run on GitHub, neither test listing is on the site.
+
 ---
 
 # Phase 2: Email alerts
