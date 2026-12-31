@@ -104,7 +104,7 @@ Do not stop to ask about small choices that are already allowed. Decide, record 
 ### Rules for every agent
 
 1. **Start** by reading `plan.md` and `notes.md`, then run `git status` and the tests. If the notes and the code disagree, trust the code and correct the notes. If the notes and `plan.md` disagree, stop and ask the owner.
-2. **Do one step, then stop.** Take steps in order and follow "Stay on task". A step is finished only when its "Done when" check passes. For anything marked **[Owner check]**, never confirm it yourself. List the links and a one-line summary for each under "Waiting on owner" in `notes.md`, then ask the owner. The step stays unfinished until they confirm.
+2. **Do one step, then stop.** Take steps in order, apart from exceptions the owner has approved and written into this plan, and follow "Stay on task". A step is finished only when its "Done when" check passes. For anything marked **[Owner check]**, never confirm it yourself. List the links and a one-line summary for each under "Waiting on owner" in `notes.md`, then ask the owner. The step stays unfinished until they confirm.
 3. **Update `notes.md`** after every finished step, before stopping, and whenever something surprising turns up. Do not leave it for the end, because a session can stop without warning.
 4. **Run `npm run check` before every commit.** If it fails, fix the problem. If you cannot, leave the work uncommitted and record it under "Unfinished work". Commit the code and the `notes.md` update together after each step.
 5. **Be honest in the notes.** Record failing tests, skipped work and guesses as exactly that.
@@ -485,10 +485,16 @@ Merge both sources, combine grants whose official numbers match, apply the forec
 - A grant listed in both sources, and a vague date
 
 ### 1A.6 Run it every day
-Add a GitHub Actions workflow with a daily schedule and a manual button. Schedule it at `17 13 * * *` (5:17 or 6:17 a.m. in California), because GitHub warns of delays at the start of each hour. It runs the job, pulls the latest code, then commits `data/grants.json` and `data/archive.json`.
+
+> **Approved exception (2026-12-31):** steps 1B.1 to 1B.5 may go ahead while 1A.6 waits for its first successful scheduled run. **1A.6 must be finished before 1B.6 starts.** Until then, the owner starts the job by hand on GitHub every day or two so the data stays fresh.
+
+Add a GitHub Actions workflow with a daily schedule and a manual button. Schedule it at `23 13 * * *` (5:23 or 6:23 a.m. in California), because GitHub warns of delays at the start of each hour. It runs the job, pulls the latest code, then commits `data/grants.json` and `data/archive.json`.
+
+**Only the owner changes the schedule line, from their own GitHub account.** GitHub sends failure emails for scheduled runs to whoever last edited it, so an agent's edit could send them nowhere.
 
 **Done when:**
 - One manual run and one scheduled run both succeed.
+- **[Owner check]** You made the latest change to the schedule line from your own GitHub account.
 - **[Owner check]** You received GitHub's notification for a deliberately failed run.
 
 > GitHub turns off scheduled workflows in public repositories after 60 days without activity. The daily commit should prevent this. If the data stops updating, check here first.
@@ -508,6 +514,21 @@ Add a GitHub Actions workflow with a daily schedule and a manual button. Schedul
 | **Upcoming** | Forecasted grants, with their "Expected", "May be delayed" or "Date not announced" label |
 | **Saved** | Grants bookmarked on this device |
 | **About** | Sources, limits of the data, privacy and disclaimer |
+
+## Design preferences
+
+**Status: waiting for the owner. Do not start 1B.2 until this section is filled in.**
+
+Before 1B.2, ask the owner for:
+
+- **Overall feel**, such as simple, friendly or professional
+- **Colours** they like or want to avoid
+- **Two or three websites** whose look they like, and what they like about each
+- **Site name and logo**, if they have them
+
+Write the answers here in place of this list. The owner's reply is permission to edit this section only. If they have no preference, suggest one simple direction and wait for a yes.
+
+Whatever the style, keep text easy to read and meet the accessibility rules in 1B.5. Never copy another site's logo, images or text.
 
 ## California and Federal tabs
 
@@ -550,12 +571,13 @@ Build `src/lib/grants.ts` and generate the compact list and the full search text
 **Done when:** tests pass and no other website file reads the JSON directly. This includes the archive.
 
 ### 1B.2 Search page
-Build the tabs, cards, keyword search, filters, sorting and shareable address. Write the filter logic as separate, tested functions. Include a helpful "no results" message with a button to clear filters.
+Follow "Design preferences" above. Build the tabs, cards, keyword search, filters, sorting and shareable address. Write the filter logic as separate, tested functions. Include a helpful "no results" message with a button to clear filters.
 
 **Done when:**
 - Each filter works alone and combined, including several categories at once and grants with only one amount listed.
 - California opens first, both tabs show correct counts, and reloading keeps the tab and search.
 - The page works at phone width.
+- **[Owner check]** You have opened the page and approve how it looks, at both computer and phone width. The agent must start a local preview and give you the link. Do not start 1B.3 before this, because later pages reuse the same style.
 
 ### 1B.3 Grant pages
 Show the key facts, tags, description, eligibility notes, contact details and a clear "View official listing" button. For archived grants, show a short page: "This grant closed on [date]" or "This grant is no longer listed", with the official link and a link back to search. Add a helpful "page not found" page for anything older.
@@ -573,6 +595,8 @@ Write the About page. Check keyboard use, screen reader labels, colour contrast 
 **Done when:** automated accessibility checks find no serious problems, and the whole search journey works by keyboard alone.
 
 ### 1B.6 Launch
+**Do not start until 1A.6 is finished.**
+
 Deploy to Cloudflare Pages from GitHub Actions after each code change on the main branch and after each daily data update. Build and deploy inside the daily workflow itself, because a commit made by a workflow does not normally start another one.
 
 **Done when:**
@@ -650,6 +674,9 @@ Others: private and foundation grants, limits already filled in for California g
 
 - [ ] Create a GitHub account and repository (before 1A.6)
 - [ ] Turn on GitHub notifications for failed workflows (before 1A.6)
+- [ ] Change the schedule to `23 13 * * *` in `.github/workflows/daily.yml` on GitHub, from your own account (1A.6)
+- [ ] Start the daily job by hand every day or two until the schedule works (1A.6)
+- [ ] Give your design preferences (before 1B.2)
 - [ ] Create a free Cloudflare account and add its API token to GitHub's encrypted secrets, never to a file or chat (before 1B.6)
 - [ ] Choose a site name and, if wanted, buy a domain (before 1B.6)
 - [ ] Find 3 to 5 business owners to test the site (before 1B.7)
