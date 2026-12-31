@@ -9,12 +9,12 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 ## Current status
 
 - **Phase:** 1A. Local Git repository on main.
-- **Last finished step:** 1A.1, project setup (this initial commit).
-- **Tests:** npm run check passed on Node 26.13.0. One sample test passed, Astro reported no diagnostics and the static build completed with zero pages.
+- **Last finished step:** 1A.2, shared grant format and California dates.
+- **Tests:** `npm run check` passed with 37 tests, no Astro diagnostics and a successful static build (zero pages).
 
 ## Next step
 
-**1A.2 Define the grant format.** Implement the schema, category table and California date helpers in `src/lib/schema.ts` and `src/lib/dates.ts`. Test valid and invalid records and a deadline that is still today in California when UTC is already tomorrow.
+**1A.3 Fetch and convert federal grants.** Start with about 10 real Grants.gov responses in `tests/fixtures/` covering open, forecasted, missing amount and missing deadline. Build and test the converter, add `npm run ingest:dry`, compare live counts with `hitCount` and prepare 5 random listings for the owner check.
 
 ## Unfinished work
 
@@ -41,7 +41,9 @@ The offline install was verified with the populated project cache. On a fresh ch
 ## Decisions
 
 - Use Astro's default static build and empty folder placeholders to keep the layout in Git without starting later steps. The sample test checks the required Node major version.
-- Use a commit-only Codex identity for setup to avoid reading or changing the owner's global Git configuration.
+- Use a commit-only Codex identity to avoid reading or changing the owner's global Git configuration.
+- Infer both record types from strict Zod schemas so validation and TypeScript stay in sync. Zod was already cached through Astro and is now a direct dependency.
+- Map source labels to unique categories in first-seen order so aliases do not produce duplicate tags. Date helpers accept a clock instant for repeatable tests across California midnight.
 
 ## Problems and lessons
 
@@ -59,6 +61,7 @@ None.
 
 ## Session log
 
+- **2026-12-30, Codex:** Completed 1A.2. Added grant and archive validation, category mappings and California date helpers. All 37 tests passed, including winter and summer midnight boundaries.
 - **2026-12-30, Codex:** Set up Git, Astro, TypeScript 6, Vitest, agent instructions and local caches. Verified the offline install and all three checks.
 - **2026-12-30, Claude Code (Opus 5.6):** Added the "Stay on task" scope and stopping rules to `plan.md`, as asked by the owner. No code written.
 - **2026-12-30, Claude Code (Opus 5.6):** Reviewed outside criticism against live data and updated `plan.md`, as approved by the owner. Email alerts are now Phase 2 and the application checker is Phase 3. No code written.
