@@ -29,3 +29,9 @@ export function federalDate(value: string | null): string | null {
   if (!month) return null;
   return `${named[3]}-${String(month).padStart(2, "0")}-${named[2].padStart(2, "0")}`;
 }
+
+// The portal uses a space for opening/deadline times and T for LastUpdated.
+// Keep calendar dates as written, without interpreting times as UTC.
+export function portalDate(value: string | null): string | null {
+  return value?.match(/^(\d{4}-\d{2}-\d{2})(?:[ T]\d{2}:\d{2}:\d{2})?$/)?.[1] ?? null;
+}

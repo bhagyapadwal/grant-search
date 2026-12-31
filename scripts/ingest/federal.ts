@@ -1,7 +1,7 @@
-import { compile } from "html-to-text";
 import { z } from "zod";
 import { federalDate } from "../../src/lib/dates.ts";
 import { grantSchema, mapCategories, type Grant } from "../../src/lib/schema.ts";
+import { text } from "./text.ts";
 
 const optionalText = z.string().nullish();
 const label = z.object({ description: z.string() });
@@ -36,20 +36,6 @@ const detail = z.object({
   synopsis: z.unknown().optional(),
   forecast: z.unknown().optional(),
 });
-
-const plainText = compile({
-  wordwrap: false,
-  selectors: [
-    { selector: "a", format: "inline" },
-    { selector: "img", format: "skip" },
-  ],
-});
-
-function text(value: string | null | undefined): string | null {
-  if (!value) return null;
-  const cleaned = plainText(value).replace(/\u200b/g, "").trim();
-  return cleaned && !/^none$/i.test(cleaned) ? cleaned : null;
-}
 
 function amount(value: string | null | undefined): number | null {
   const raw = text(value);

@@ -9,17 +9,17 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 ## Current status
 
 - **Phase:** 1A. Local Git repository on main.
-- **Last finished step:** 1A.2, shared grant format and California dates.
-- **In progress:** 1A.3, federal fetch and conversion. Only the owner check remains.
-- **Tests:** `npm run check` passed with 57 tests, no Astro diagnostics and a successful static build. Live run on 2026-12-30 matched both hitCounts (459 posted, 339 forecasted, 798 converted, 0 failed).
+- **Last finished step:** 1A.3, federal fetch and conversion. Owner confirmed the five listings.
+- **In progress:** 1A.4, California fetch and conversion. Only the owner check remains.
+- **Tests:** `npm run check` passed with 79 tests and a successful static build. The 2026-12-30 dry run converted all 26 California business listings (2,071 rows overall) and 798 federal listings (459 posted, 339 forecasted) with zero failures.
 
 ## Next step
 
-**1A.3 owner check.** Await confirmation of the five records below. Address any discrepancies before marking 1A.3 complete. The owner also requested 1A.4, which has not started.
+**1A.4 owner check.** Await the owner's confirmation of the five California records below. Resolve any discrepancies before marking this step complete.
 
 ## Unfinished work
 
-The five federal comparisons under “Waiting on owner” are pending.
+The five California comparisons under “Waiting on owner” are pending. Step 1A.5 has not started.
 
 ## How to run
 
@@ -39,7 +39,7 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
-In the same environment, `npm run ingest:dry` queries Grants.gov and prints counts and five random records without writing grant data. It includes all forecasts before the filtering planned in 1A.5.
+In the same environment, `npm run ingest:dry` queries California and Grants.gov separately. It prints counts and five random records per source without writing grant data. It includes all forecasts before the filtering planned in 1A.5.
 
 ## Decisions
 
@@ -49,6 +49,8 @@ In the same environment, `npm run ingest:dry` queries Grants.gov and prints coun
 - Map source labels to unique categories in first-seen order so aliases do not produce duplicate tags. Date helpers accept a clock instant for repeatable tests across California midnight.
 - Keep only the fields used from ten real detail responses in `tests/fixtures/federal/` to exclude response tokens and unrelated data. Use the current status because a posted grant may retain its old forecast.
 - Use four workers and retry failed requests after 1 and 2 seconds. Node 26 runs the TypeScript entry point directly. A local declaration types the approved JavaScript-only html-to-text package.
+- California fixtures retain ten real rows and the separate table count, omitting search indexes and unused metadata. All 26 live listings were active, so a clearly marked test varies a real row to exercise forecast handling.
+- Preserve the original deadline time and any matching explanation alongside the percentage. Treat a $1 range minimum as a placeholder for both observed maximums ($190,000 and $1,000,000).
 
 ## Problems and lessons
 
@@ -60,13 +62,13 @@ In the same environment, `npm run ingest:dry` queries Grants.gov and prints coun
 
 ## Waiting on owner
 
-Please compare the 2026-12-30 random sample with Grants.gov, including the unusual test listing and old forecast. Dates below are opening and deadline. Forecast dates are estimates.
+Compare these five random listings with the California portal. All five were active with ongoing deadlines and no matching requirement on 2026-12-30.
 
-- [PAR-25-211](https://www.grants.gov/search-results-detail/356925) — NIH, Precision Probiotic Therapies, posted grant, 2024-10-31 to 2027-06-02, amount not listed.
-- [PAR-28-030](https://www.grants.gov/search-results-detail/359827) — NIH, ClinGen Genomic Curation Expert Panels, posted grant, 2026-12-03 to 2029-05-25, maximum $175,000.
-- [RFA-RM-28-002](https://www.grants.gov/search-results-detail/363799) — NIH Director's New Innovator Award, forecast grant, 2027-03-15 to 2027-08-19, $475,000 minimum and maximum.
-- [IVV-FT-OPP-11192026112006](https://www.grants.gov/search-results-detail/364292) — IV&V Test Agency, posted grant, 2026-11-19 to 2027-11-19, $1 to $10.
-- [FOR-FD-23-006](https://www.grants.gov/search-results-detail/341723) — FDA OMHHE REACH, forecast cooperative agreement, 2023-01-03 to 2023-03-03, amount not listed.
+- [1131](https://www.grants.ca.gov/?p=1131) — State Water Resources Control Board, Replacing, Removing, or Upgrading Underground Storage Tanks, grant, amount not listed.
+- [1848](https://www.grants.ca.gov/?p=1848) — State Treasurer's Office, CPCFA Exempt Facility Bond Financing Program, loan, $1,500,000 to $550,000,000.
+- [1647](https://www.grants.ca.gov/?p=1647) — Department of Public Health, Civil Money Penalty Reinvestment, grant, amount not listed.
+- [129153](https://www.grants.ca.gov/?p=129153) — Department of Housing and Community Development, 2025 Multifamily Finance Super NOFA – Los Angeles, grant and loan, amount not listed.
+- [59151](https://www.grants.ca.gov/?p=59151) — Ocean Protection Council, Senate Bill 1 Sea Level Rise Adaptation – Track 1, grant, $200,000 to $1,500,000.
 
 ## Parked ideas
 
@@ -74,6 +76,7 @@ Please compare the 2026-12-30 random sample with Grants.gov, including the unusu
 
 ## Session log
 
+- **2026-12-30, Codex:** Owner confirmed 1A.3. Added California conversion, fixtures and dry run. All 26 records converted. Stopped at the 1A.4 owner check.
 - **2026-12-30, Codex:** Implemented the federal dry run and tested ten fixtures. All 798 details converted. Stopped at the 1A.3 owner check.
 - **2026-12-30, Codex:** Completed 1A.2. Added grant and archive validation, category mappings and California date helpers. All 37 tests passed, including winter and summer midnight boundaries.
 - **2026-12-30, Codex:** Set up Git, Astro, TypeScript 6, Vitest, agent instructions and local caches. Verified the offline install and all three checks.
