@@ -1,0 +1,133 @@
+---
+import { loadGrants } from "../lib/grants";
+import { amounts, fundingNames, money, sources } from "../lib/search";
+import "../styles/search.css";
+
+const { grants } = loadGrants();
+const open = grants.filter(g => g.status === "open");
+const categories = [...new Set(open.flatMap(g => g.categories))].sort();
+const agencies = [...new Set(open.map(g => g.agency))].sort();
+const name = "California Business Grant Finder";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{name}</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="/">{name}</a>
+        <a href="/" aria-current="page">Search</a>
+      </div>
+    </header>
+    <main class="wrap">
+      <form id="search" autocomplete="off" role="search">
+        <div class="heading">
+          <h1>Grants and loans for California businesses</h1>
+          <label>Search title, agency, number or description
+            <input type="search" name="q" id="keyword" />
+          </label>
+          <p id="warning" class="urgent" role="alert" hidden></p>
+        </div>
+        <aside aria-label="Search filters">
+          <button type="button" id="toggle" aria-controls="filters" aria-expanded="false">Filters</button>
+          <div id="filters">
+            <fieldset>
+              <legend>Category</legend>
+              {categories.map(category => (
+                <label><input type="checkbox" name="category" value={category} />{category}</label>
+              ))}
+            </fieldset>
+            <fieldset>
+              <legend>Funding type</legend>
+              {Object.entries(fundingNames).map(([value, label]) => (
+                <label><input type="checkbox" name="type" value={value} />{label}</label>
+              ))}
+            </fieldset>
+            <label>Deadline
+              <select name="deadline">
+                <option value="">Any date</option>
+                <option value="30">Next 30 days</option>
+                <option value="90">Next 90 days</option>
+                <option value="ongoing">Ongoing</option>
+              </select>
+            </label>
+            <fieldset class="amounts">
+              <legend>Award amount</legend>
+              {["min", "max"].map(bound => (
+                <select name={bound} aria-label={bound === "min" ? "Lowest amount" : "Highest amount"}>
+                  <option value="">{bound === "min" ? "No minimum" : "No maximum"}</option>
+                  {amounts.map(n => <option value={n}>{money(n)}</option>)}
+                </select>
+              ))}
+              <label><input type="checkbox" name="unlisted" checked />Include grants with no amount listed</label>
+            </fieldset>
+            <label>Matching funds
+              <select name="match">
+                <option value="">Any</option>
+                <option value="no">Not required</option>
+                <option value="yes">Required</option>
+              </select>
+            </label>
+            <label>Agency
+              <select name="agency">
+                <option value="">Any agency</option>
+                {agencies.map(agency => <option value={agency}>{agency}</option>)}
+              </select>
+            </label>
+          </div>
+        </aside>
+        <div class="results">
+          <div role="tablist" aria-label="Source">
+            {Object.entries(sources).map(([key, label]) => (
+              <button type="button" role="tab" id={key} aria-controls={key + "-results"}
+                aria-selected={key === "california" ? "true" : "false"} tabindex={key === "california" ? 0 : -1}>
+                {label} (<span>…</span>)
+              </button>
+            ))}
+          </div>
+          <div class="toolbar">
+            <p><span id="count" role="status">Loading listings…</span>
+              <button type="button" class="text" id="clear" hidden>Clear filters</button>
+            </p>
+            <label>Sort by
+              <select name="sort" id="sort">
+                <option value="">Nearest deadline</option>
+                <option value="newest">Newest</option>
+                <option value="amount">Largest amount</option>
+              </select>
+            </label>
+          </div>
+          <noscript>Turn on JavaScript to search these listings.</noscript>
+          {Object.keys(sources).map(key => (
+            <section role="tabpanel" tabindex="0" id={key + "-results"} aria-labelledby={key} hidden={key !== "california"}>
+              {key === "federal" && <p class="notice">Federal grants are nationwide and most are for health research.
+                Some have location limits. Check eligibility on the official page before you apply.</p>}
+              <div class="list"></div>
+            </section>
+          ))}
+          <button type="button" class="primary" id="more" hidden>Show more</button>
+        </div>
+      </form>
+    </main>
+    <footer>
+      <div class="wrap">
+        <p>This is an independent site. It is not run by any government agency.</p>
+        <p>Check the official page for eligibility and details before you apply.</p>
+        <p id="updates"></p>
+        <details>
+          <summary>What do the funding terms mean?</summary>
+          <p><strong>Cooperative agreement</strong> works like a grant, with the agency closely involved in the work.</p>
+          <p><strong>Matching funds</strong> are your share of the project costs.</p>
+          <p><strong>Reimbursement</strong> means you pay expenses first and get eligible costs paid back later.</p>
+        </details>
+      </div>
+    </footer>
+    <script>
+      import "../scripts/search";
+    </script>
+  </body>
+</html>

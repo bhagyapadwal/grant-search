@@ -517,16 +517,13 @@ Add a GitHub Actions workflow with a daily schedule and a manual button. Schedul
 
 ## Design preferences
 
-**Status: waiting for the owner. Do not start 1B.2 until this section is filled in.**
+**Status: chosen by the owner on 2026-12-31. 1B.2 can start.**
 
-Before 1B.2, ask the owner for:
-
-- **Overall feel**, such as simple, friendly or professional
-- **Colours** they like or want to avoid
-- **Two or three websites** whose look they like, and what they like about each
-- **Site name and logo**, if they have them
-
-Write the answers here in place of this list. The owner's reply is permission to edit this section only. If they have no preference, suggest one simple direction and wait for a yes.
+- **Overall feel:** professional and plain, not flashy. In the owner's words: "This is a grant finder not like a sales pitch."
+- **Design:** "2. Professional list" in `frontend_design.html`. Filters stay at the side, and grants run as rows in deadline order. The file is a mockup to follow for looks, not code or data to reuse as is.
+- **Colours:** the ones in that design. The owner named no others to use or avoid.
+- **Example websites:** none given.
+- **Site name and logo:** not chosen yet. Use "California Business Grant Finder" as plain text until the owner picks a name before 1B.6.
 
 Whatever the style, keep text easy to read and meet the accessibility rules in 1B.5. Never copy another site's logo, images or text.
 

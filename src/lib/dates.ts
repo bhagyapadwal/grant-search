@@ -48,3 +48,38 @@ export function yearAgo(today: string): string {
 export function earliest(a: string, b: string): string {
   return isBefore(a, b) ? a : b;
 }
+
+// Subtract calendar days, independently of the visitor's time zone and DST.
+// Use the numeric parts only. Never parse a deadline as a timestamp.
+function dayNumber(day: string): number {
+  const [year, month, date] = day.split("-").map(Number);
+  return Date.UTC(year, month - 1, date) / 86_400_000;
+}
+
+export function daysUntil(day: string, today: string): number {
+  return dayNumber(day) - dayNumber(today);
+}
+
+export function compareDays(a: string, b: string): number {
+  return a === b ? 0 : isBefore(a, b) ? -1 : 1;
+}
+
+const monthNames = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+export function calendarLabels(day: string) {
+  const [year, month, date] = day.split("-").map(Number);
+  return {
+    short: `${months[month - 1]} ${date}`,
+    month: `${monthNames[month - 1]} ${year}`,
+    full: `${monthNames[month - 1]} ${date}, ${year}`,
+  };
+}
+
+export function sourceUpdate(timestamp: string | null, today: string) {
+  if (!timestamp) return { label: "Update date not listed", stale: true };
+  const updated = californiaToday(new Date(timestamp));
+  return { label: calendarLabels(updated).full, stale: daysUntil(today, updated) > 3 };
+}

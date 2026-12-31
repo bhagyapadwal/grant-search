@@ -8,15 +8,17 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Current status
 
-- **Phase:** 1B, waiting for design preferences. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
+- **Phase:** 1B. 1B.2 Search page is implemented in the owner’s Professional list design and unfinished pending phone verification and owner approval. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
 - **Last finished step:** 1B.1, load the data. Only `src/lib/grants.ts` accesses the current and archived snapshots for the website.
-- **Tests:** `npm run check` passed with 112 tests and a successful static build. Verified both generated files against all 694 published records (485 open and 209 upcoming). The snapshot has no archive entries or secondary listings, so tests model those cases with saved fixtures.
+- **Tests:** `npm run check` passed with 127 tests, no Astro diagnostics and a successful static build. A temporary DOM stand-in ran the built script against the snapshot and checked 26 California and 459 federal listings, links, paging, tab keys, filters, lazy search, no matches, reload, reset, date rollover and stale warnings.
 
 ## Next step
 
-Ask the owner for the design preferences in `plan.md` and record their answers there before starting **1B.2 Search page**.
+Stay on **1B.2 Search page**. Start the preview for the owner and get their computer and phone-width checks below. Do not start 1B.3.
 
 ## Unfinished work
+
+**1B.2 Search page.** The layout and phone interaction remain unverified in a real browser. No test browser was installed inside the project, and T3 preview needs missing system libraries. The DOM stand-in cannot check layout. The local Astro preview was tested and stopped.
 
 **1A.6 Run it every day.** Finish this before 1B.6. One check remains:
 
@@ -46,6 +48,8 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
+After a build, run `./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321` with the same project-local exports. Astro starts a background server here. Stop it with `./node_modules/.bin/astro preview stop` and confirm with `./node_modules/.bin/astro preview status`. The home page, shared search, CSS, script and both JSON files returned HTTP 200.
+
 Use `npm run ingest:dry` locally for checks and samples without saving. The workflow runs `npm run ingest` to save both files. Manual `force` passes `-- --force` only for verified count drops. It bypasses count thresholds for both sources, including zero California business listings, but does not override invalid responses or failed requests.
 
 ## Decisions
@@ -66,7 +70,11 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Manual `test_failure` exits before checkout so the notification check cannot affect grant data. Both manual options default to off.
 
 - The owner confirmed changing the schedule line to `23 13 * * *` from their own GitHub account (commit `9e318d6`). That 1A.6 owner check is complete. Do not edit the line.
-- Reuse the daily job's read-only `readState` validation at build time. Keep the archive separate for grant pages. Generate `/grant-list.json` with summaries and source timestamps and `/grant-search.json` with the four keyword fields keyed by ID so the browser can defer the larger download. Measured 81,359 and 258,766 bytes gzipped, respectively, on December 31.
+- Reuse the daily job's read-only `readState` validation at build time. Keep the archive separate for grant pages. Generate `/grant-list.json` with summaries and source timestamps and `/grant-search.json` with the four keyword fields keyed by ID so the browser can defer the larger download. The list now includes official links, eligibility notes and geography for open results only. Measured 99,548 and 258,766 bytes gzipped, respectively, on December 31.
+- Sort Newest by `firstSeenOpen` so a former forecast counts when first seen open. Until 1B.3, titles go directly to the official listing. Show the other official link for a cross-listing.
+
+- Use the largest listed amount (maximum, otherwise minimum) for amount sorting. Break sort ties by deadline. Stack the two amount menus to fit the sidebar. Stack row contents at 900px and collapse filters at 700px to leave room for long titles.
+- Use California calendar days for source age, and check the date again on return to the page and once a minute while open.
 
 ## Problems and lessons
 
@@ -83,8 +91,11 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
+- **1B.2 computer:** [Search](http://127.0.0.1:4321/) — check the sidebar, tabs and rows at computer width and confirm the design.
+- **1B.2 phone:** [Search](http://127.0.0.1:4321/) — narrow the same browser to about 390px, try Filters and both tabs, and confirm the layout.
+
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
-- **Before 1B.2:** design preferences. See `plan.md`.
+- **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
 ## Parked ideas
 
@@ -92,6 +103,9 @@ None.
 
 ## Session log
 
+- **2026-12-31, Codex:** Built and tested the 1B.2 search page, including the approved design edits below in the local commit. Owner review pending. Left the mockup untracked and data unchanged.
+
+- **2026-12-31, Claude Code (Opus 5.6):** Made `frontend_design.html` with three mockups, as asked by the owner. They chose "2. Professional list", now recorded in `plan.md`. A script with a stand-in browser checked counts, filters and all 485 grant pages. The layout was not checked visually because T3's preview browser needs system libraries that require `sudo`. No website code. Mockup stays untracked.
 - **2026-12-31, Codex:** Completed 1B.1 with a shared loader, two static JSON endpoints and four tests. Checked both built files against the snapshot and verified the website's data access. No data changes.
 - **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's schedule confirmation and their decision to hide test listings, now step 1B.8 in `plan.md`. No code changes.
 - **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's approval to start 1B before 1A.6 is finished. Added design preferences, a design check in 1B.2 and the new schedule time to `plan.md`. Rebased local main onto the schedule change made on GitHub. Nothing pushed.

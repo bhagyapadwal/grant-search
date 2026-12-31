@@ -29,7 +29,11 @@ function compactGrant(grant: Grant) {
 
 export function compactList() {
   const { grants, lastUpdated } = loadGrants();
-  return { lastUpdated, grants: grants.map(compactGrant) };
+  // Only open rows need official links and eligibility disclosures on the search page.
+  const listingInfo = Object.fromEntries(grants.filter(g => g.status === "open").map(
+    ({ id, officialUrl, eligibilityNotes, geography }) => [id, { officialUrl, eligibilityNotes, geography }],
+  ));
+  return { lastUpdated, grants: grants.map(compactGrant), listingInfo };
 }
 
 export function searchText() {
