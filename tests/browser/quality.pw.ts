@@ -1,6 +1,7 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { loadGrants } from "../../src/lib/grants";
+import { federalEligibility } from "../../src/lib/search";
 import { californiaToday, forecastLabel, isBefore } from "../../src/lib/dates";
 
 // Use the built snapshot's real listings. Advance only the browser clock to exercise closure.
@@ -129,6 +130,7 @@ test("pagination, disclosures, no results and keyboard reset", async ({ page }) 
   await expect(summary).toHaveAccessibleName(/^Eligibility.* for .+/);
   await page.keyboard.press("Enter");
   await expect(summary.locator("..")).toHaveJSProperty("open", true);
+  await expect(summary.locator("..").locator("p").first()).toHaveText(federalEligibility);
   await audit(page, "eligibility");
   await tabTo(page, more);
   const rows = page.getByRole("article");

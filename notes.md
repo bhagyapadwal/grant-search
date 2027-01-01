@@ -10,7 +10,7 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
 - **Last finished step:** 1B.5 [About page and quality check](http://127.0.0.1:4321/about/). The owner installed the missing system libraries on 2026-12-31. Chromium ran from the project. All 26 Playwright cases passed. The full keyboard search journey worked at both widths. Axe reported zero critical, serious, moderate or minor violations in 44 scans. Reviewed all 44 screenshots, including open Filters, the longest titles, delayed forecasts and mixed Saved statuses. No real screen reader was tested.
-- **Checks:** `npm run check` passed 173 tests, zero Astro diagnostics and 699 pages. Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
+- **Checks:** `npm run check` passed 174 tests, zero Astro diagnostics and 699 pages. Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
 - **Speed:** Cold gzip loads in seconds (computer/phone) were Search 4.277/4.282, grant ca-1086 1.478/1.478, Upcoming 2.744/2.755, Saved 2.174/2.174, About 1.390/1.374 and 404 0.956/0.920. Search loaded 109,152 bytes initially. First keyword “water” added 258,766 bytes and 5.812 seconds at both widths. “Loading listings…” and “Searching…” were visible during both waits.
 
 ## Next step
@@ -47,7 +47,7 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
-For 1B.5 use `npm run build && npm run test:browser` with the exports above. Playwright starts and stops a gzip server on 127.0.0.1:4391. Screenshots go in ignored `test-results/`. The installed browser is inside `node_modules` and a clean install removes it. To reinstall only Playwright’s headless shell with these locked packages and the same exports, use `node -e 'const {registry}=require("playwright-core/lib/coreBundle").registry; registry.install([registry.findExecutable("chromium-headless-shell")])'`.
+For 1B.5 use `npm run build && npm run test:browser` with the exports above. To save time, run `npm run test:browser -- quality --fully-parallel --workers=6`, then `npm run test:browser -- speed` alone so other work does not skew the timings. The second run clears the first run’s screenshots unless you pass `--output`. Playwright starts and stops a gzip server on 127.0.0.1:4391. Screenshots go in ignored `test-results/`. The installed browser is inside `node_modules` and a clean install removes it. To reinstall only Playwright’s headless shell with these locked packages and the same exports, use `node -e 'const {registry}=require("playwright-core/lib/coreBundle").registry; registry.install([registry.findExecutable("chromium-headless-shell")])'`.
 
 After a build, run `./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321` with the same project-local exports. Astro starts a background server here. Stop it with `./node_modules/.bin/astro preview stop` and confirm with `./node_modules/.bin/astro preview status`. The home page, shared search, CSS, script and both JSON files returned HTTP 200.
 
@@ -55,6 +55,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Decisions
 
+- Above federal eligibility notes, on grant pages and in Eligibility disclosures, say “Grants.gov lists this as open to businesses or to any applicant. The agency adds these notes:” (owner approved 2026-12-31). Most federal notes name only extra applicant types. The sentence holds because the daily job requests only codes 22, 23 and 99. Recheck it if those codes change.
 - Describe updates as scheduled because the first scheduled success is unconfirmed. Recheck About’s privacy wording at launch against actual hosting, URL logging and analytics settings. No host promises.
 - Use `*.pw.ts` to separate browser tests from Vitest. Check 1280×800 and 375×812 with a keyboard, axe and screenshots. Speed tests disable caching and use 400 kbps down, 200 kbps up and 400 ms latency. Use real grants and advance the browser clock for closure because the archive is empty.
 - Skip links bypass navigation and filters. Identify the grant in eligibility disclosures, match saved button labels to the visible state and use level-two headings for ungrouped results.
@@ -109,7 +110,6 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 ## Waiting on owner
 
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
-- **Federal “Who can apply” wording:** 374 of 668 federal listings start “Other Eligible Applicants” and name only extra applicant types. Only 30 of the 587 with notes mention businesses, although our Grants.gov search requires codes 22, 23 or 99. Readers could think businesses cannot apply. Proposed: one introductory sentence, with no data change. Needs the owner’s approval.
 - **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
 ## Parked ideas
@@ -119,6 +119,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2026-12-31, Claude:** Added the owner-approved federal eligibility sentence. It appears on all 587 federal pages with notes and on none of the other 107. All 174 tests and 26 browser tests passed, and load times did not change. The owner approved the About wording.
 - **2026-12-31, Claude:** Independently reran the 1B.5 checks on `f33aa89` (173 tests, 26 browser tests, all passed) and viewed the main screenshots at both widths. No layout faults needing a fix. Found the federal “Who can apply” gap listed under “Waiting on owner”.
 - **2026-12-31, Codex:** Finished 1B.5. Balanced amount and date wrapping, separated Saved countdowns, collapsed oversized whitespace only for display, kept decorative symbols out of the Filters label and cleared loading dots after failed requests. Added full-page shots and tests for the longest titles and mixed Saved statuses.
 - **2026-12-31, Codex:** Added About and the 1B.5 quality suite. Fixed header focus and labels. Corrected a missing space after the Grants.gov link found in built HTML. Confirmed the existing preview serves About and left it running. Chromium initially lacked system libraries.

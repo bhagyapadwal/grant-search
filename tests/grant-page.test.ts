@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { convertCalifornia } from "../scripts/ingest/california";
 import { convertFederal } from "../scripts/ingest/federal";
 import type { ArchivedGrant, Grant } from "../src/lib/schema";
+import { federalEligibility } from "../src/lib/search";
 import GrantPage from "../src/pages/grants/[id].astro";
 import business from "./fixtures/california/business.json";
 import synopsis from "./fixtures/federal/363546.json";
@@ -40,6 +41,15 @@ test("cross-listed pages show both official links, full text and escaped source 
   expect(html).not.toContain("<script>alert");
   expect(html).toContain("Test matching note");
   expect(html).toContain("Test deadline note");
+});
+
+test("only federal notes say the listing is open to businesses or any applicant", async () => {
+  const notes = "Other Eligible Applicants: Regional Organizations";
+  const html = await render({ ...fed, eligibilityNotes: notes });
+  expect(html.indexOf(federalEligibility)).toBeGreaterThan(html.indexOf("Who can apply"));
+  expect(html.indexOf(notes)).toBeGreaterThan(html.indexOf(federalEligibility));
+  expect(await render({ ...fed, eligibilityNotes: null })).not.toContain(federalEligibility);
+  expect(await render({ ...ca, eligibilityNotes: notes })).not.toContain(federalEligibility);
 });
 
 test("missing fields have readable alternatives and vague dates keep their wording", async () => {

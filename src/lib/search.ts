@@ -11,6 +11,8 @@ export const fundingNames = {
   grant: "Grant", loan: "Loan", "cooperative-agreement": "Cooperative agreement",
   contract: "Contract", other: "Other",
 };
+// True of every federal listing because the daily job asks Grants.gov only for codes 22, 23 and 99.
+export const federalEligibility = "Grants.gov lists this as open to businesses or to any applicant. The agency adds these notes:";
 export const amounts = [10000, 50000, 100000, 500000, 1000000, 5000000];
 
 export function searchAddress(fields: FormData, source: Source) {
