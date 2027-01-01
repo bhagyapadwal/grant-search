@@ -42,7 +42,9 @@ export function daysAgo(today: string, days: number): string {
 }
 
 export function yearAgo(today: string): string {
-  return Temporal.PlainDate.from(today).subtract({ years: 1 }).toString();
+  // Keep this usable in browsers without Temporal. Feb 29 always follows a non-leap year.
+  const year = Number(today.slice(0, 4)) - 1;
+  return year + (today.endsWith("-02-29") ? "-02-28" : today.slice(4));
 }
 
 export function earliest(a: string, b: string): string {
@@ -99,9 +101,20 @@ export function deadlineNote(note: string | null): string | null {
   return `The listing gives a closing time of ${hour % 12 || 12}:${time[2]} ${hour < 12 ? "a.m." : "p.m."}`;
 }
 
-export function forecastStatus(opens: string | null, deadline: string | null, today: string) {
-  if (opens && isBefore(opens, today)) return "May be delayed";
-  return opens || deadline ? "Expected" : "Date not announced";
+export const forecastNames = {
+  expected: "Expected",
+  "may-be-delayed": "May be delayed",
+  "date-not-announced": "Date not announced",
+};
+
+// The collector and the browser must hide the same forecasts on the same day.
+export function forecastLabel(opens: string | null, deadline: string | null, updated: string | null, today: string) {
+  if (deadline && isBefore(deadline, today)) return null;
+  if (opens && isBefore(opens, today)) {
+    return !deadline && daysUntil(today, opens) > 180 ? null : "may-be-delayed";
+  }
+  if (opens || deadline) return "expected";
+  return updated && !isBefore(updated, yearAgo(today)) ? "date-not-announced" : null;
 }
 
 export function sourceDates(lastUpdated: Record<"california" | "federal", string | null>, today: string) {
@@ -112,4 +125,10 @@ export function sourceDates(lastUpdated: Record<"california" | "federal", string
     updates: `Last updated — California Grants Portal: ${ca.label}. Grants.gov: ${us.label}.`,
     warning: names.length ? names.join(" and ") + " listings may be out of date. Check the official page." : "",
   };
+}
+
+// Saved dates come from editable browser storage.
+export function isCalendarDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  return new Date(dayNumber(value) * 86_400_000).toISOString().slice(0, 10) === value;
 }

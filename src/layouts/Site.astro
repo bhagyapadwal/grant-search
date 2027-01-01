@@ -5,9 +5,10 @@ import "../styles/search.css";
 
 interface Props {
   title?: string;
+  section?: "upcoming" | "saved";
   lastUpdated?: GrantList["lastUpdated"];
 }
-const { title, lastUpdated } = Astro.props;
+const { title, section, lastUpdated } = Astro.props;
 const name = "California Business Grant Finder";
 ---
 <!doctype html>
@@ -21,7 +22,11 @@ const name = "California Business Grant Finder";
     <header>
       <div class="wrap">
         <a href="/">{name}</a>
-        <a href="/" aria-current={title ? undefined : "page"}>Search</a>
+        <nav aria-label="Main">
+          <a href="/" aria-current={title ? undefined : "page"}>Search</a>
+          <a href="/upcoming/" aria-current={section === "upcoming" ? "page" : undefined}>Upcoming</a>
+          <a href="/saved/" aria-current={section === "saved" ? "page" : undefined}>Saved</a>
+        </nav>
       </div>
     </header>
     <main class="wrap">

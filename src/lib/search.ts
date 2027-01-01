@@ -1,4 +1,4 @@
-import { compareDays, daysUntil, isBefore } from "./dates";
+import { compareDays, daysUntil, forecastLabel, isBefore } from "./dates";
 import type { compactList } from "./grants";
 
 export type GrantList = ReturnType<typeof compactList>;
@@ -27,7 +27,11 @@ export function searchAddress(fields: FormData, source: Source) {
 export function searchReturn(referrer: string, origin: string): string {
   if (!URL.canParse(referrer)) return "/";
   const from = new URL(referrer);
-  return from.origin === origin && from.pathname === "/" ? "/" + from.search : "/";
+  if (from.origin !== origin) return "/";
+  if (from.pathname === "/") return "/" + from.search;
+  if (from.pathname === "/upcoming/" || from.pathname === "/upcoming") return "/upcoming/";
+  if (from.pathname === "/saved/" || from.pathname === "/saved") return "/saved/";
+  return "/";
 }
 
 export function readSearch(params: URLSearchParams) {
@@ -82,6 +86,14 @@ function compareListings(a: Listing, b: Listing, sort: string): number {
   if (left.date || right.date) return left.date ? -1 : 1;
   if (left.kind === right.kind) return 0;
   return left.kind === "ongoing" ? -1 : 1;
+}
+
+export function upcomingListings<T extends Listing>(grants: T[], today: string) {
+  return grants.flatMap<T>(grant => {
+    if (grant.status !== "upcoming") return [];
+    const label = forecastLabel(grant.opens, grant.deadline.date, grant.sourceUpdated, today);
+    return label ? [{ ...grant, forecastLabel: label }] : [];
+  }).sort((a, b) => compareListings(a, b, "deadline"));
 }
 
 export function findListings(grants: Listing[], search: Search, today: string, index: SearchIndex) {

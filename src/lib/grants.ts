@@ -21,7 +21,7 @@ export function grantPages() {
   }));
 }
 
-function compactGrant(grant: Grant) {
+export function compactGrant(grant: Grant) {
   const {
     id, source, alsoListedAt, status, title, agency, number, fundingTypes, categories,
     shortText, amountMin, amountMax, matching, opens, opensNote, deadline, forecastLabel,

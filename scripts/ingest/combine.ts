@@ -1,4 +1,4 @@
-import { californiaToday, daysAgo, earliest, isBefore, yearAgo } from "../../src/lib/dates.ts";
+import { californiaToday, daysAgo, earliest, forecastLabel, isBefore } from "../../src/lib/dates.ts";
 import type { ArchivedGrant, Grant } from "../../src/lib/schema.ts";
 import { checkSources, type Fetches } from "./safety.ts";
 import type { State } from "./store.ts";
@@ -9,16 +9,9 @@ function expired(deadline: string | null, today: string) {
 
 export function visibleGrant(grant: Grant, today: string): Grant | null {
   const { opens, deadline, sourceUpdated } = grant;
-  if (expired(deadline.date, today)) return null;
-  if (grant.status === "open") return grant;
-
-  if (opens && isBefore(opens, today)) {
-    if (!deadline.date && isBefore(opens, daysAgo(today, 180))) return null;
-    return { ...grant, forecastLabel: "may-be-delayed" };
-  }
-  if (opens || deadline.date) return { ...grant, forecastLabel: "expected" };
-  if (!sourceUpdated || isBefore(sourceUpdated, yearAgo(today))) return null;
-  return { ...grant, forecastLabel: "date-not-announced" };
+  if (grant.status === "open") return expired(deadline.date, today) ? null : grant;
+  const label = forecastLabel(opens, deadline.date, sourceUpdated, today);
+  return label ? { ...grant, forecastLabel: label } : null;
 }
 
 function byId(a: { id: string }, b: { id: string }) {

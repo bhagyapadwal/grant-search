@@ -1,0 +1,25 @@
+---
+import Site from "../layouts/Site.astro";
+import { loadGrants } from "../lib/grants";
+
+const { grants, archive, lastUpdated } = loadGrants();
+const pages = [
+  ...grants.map(({ id, title, status, deadline, opens, sourceUpdated, fundingTypes }) =>
+    ({ id, title, status, deadline, opens, sourceUpdated, fundingTypes })),
+  ...archive.map(({ id, title, reason, deadline }) => ({ id, title, reason, deadline })),
+];
+---
+<Site title="Saved grants" section="saved" lastUpdated={lastUpdated}>
+  <div class="collection">
+    <h1>Saved grants</h1>
+    <p>Grants are saved only in this browser on this device. Clearing site data removes them.</p>
+    <p id="warning" class="urgent" role="alert" hidden></p>
+    <p id="storage-error" class="urgent" role="alert"></p>
+    <p id="count" role="status" tabindex="-1">Loading saved grants…</p>
+    <noscript>Turn on JavaScript to see saved grants.</noscript>
+    <div id="saved" data-pages={JSON.stringify(pages)} data-count={pages.length}></div>
+  </div>
+  <script>
+    import "../scripts/saved";
+  </script>
+</Site>

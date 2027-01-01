@@ -1,8 +1,18 @@
-import { calendarLabels, deadlineTiming, forecastStatus } from "../lib/dates";
+import { calendarLabels, deadlineTiming, forecastLabel, forecastNames } from "../lib/dates";
 import { searchReturn } from "../lib/search";
 import { watchDates } from "./dates";
+import { saveButton } from "./save";
 
-document.querySelector<HTMLAnchorElement>(".back")!.href = searchReturn(document.referrer, location.origin);
+const back = document.querySelector<HTMLAnchorElement>(".back")!;
+const path = searchReturn(document.referrer, location.origin);
+back.href = path;
+if (path === "/upcoming/") back.textContent = "Back to Upcoming";
+if (path === "/saved/") back.textContent = "Back to Saved";
+
+const save = document.querySelector<HTMLElement>("#save")!;
+save.append(saveButton({
+  id: save.dataset.id!, title: document.querySelector("h1")!.textContent!, deadline: save.dataset.date ?? null,
+}));
 
 const { california, federal } = document.querySelector<HTMLElement>("#updates")!.dataset;
 const status = document.querySelector<HTMLElement>("#status")!;
@@ -21,5 +31,12 @@ watchDates({ california: california ?? null, federal: federal ?? null }, today =
     relative.textContent = timing.relative;
     relative.classList.toggle("urgent", timing.urgent);
   }
-  if (forecast) forecast.textContent = forecastStatus(forecast.dataset.opens ?? null, deadline ?? null, today);
+  if (forecast) {
+    const label = forecastLabel(forecast.dataset.opens ?? null, deadline ?? null, forecast.dataset.updated ?? null, today);
+    if (label) forecast.textContent = forecastNames[label];
+    else {
+      for (const node of document.querySelectorAll<HTMLElement>("[data-current]")) node.hidden = true;
+      status.textContent = "This grant is no longer listed.";
+    }
+  }
 });

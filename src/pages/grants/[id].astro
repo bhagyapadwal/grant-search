@@ -1,7 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import Site from "../../layouts/Site.astro";
-import { calendarLabels, californiaToday, deadlineNote, deadlineTiming, forecastStatus, sourceDates } from "../../lib/dates";
+import { calendarLabels, californiaToday, deadlineNote, deadlineTiming, forecastLabel, forecastNames, sourceDates } from "../../lib/dates";
 import { grantPages } from "../../lib/grants";
 import { award, fundingNames } from "../../lib/search";
 import "../../styles/grant.css";
@@ -16,9 +16,11 @@ const today = californiaToday();
 const { warning } = sourceDates(lastUpdated, today);
 const date = "reason" in record ? record.deadline : record.deadline.date;
 const timing = date ? deadlineTiming(date, today) : null;
-const grant = "status" in record && !timing?.closed ? record : null;
+const label = "status" in record && record.status === "upcoming"
+  ? forecastLabel(record.opens, date, record.sourceUpdated, today) : null;
+const grant = "status" in record && !timing?.closed && (record.status === "open" || label) ? record : null;
 const upcoming = grant?.status === "upcoming";
-const removed = "reason" in record && record.reason === "removed";
+const removed = "reason" in record ? record.reason === "removed" : !grant && !timing?.closed;
 const status = removed ? "This grant is no longer listed."
   : date ? `This grant closed on ${calendarLabels(date).full}.` : "This grant closed.";
 const contact = [...new Set(Object.values(grant?.contact ?? {}).filter(Boolean))];
@@ -34,8 +36,8 @@ const portals = { california: "California Grants Portal", federal: "Grants.gov" 
     <p id="warning" class="urgent" role="alert" hidden={!warning}>{warning}</p>
     {grant && <div class="tags" data-current>
       {grant.fundingTypes.map(type => <span class={type}>{fundingNames[type]}</span>)}
-      {upcoming && <span>Upcoming · <strong id="forecast" data-opens={grant.opens}>
-        {forecastStatus(grant.opens, date, today)}
+      {upcoming && <span>Upcoming · <strong id="forecast" data-opens={grant.opens} data-updated={grant.sourceUpdated}>
+        {label && forecastNames[label]}
       </strong></span>}
     </div>}
     <h1>{record.title}</h1>
@@ -67,6 +69,7 @@ const portals = { california: "California Grants Portal", federal: "Grants.gov" 
     <div>
       <div class="actions">
         <a class="primary" href={record.officialUrl}>View official listing</a>
+        <div id="save" data-id={record.id} data-date={date}></div>
         {other && <a href={other.url}>Also listed at {portals[other.source]}</a>}
         {grant?.guidelinesUrl && <a href={grant.guidelinesUrl} data-current>View guidelines</a>}
       </div>

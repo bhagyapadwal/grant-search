@@ -1,7 +1,8 @@
-import { calendarLabels, deadlineTiming } from "../lib/dates";
+import { calendarLabels } from "../lib/dates";
+import { element, row } from "./row";
 import { watchDates } from "./dates";
 import {
-  award, findListings, fundingNames, readSearch, searchAddress, sources,
+  findListings, readSearch, searchAddress, sources,
   type GrantList, type Listing, type SearchIndex, type Source,
 } from "../lib/search";
 
@@ -14,53 +15,6 @@ const more = document.querySelector<HTMLButtonElement>("#more")!;
 const count = document.querySelector("#count")!;
 const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
 const pageSize = 12;
-
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = "", className = "") {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  node.className = className;
-  return node;
-}
-
-function row(grant: Listing, info: GrantList["listingInfo"][string], today: string, grouped: boolean) {
-  const article = element("article");
-  const when = element("div", "", "when");
-  const { date, kind, note } = grant.deadline;
-  if (date) {
-    const { relative, urgent } = deadlineTiming(date, today);
-    const labels = calendarLabels(date);
-    when.append(element("strong", grouped ? labels.short : labels.full),
-      element("span", relative, urgent ? "urgent" : "muted"));
-  } else {
-    when.append(element("strong", kind === "ongoing" ? "Ongoing" : "Deadline not listed"));
-  }
-
-  const body = element("div");
-  const heading = element("h3");
-  const link = element("a", grant.title);
-  link.href = `/grants/${grant.id}/`;
-  heading.append(link);
-  const tags = element("div", "", "tags");
-  for (const type of grant.fundingTypes) tags.append(element("span", fundingNames[type], type));
-  body.append(heading, element("p", grant.agency, "agency"), tags);
-  if (grant.alsoListedAt) {
-    const other = element("a", `Also listed at ${grant.alsoListedAt.source === "federal" ? "Grants.gov" : "California Grants Portal"}`);
-    other.href = grant.alsoListedAt.url;
-    body.append(other);
-  }
-  if (info.eligibilityNotes || info.geography || (kind === "not-listed" && note)) {
-    const details = element("details");
-    details.append(element("summary", kind === "not-listed" && note ? "Eligibility and deadline notes" : "Eligibility"));
-    if (info.eligibilityNotes) details.append(element("p", info.eligibilityNotes));
-    if (info.geography) details.append(element("p", "Location: " + info.geography));
-    if (kind === "not-listed" && note) details.append(element("p", "Deadline: " + note));
-    body.append(details);
-  }
-  const amount = element("p", award(grant), "amount");
-  if (!grant.amountMin && !grant.amountMax) amount.classList.add("muted");
-  article.append(when, body, amount);
-  return article;
-}
 
 function groupTitle({ deadline }: Listing) {
   if (deadline.date) return "Closing in " + calendarLabels(deadline.date).month;
@@ -195,7 +149,7 @@ function start(data: GrantList) {
           group = groupTitle(grant);
           list.append(element("h2", group));
         }
-        const article = row(grant, data.listingInfo[grant.id], today, search.sort === "deadline");
+        const article = row({ ...grant, ...data.listingInfo[grant.id] }, today, search.sort === "deadline");
         list.append(article);
         if (start && shown === start) article.querySelector("a")!.focus();
         shown++;
