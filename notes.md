@@ -11,17 +11,17 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and finished on 2027-01-01. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
 - **1A.6 evidence:** the first [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/runs/53198161906) passed on January 1 at 12:53 p.m. California time. It published 690 grants (26 California open, 456 federal open, 208 upcoming) and the first 5 archived ones. A [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) also passed. The owner made the latest schedule edit (`2c1bbb4`) and received the [failure notification](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673).
 - **Last finished step:** 1B.5 [About page and quality check](http://127.0.0.1:4321/about/). The owner installed the missing system libraries on 2026-12-31. Chromium ran from the project. All 26 Playwright cases passed. The full keyboard search journey worked at both widths. Axe reported zero critical, serious, moderate or minor violations in 44 scans. Reviewed all 44 screenshots, including open Filters, the longest titles, delayed forecasts and mixed Saved statuses. No real screen reader was tested.
-- **1B.6 is unfinished.** Local preparation passed `npm run check` with 188 tests, zero Astro diagnostics and 700 pages. All 14 quality and 12 speed cases passed. Both workflows parsed with Astro’s YAML loader, all 10 shell steps passed `bash -n`, and six fake Git cases passed. The schedule block matches the original byte for byte. No push, workflow run, Cloudflare API call or deployment during preparation.
+- **1B.6 is live but unfinished.** The [first deployment](https://github.com/bhagyapadwal/grant-search/actions/runs/53211521894) published `d1c71a4` to [cabusinessgrants.pages.dev](https://cabusinessgrants.pages.dev/) on 2027-01-01 at 2:47 p.m. California time. All 711 live files matched the local build byte for byte. Missing pages returned 404, JSON revalidated with 304 and no cookies were set. All 14 quality tests and the 6 phone speed tests passed against the live site. `npm run check` passed 188 tests.
 - **Earlier 1B.5 checks.** Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
 - **1B.6 speed checks.** Cold gzip loads in seconds (computer/phone) were Search 4.248/4.254, grant 1.493/1.472, Upcoming 2.748/2.740, Saved 2.181/2.170, About 1.402/1.382 and 404 0.939/0.919. Search loaded 108,042 bytes. First keyword “water” added 257,335 bytes and 5.756/5.775 seconds. Loading messages were visible.
 
 ## Next step
 
-1B.6 Launch. Review the local commit, run `git pull --rebase` before pushing main, then check the [deploy run](https://github.com/bhagyapadwal/grant-search/actions/workflows/deploy.yml) and public site. On 2027-01-01 the owner approved uploading the code to the public repository, the first deployment to `cabusinessgrants.pages.dev` and automatic deployments. Ask before using any other address.
+Finish 1B.6: see “Unfinished work” and “Waiting on owner”. Every push to main deploys the site. The owner approved this on 2027-01-01, and `cabusinessgrants.pages.dev` is the only approved address. Ask before using another.
 
 ## Unfinished work
 
-- Verify the first automatic production deployment, address availability, both secrets and Pages Edit permission. Check real routes, custom 404 status, JSON revalidation and analytics settings. Confirm a subsequent [daily run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml) updates public timestamps and a failed build leaves production unchanged. Local tests cannot prove GitHub scheduling, concurrency, failure emails, API responses or serving behavior.
+- Confirm that the next [daily run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml) deploys and changes the public update dates, and that a failed build leaves the live site unchanged. Neither has happened on GitHub yet.
 - Keep watching the schedule. GitHub started no run for the 5:17 a.m. slot on December 31, and the January 1 run began 7.5 hours after its 5:23 a.m. slot, 46 minutes after the owner added the 2:07 p.m. and 5:37 p.m. backups. Which slot it served is not shown publicly. The 2:07 p.m. run had not started by 2:24 p.m. If whole days are missed, ask the owner about a free Cloudflare timer that starts the workflow.
 
 ## How to run
@@ -115,7 +115,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 - **After deployment**, open [California Business Grant Finder](https://cabusinessgrants.pages.dev/) on a computer and phone. Confirm it looks right on both and typing in search feels quick on the phone.
 - **Privacy wording** on [About](http://127.0.0.1:4321/about/) is unchanged. The proposed addition for approval is “Our host, Cloudflare, receives your IP address and the page addresses you open, including any search words and filters in them.”
-- **Cloudflare:** on 2026-12-31 the owner kept Cloudflare Pages after comparing alternatives, and added the GitHub secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Only the names were seen. The values and the Pages permission are untested until the first deployment.
+- **Own domain:** on 2027-01-01 the owner asked about using a name.com domain. Cloudflare Pages can keep hosting. A subdomain such as `www` needs only a CNAME record at name.com. The bare domain needs its nameservers moved to Cloudflare. Waiting for the domain name and the choice.
 
 ## Parked ideas
 
@@ -124,6 +124,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2027-01-01, Claude:** Reviewed `d1c71a4` line by line, confirmed `queue: max` in GitHub’s docs and error 8000007 in Wrangler’s source, reran the checks, pushed main and verified the live site.
 - **2027-01-01, Codex** prepared and tested 1B.6 locally with fake Pages responses. Left the preview running and the approved site text unchanged.
 - **2027-01-01, Claude:** Confirmed the first scheduled run and finished 1A.6. Rebased local main onto the new data, which changed local commit IDs. All 174 tests and the 14 page tests passed with it. The speed tests were not rerun because no code changed. Two archived pages showed the right wording.
 - **2027-01-01, Claude:** Checked the schedule through GitHub’s public API. No scheduled run exists. By mistake, `gh auth status` read the owner’s GitHub login settings in `~/.config/gh` outside the project. It changed nothing and the token was hidden from the output. Use the public API instead.
