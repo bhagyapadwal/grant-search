@@ -17,7 +17,8 @@ const agencies = [...new Set(open.map(g => g.agency))].sort();
       </label>
       <p id="warning" class="urgent" role="alert" hidden></p>
     </div>
-    <aside aria-label="Search filters">
+    <div class="filters" role="group" aria-label="Search filters">
+      <a class="skip" href="#results">Skip to results</a>
       <button type="button" id="toggle" aria-controls="filters" aria-expanded="false">Filters</button>
       <div id="filters">
         <fieldset>
@@ -64,8 +65,8 @@ const agencies = [...new Set(open.map(g => g.agency))].sort();
           </select>
         </label>
       </div>
-    </aside>
-    <div class="results">
+    </div>
+    <div class="results" id="results" tabindex="-1">
       <div role="tablist" aria-label="Source">
         {Object.entries(sources).map(([key, label]) => (
           <button type="button" role="tab" id={key} aria-controls={key + "-results"}

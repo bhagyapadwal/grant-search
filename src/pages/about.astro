@@ -1,0 +1,46 @@
+---
+import Site from "../layouts/Site.astro";
+import { californiaToday, sourceDates } from "../lib/dates";
+import { loadGrants } from "../lib/grants";
+
+const { lastUpdated } = loadGrants();
+const { warning } = sourceDates(lastUpdated, californiaToday());
+---
+<Site title="About" section="about" lastUpdated={lastUpdated}>
+  <div class="collection about">
+    <h1>About this grant finder</h1>
+    <p>This free, independent site helps California businesses find grants and loans.
+      No government agency runs it.</p>
+    <p id="warning" class="urgent" role="alert" hidden={!warning}>{warning}</p>
+    <h2>Where listings come from</h2>
+    <p>The <a href="https://www.grants.ca.gov/">California Grants Portal</a> lists state funding.
+      We include open and upcoming listings that name businesses as applicants.</p>
+    <p>Federal listings come from <a href="https://www.grants.gov/">Grants.gov</a>.
+      We include open and upcoming opportunities that name small businesses or other for-profit
+      businesses, or list eligibility as unrestricted.
+      Many fund health research. Some have location limits.</p>
+    <h2>What can change</h2>
+    <p>Updates are scheduled daily but can be delayed. If a source is unavailable, we keep its last
+      available listings. Check the update dates below.</p>
+    <p>Search and Upcoming hide listings once the deadline day ends in California.
+      Upcoming also hides old forecasts without a deadline. Some forecasts never open.</p>
+    <h2>Before you apply</h2>
+    <p>Details can be missing or out of date. Some listings are test entries. A search result doesn’t mean you qualify.
+      Check the agency’s official listing for eligibility, deadlines and how to apply.</p>
+    <h2>Privacy</h2>
+    <p>You don’t need an account. Searches run in your browser. Search words and filters appear in the
+      page address, so they can appear in your browser history and links you share.</p>
+    <p>When you save a listing, this browser stores its ID, title and deadline (if listed) on this device.
+      Remove it on the <a href="/saved/">Saved page</a> or clear site data to remove all saved listings.</p>
+  </div>
+  <script>
+    import { watchDates } from "../scripts/dates";
+    const { california, federal } = document.querySelector<HTMLElement>("#updates")!.dataset;
+    watchDates({ california: california ?? null, federal: federal ?? null }, () => {});
+  </script>
+</Site>
+
+<style>
+  .about { max-width: 68ch; }
+  .about h2 { margin-top: 24px; font-size: 20px; }
+</style>

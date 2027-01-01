@@ -8,7 +8,9 @@ function showState(button: HTMLButtonElement) {
     // Still allow a retry or replacement of a damaged entry.
   }
   button.setAttribute("aria-pressed", String(saved));
-  button.querySelector("span")!.textContent = saved ? "Saved" : "Save";
+  const label = saved ? "Saved" : "Save";
+  button.querySelector("span")!.textContent = label;
+  button.setAttribute("aria-label", label + " " + button.dataset.title);
 }
 
 function refresh() {
@@ -26,7 +28,7 @@ export function saveButton(bookmark: Bookmark) {
   button.type = "button";
   button.className = "save";
   button.dataset.save = bookmark.id;
-  button.setAttribute("aria-label", "Save " + bookmark.title);
+  button.dataset.title = bookmark.title;
   button.innerHTML = '<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1.5h10v13l-5-4-5 4z"/></svg><span></span>';
   const error = document.createElement("p");
   error.setAttribute("role", "alert");

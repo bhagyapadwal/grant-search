@@ -10,14 +10,18 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
 - **Last finished step:** 1B.4 Saved and upcoming grants. The owner confirmed on 2026-12-31 that saved grants survived a real browser restart. The owner reported overdue forecasts appearing first with a red "Closes today" on grants that never opened and chose to keep all visible forecasts with missed openings in their own section at the bottom. That change is implemented.
-- **Tests:** 171 tests passed, Astro reported zero diagnostics and 698 pages built. Fixture tests cover removal, closure, never-opened forecasts and archive expiry. Of 694 built grant pages, only the 49 delayed forecasts had the red tag. All 209 forecasts omitted countdowns. The running preview matched the rebuilt Upcoming, Saved and three sample grant pages, including scripts and styles.
-- **Verification limits:** The built scripts ran with DOM stand-ins. The snapshot showed 160 expected or undated openings and 49 delayed on December 31, then 160 and 47 on January 1 as two deadlines passed. Bridge2AI moved to delayed on January 2. There is no project-local test browser. The revised layout on computer and phone and actual keyboard and screen reader use remain unverified.
+- **1B.5 unfinished.** Built [About](http://127.0.0.1:4321/about/) and updated keyboard navigation and labels. `npm run check` passed with 172 tests, zero Astro diagnostics and 699 pages. Playwright discovered 24 cases, but Chromium could not start. Neither completion check is verified.
+- Static checks found one main heading and an About link on all 699 pages, unique IDs per page, and labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines on white 4.39:1 or better. Header focus was 2.82:1 because the general focus rule won. The more specific white outline gives 12.39:1 on navy.
 
 ## Next step
 
-Wait for the owner. Do not start 1B.5.
+Do step **1B.5 About page and quality check** in `plan.md`. The owner said to start it on 2026-12-31, and GPT is doing the website steps at their request. Do not start 1B.6.
+Resume with the browser suite after the owner resolves the missing system libraries. Review screenshots at both widths, axe findings, keyboard navigation and slow connection timings, fix issues and rerun.
 
 ## Unfinished work
+
+**1B.5.** Project-local Playwright Chromium headless shell 1260 exited before the first test with `error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory`. Neither browser completion check has run. No system packages installed. No axe results, keyboard or screen reader verification, visual review or browser timings yet.
+- Node gzip totals for a cold visit, in bytes include CSS, imported scripts and initial JSON. Search uses 109,079 (97,512 list), keyword search adds 258,766, grant pages 8,766–12,529, Upcoming 47,731, Saved 43,190, About 5,130, 404 2,857. These are sizes only.
 
 **1A.6 Run it every day.** Finish this before 1B.6. One check remains:
 
@@ -47,12 +51,17 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
+For 1B.5 use `npm run build && npm run test:browser` with the exports above. Playwright starts and stops a gzip server on 127.0.0.1:4391. Screenshots go in ignored `test-results/`. The installed browser is inside `node_modules` and a clean install removes it. To reinstall only Playwright’s headless shell with these locked packages and the same exports, use `node -e 'const {registry}=require("playwright-core/lib/coreBundle").registry; registry.install([registry.findExecutable("chromium-headless-shell")])'`.
+
 After a build, run `./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321` with the same project-local exports. Astro starts a background server here. Stop it with `./node_modules/.bin/astro preview stop` and confirm with `./node_modules/.bin/astro preview status`. The home page, shared search, CSS, script and both JSON files returned HTTP 200.
 
 Use `npm run ingest:dry` locally for checks and samples without saving. The workflow runs `npm run ingest` to save both files. Manual `force` passes `-- --force` only for verified count drops. It bypasses count thresholds for both sources, including zero California business listings, but does not override invalid responses or failed requests.
 
 ## Decisions
 
+- Describe updates as scheduled because the first scheduled success is unconfirmed. Recheck About’s privacy wording at launch against actual hosting, URL logging and analytics settings. No host promises.
+- Use `*.pw.ts` to separate browser tests from Vitest. Check 1280×800 and 375×812 with a keyboard, axe and screenshots. Speed tests disable caching and use 400 kbps down, 200 kbps up and 400 ms latency. Use real grants and advance the browser clock for closure because the archive is empty.
+- Skip links bypass navigation and filters. Identify the grant in eligibility disclosures, match saved button labels to the visible state and use level-two headings for ungrouped results.
 - Use Astro's default static build and empty folder placeholders to keep the layout in Git without starting later steps. The sample test checks the required Node major version.
 - Use a commit-only Codex identity to avoid reading or changing the owner's global Git configuration.
 - Infer both record types from strict Zod schemas so validation and TypeScript stay in sync. Zod was already cached through Astro and is now a direct dependency.
@@ -101,6 +110,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
+- **1B.5:** system library installation requires separate owner permission. Chromium reported missing `libnspr4.so`. The parent agent also flagged `libnss3.so`, `libnssutil3.so` and `libasound.so.2`.
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
 - **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
@@ -110,6 +120,7 @@ None.
 
 ## Session log
 
+- **2026-12-31, Codex:** Added About and the 1B.5 quality suite. Fixed header focus and labels. Corrected a missing space after the Grants.gov link found in built HTML. Confirmed the existing preview serves About and left it running. Browser checks blocked.
 - **2026-12-31, Codex:** Applied the two approved 1B.4 follow-ups. Verified the tag on [fed-362979](http://127.0.0.1:4321/grants/fed-362979/) and the January 1 deadline message on [fed-363342](http://127.0.0.1:4321/grants/fed-363342/) and Saved with a simulated clock. The first HTML assertion missed Astro’s escaped apostrophe. It now checks the decoded sentence.
 - **2026-12-31, Codex:** Finished 1B.4 after the owner confirmed restart persistence. Reordered Upcoming, clarified missed dates on rows and grant pages and removed forecast countdowns. Left the preview running.
 - **2026-12-31, Codex:** Implemented 1B.4, fixed the initial forecast label type error by preserving the listing type, and checked the built scripts and existing preview. Awaiting the restart check. No data, mockup or dependency changes.

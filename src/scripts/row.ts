@@ -28,7 +28,7 @@ export function row(grant: Listing & GrantList["listingInfo"][string], today: st
   }
 
   const body = element("div");
-  const heading = element("h3");
+  const heading = element(grouped || upcoming ? "h3" : "h2");
   const link = element("a", grant.title);
   link.href = `/grants/${grant.id}/`;
   heading.append(link);
@@ -47,7 +47,9 @@ export function row(grant: Listing & GrantList["listingInfo"][string], today: st
   }
   if (grant.eligibilityNotes || grant.geography || (kind === "not-listed" && note)) {
     const details = element("details");
-    details.append(element("summary", kind === "not-listed" && note ? "Eligibility and deadline notes" : "Eligibility"));
+    const summary = element("summary", kind === "not-listed" && note ? "Eligibility and deadline notes" : "Eligibility");
+    summary.ariaLabel = summary.textContent + " for " + grant.title;
+    details.append(summary);
     if (grant.eligibilityNotes) details.append(element("p", grant.eligibilityNotes));
     if (grant.geography) details.append(element("p", "Location: " + grant.geography));
     if (kind === "not-listed" && note) details.append(element("p", "Deadline: " + note));

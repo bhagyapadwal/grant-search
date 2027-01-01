@@ -11,10 +11,13 @@
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "check": "npm test && npm run typecheck && npm run build",
     "ingest": "node scripts/ingest/run.ts",
-    "ingest:dry": "node scripts/ingest/run.ts --dry-run"
+    "ingest:dry": "node scripts/ingest/run.ts --dry-run",
+    "test:browser": "PLAYWRIGHT_BROWSERS_PATH=0 playwright test"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3",
     "vitest": "^5.1.2"

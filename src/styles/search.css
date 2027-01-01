@@ -24,6 +24,17 @@ a, summary, .text { color: var(--link); }
 button, input, select { color: inherit; font: inherit; }
 button, summary, select, input[type=checkbox], fieldset label { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip { position: absolute; left: -10000px; }
+.skip:focus {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  outline-color: var(--link);
+  box-shadow: 0 0 0 7px white;
+  padding: 8px 16px;
+  background: white;
+}
 [hidden] { display: none !important; }
 .wrap { max-width: 1240px; margin-inline: auto; padding-inline: var(--gutter); }
 header { background: var(--navy); color: white; border-bottom: 1px solid var(--line); }
@@ -35,7 +46,8 @@ header .wrap, .toolbar {
   gap: 4px 20px;
 }
 header .wrap { padding-block: var(--small); }
-header a { color: inherit; line-height: 44px; outline-color: white; text-underline-offset: 6px; }
+header a:focus-visible { outline-color: white; }
+header a { color: inherit; line-height: 44px; text-underline-offset: 6px; }
 header .wrap > a { font-size: 17px; font-weight: bold; text-decoration: none; line-height: 1.4; }
 header nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
 header nav a { text-decoration: none; }
@@ -51,7 +63,7 @@ form {
 }
 .heading { grid-area: head; display: grid; gap: var(--space); }
 h1 { font-size: 26px; line-height: 1.2; text-wrap: balance; }
-form aside { grid-area: side; }
+.filters { grid-area: side; }
 #toggle { display: none; }
 #filters { display: grid; gap: 22px; }
 label, legend { display: block; font-size: 15px; font-weight: bold; }
@@ -96,7 +108,7 @@ input[type=checkbox] { width: 20px; height: 20px; margin: 0; flex: none; accent-
 #count, .muted, .agency, .notice, footer { color: var(--muted); }
 .notice { font-size: 15px; max-width: 75ch; padding-top: 6px; }
 .urgent { color: var(--urgent); font-weight: bold; }
-.list h2 { padding: 22px 0 var(--small); border-bottom: 1px solid var(--field); font-size: 15px; }
+.list > h2, .list section > h2 { padding: 22px 0 var(--small); border-bottom: 1px solid var(--field); font-size: 15px; }
 article {
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr) 150px 88px;
@@ -194,7 +206,7 @@ footer p + p { margin-top: 6px; }
     padding-top: 18px;
   }
   h1 { font-size: 25px; }
-  header nav { gap: 0 18px; }
+  header nav { gap: 0 14px; }
   #toggle { display: flex; justify-content: space-between; align-items: center; font-weight: bold; }
   #toggle::after { content: "+"; }
   #toggle[aria-expanded=true]::after { content: "−"; }
