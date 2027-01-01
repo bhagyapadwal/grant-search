@@ -21,7 +21,9 @@ Finish 1B.6: see “Unfinished work” and “Waiting on owner”. Every push to
 
 ## Unfinished work
 
-- Confirm that the next [daily run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml) deploys and changes the public update dates, and that a failed build leaves the live site unchanged. Neither has happened on GitHub yet.
+- Confirm that the next [daily run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml) deploys and changes the public update dates. None has run since the first deployment.
+- Confirm on GitHub that a failed build leaves the live site unchanged. Offered the owner a brief, deliberately failing test. Wait for a yes.
+- Done: a code change deploys itself. The [About change](https://github.com/bhagyapadwal/grant-search/actions/runs/53214297908) (`d7ff01c`) went live about a minute after the push on 2027-01-01, and the live page matched the local build.
 - Keep watching the schedule. GitHub started no run for the 5:17 a.m. slot on December 31, and the January 1 run began 7.5 hours after its 5:23 a.m. slot, 46 minutes after the owner added the 2:07 p.m. and 5:37 p.m. backups. Which slot it served is not shown publicly. The 2:07 p.m. run had not started by 2:24 p.m. If whole days are missed, ask the owner about a free Cloudflare timer that starts the workflow.
 
 ## How to run
