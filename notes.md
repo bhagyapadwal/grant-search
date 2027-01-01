@@ -110,6 +110,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 ## Waiting on owner
 
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
+- **Cloudflare:** on 2026-12-31 the owner kept Cloudflare Pages after comparing alternatives, and added the GitHub secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Only the names were seen. The values and the Pages permission are untested until the first deployment, which still needs the owner’s approval.
 - **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
 ## Parked ideas
@@ -119,6 +120,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2026-12-31, Claude:** Guided the owner through creating the Cloudflare token and GitHub secrets. Nothing was deployed or pushed.
 - **2026-12-31, Claude:** Added the owner-approved federal eligibility sentence. It appears on all 587 federal pages with notes and on none of the other 107. All 174 tests and 26 browser tests passed, and load times did not change. The owner approved the About wording.
 - **2026-12-31, Claude:** Independently reran the 1B.5 checks on `f33aa89` (173 tests, 26 browser tests, all passed) and viewed the main screenshots at both widths. No layout faults needing a fix. Found the federal “Who can apply” gap listed under “Waiting on owner”.
 - **2026-12-31, Codex:** Finished 1B.5. Balanced amount and date wrapping, separated Saved countdowns, collapsed oversized whitespace only for display, kept decorative symbols out of the Filters label and cleared loading dots after failed requests. Added full-page shots and tests for the longest titles and mixed Saved statuses.
