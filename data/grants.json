@@ -1,13 +1,13 @@
 {
   "sources": {
     "california": {
-      "lastUpdated": "2026-12-31T05:45:37.701Z",
-      "count": 26,
-      "tableSize": 2071
+      "lastUpdated": "2027-01-01T20:53:59.427Z",
+      "count": 27,
+      "tableSize": 2072
     },
     "federal": {
-      "lastUpdated": "2026-12-31T05:45:37.701Z",
-      "count": 798
+      "lastUpdated": "2027-01-01T20:53:59.427Z",
+      "count": 795
     }
   },
   "grants": [
@@ -359,6 +359,51 @@
       "alsoListedAt": null,
       "guidelinesUrl": "https://www.cdph.ca.gov/Programs/CHCQ/LCP/Pages/CitationPenaltyAccountsReports.aspx",
       "sourceUpdated": "2026-06-15"
+    },
+    {
+      "id": "ca-173070",
+      "source": "california",
+      "title": "California Advanced Services Fund: Broadband Adoption Account – January 2027 Cycle",
+      "agency": "Public Utilities Commission",
+      "officialUrl": "https://www.grants.ca.gov/?p=173070",
+      "firstSeen": "2027-01-01",
+      "firstSeenOpen": null,
+      "status": "upcoming",
+      "number": null,
+      "fundingTypes": [
+        "grant"
+      ],
+      "categories": [
+        "Disadvantaged Communities",
+        "Education & Workforce",
+        "Science & Technology"
+      ],
+      "shortText": "The California Advanced Services Fund Broadband Adoption Account provides grants that will increase publicly available or after-school broadband access and digital inclusion, such as grants for digita",
+      "description": "The California Advanced Services Fund Broadband Adoption Account provides grants that will increase publicly available or after-school broadband access and digital inclusion, such as grants for digital literacy training programs and public education to communities with limited broadband adoption.\n\nThe California Public Utilities Commission will give preference to programs and projects in communities with demonstrated low broadband access, including low-income communities, senior citizen communities, and communities facing socioeconomic barriers to broadband adoption. Eligible Projects: Digital Literacy Projects- Digital inclusion projects may include digital literacy training programs and public education to communities with limited broadband adoption, including low-income communities, senior citizen communities, and communities facing socioeconomic barriers to broadband adoption. Broadband Access Projects- may include those that provide free broadband access in community training rooms or other public spaces, such as local government centers, senior citizen centers, schools, public libraries, nonprofit organizations, and community-based organizations. It can also include funding community outreach, such as analysis, comparison of Internet plans with the community, and call centers that will increase broadband access and adoption.",
+      "eligibilityNotes": "Local governments, senior centers, schools, public libraries, nonprofit organizations, and community-based organizations with programs to increase publicly available or after school broadband access and digital inclusion, such as digital literacy training programs are eligible to apply for grants.",
+      "amountMin": null,
+      "amountMax": null,
+      "matching": {
+        "required": true,
+        "note": "15%\nThe California Public Utilities Commission may fund up to 85 percent of the eligible program costs.  Any remaining project costs not authorized for funding by the CASF Adoption grant must be funded by other sources (leveraged or self-funding)."
+      },
+      "opens": null,
+      "opensNote": "January 1, 2027",
+      "deadline": {
+        "kind": "not-listed",
+        "date": null,
+        "note": null
+      },
+      "forecastLabel": "date-not-announced",
+      "geography": null,
+      "contact": {
+        "name": null,
+        "email": "casf_adoption@cpuc.ca.gov",
+        "phone": "1-415-355-4999"
+      },
+      "alsoListedAt": null,
+      "guidelinesUrl": "https://www.cpuc.ca.gov/industries-and-topics/internet-and-phone/california-advanced-services-fund/casf-adoption-account",
+      "sourceUpdated": "2026-05-28"
     },
     {
       "id": "ca-175263",
@@ -19068,50 +19113,6 @@
       "sourceUpdated": "2026-12-03"
     },
     {
-      "id": "fed-362303",
-      "source": "federal",
-      "title": "F26AS00084 Aquatic Invasive Species Grants to Great Lakes Tribes - Fiscal Year 2026 Great Lakes Restoration Initiative",
-      "agency": "Fish and Wildlife Service",
-      "officialUrl": "https://www.grants.gov/search-results-detail/362303",
-      "firstSeen": "2026-12-30",
-      "firstSeenOpen": "2026-12-30",
-      "status": "open",
-      "number": "F26AS00084",
-      "fundingTypes": [
-        "cooperative-agreement",
-        "grant"
-      ],
-      "categories": [
-        "Environment & Water"
-      ],
-      "shortText": "Using appropriations to the Great Lakes Restoration Initiative (GLRI), the U.S. Fish and Wildlife Service (FWS) anticipates providing grants to support development and/or implementation of Great Lakes",
-      "description": "Using appropriations to the Great Lakes Restoration Initiative (GLRI), the U.S. Fish and Wildlife Service (FWS) anticipates providing grants to support development and/or implementation of Great Lakes Tribal Aquatic Invasive Species Management Plans (Tribal AIS Plans). Therefore, a Tribal AIS Plan must be in place that supports the proposed work, or development of such a plan must be a part of the proposed work. All tribal grants will be awarded based on a competitive process for which only Great Lakes tribes or their designee are eligible.",
-      "eligibilityNotes": "We are seeking applications from tribal natural resource agencies/organizations in the Great Lakes Basin. However, a tribal agency may designate an entity (of any type) to apply for the award on their behalf.",
-      "amountMin": 20000,
-      "amountMax": 100000,
-      "matching": {
-        "required": false,
-        "note": null
-      },
-      "opens": "2026-05-07",
-      "opensNote": null,
-      "deadline": {
-        "kind": "date",
-        "date": "2026-12-31",
-        "note": "All pre-proposals (including Project Narrative, Budget Narrative) must be received no later than 11:59 pm Eastern Standard Time 60 days after this NOFO is posted to grants.gov.All pre-proposals will be submitted via email to: fws3_fisheries_grants@fws.gov.Pre-proposals will be ranked to determine funding levels for each at which time applicants will be notified via email of approved funding amounts.Full proposals are due within 60 days of email notification of funding level (by 11:59 pm Eastern Standard Time). If grant request will be combined with Interjurisdictional AIS Grant (solicited under separate NOFO), then full proposal will be due 60 days after notice of both Interjurisdictional AIS Grant opportunity funding level and this NOFO funding level. Applicants must submit full proposal applications, for the approved funding amounts, via GrantSolutions."
-      },
-      "forecastLabel": null,
-      "geography": null,
-      "contact": {
-        "name": "Fish and Wildlife Service",
-        "email": "nathan_evans@fws.gov",
-        "phone": "22041-3803"
-      },
-      "alsoListedAt": null,
-      "guidelinesUrl": null,
-      "sourceUpdated": "2026-05-07"
-    },
-    {
       "id": "fed-362313",
       "source": "federal",
       "title": "NIH Blueprint Initiative: Tools for Germline Gene Editing in the Nervous System (U01 Clinical Trial Not Allowed)",
@@ -19364,50 +19365,6 @@
         "name": "Division of Comparative Medicine, Office of Research Infrastructure Programs (ORIP)",
         "email": "ORIPDCM@mail.nih.gov",
         "phone": "301-435-0744"
-      },
-      "alsoListedAt": null,
-      "guidelinesUrl": null,
-      "sourceUpdated": "2026-05-20"
-    },
-    {
-      "id": "fed-362498",
-      "source": "federal",
-      "title": "F26AS00085 Aquatic Invasive Species Interjurisdictional Grants to the Great Lakes States and Tribes - Fiscal Year 2026 Great Lakes Restoration Initiative",
-      "agency": "Fish and Wildlife Service",
-      "officialUrl": "https://www.grants.gov/search-results-detail/362498",
-      "firstSeen": "2026-12-30",
-      "firstSeenOpen": "2026-12-30",
-      "status": "open",
-      "number": "F26AS00085",
-      "fundingTypes": [
-        "cooperative-agreement",
-        "grant"
-      ],
-      "categories": [
-        "Environment & Water"
-      ],
-      "shortText": "Using appropriations to the Great Lakes Restoration Initiative (GLRI), the U.S. Fish and Wildlife Service (FWS) anticipates providing grants to support implementation of interjurisdictional projects t",
-      "description": "Using appropriations to the Great Lakes Restoration Initiative (GLRI), the U.S. Fish and Wildlife Service (FWS) anticipates providing grants to support implementation of interjurisdictional projects that cut across state and tribal Great Lakes Interstate Aquatic Invasive Species Management Plans (AIS Plans). Grants will be awarded based on a competitive process for which only Great Lakes states and tribes (or their designee) are eligible. Funding will be prioritized towards target action-oriented projects that support Great Lakes Panel regional priorities and focus on pathway intervention, detection activities, and active prevention. Two categories of projects will be considered for funding: Sustaining Projects and New Projects. Sustaining Projects are projects that continue previously funded interjurisdictional work and are deemed a priority for continued regional AIS management and prevention support. New Projects are previously unfunded work with the potential to improve regional AIS management and prevention.",
-      "eligibilityNotes": "We are seeking one application from a state and tribal natural resource agency in the Great Lakes Basin. However, that agency may designate an entity (of any type) to apply for the award on their behalf.",
-      "amountMin": 20000,
-      "amountMax": 923809,
-      "matching": {
-        "required": false,
-        "note": null
-      },
-      "opens": "2026-05-20",
-      "opensNote": null,
-      "deadline": {
-        "kind": "date",
-        "date": "2026-12-31",
-        "note": "Using appropriations to the Great Lakes Restoration Initiative (GLRI), the U.S. Fish and Wildlife Service (FWS) anticipates providing grants to support implementation of interjurisdictional projects that cut across state and tribal Great Lakes Interstate Aquatic Invasive Species Management Plans (AIS Plans). Grants will be awarded based on a competitive process for which only Great Lakes states and tribes (or their designee) are eligible. Funding will be prioritized towards target action-oriented projects that support Great Lakes Panel regional priorities and focus on pathway intervention, detection activities, and active prevention. Two categories of projects will be considered for funding: Sustaining Projects and New Projects. Sustaining Projects are projects that continue previously funded interjurisdictional work and are deemed a priority for continued regional AIS management and prevention support. New Projects are previously unfunded work with the potential to improve regional AIS management and prevention."
-      },
-      "forecastLabel": null,
-      "geography": null,
-      "contact": {
-        "name": "Fish and Wildlife Service",
-        "email": "nathan_evans@fws.gov",
-        "phone": "22041-3803"
       },
       "alsoListedAt": null,
       "guidelinesUrl": null,
@@ -19842,50 +19799,6 @@
       "alsoListedAt": null,
       "guidelinesUrl": null,
       "sourceUpdated": "2026-12-15"
-    },
-    {
-      "id": "fed-362749",
-      "source": "federal",
-      "title": "F26AS00083 Aquatic Invasive Species Grants to Great Lakes States - Fiscal Year 2026 Great Lakes Restoration Initiative",
-      "agency": "Fish and Wildlife Service",
-      "officialUrl": "https://www.grants.gov/search-results-detail/362749",
-      "firstSeen": "2026-12-30",
-      "firstSeenOpen": "2026-12-30",
-      "status": "open",
-      "number": "F26AS00083",
-      "fundingTypes": [
-        "cooperative-agreement",
-        "grant"
-      ],
-      "categories": [
-        "Environment & Water"
-      ],
-      "shortText": "Using appropriations to the Great Lakes Restoration Initiative (GLRI), the U.S. Fish and Wildlife Service (FWS) anticipates providing grants to support implementation of Great Lakes State Aquatic Inva",
-      "description": "Using appropriations to the Great Lakes Restoration Initiative (GLRI), the U.S. Fish and Wildlife Service (FWS) anticipates providing grants to support implementation of Great Lakes State Aquatic Invasive Species Management Plans (State AIS Plans). State AIS Plans have been transmitted by state governors and then approved by the Aquatic Nuisance Species Task Force. All state grants will be awarded based on a competitive process for which only Great Lakes states or their designee are eligible.",
-      "eligibilityNotes": "We are seeking one application from a primary state natural resource agency in each of the Great Lakes states. However, that agency may designate an entity (of any type) to apply for the award on their behalf.",
-      "amountMin": 100000,
-      "amountMax": 600000,
-      "matching": {
-        "required": false,
-        "note": null
-      },
-      "opens": "2026-06-10",
-      "opensNote": null,
-      "deadline": {
-        "kind": "date",
-        "date": "2026-12-31",
-        "note": "All pre-proposals (including Project Narrative, Budget Narrative) must be received no later than 11:59 pm Eastern Standard Time 60 days after this NOFO is posted to grants.gov.All pre-proposals will be submitted via email to: fws3_fisheries_grants@fws.gov.Pre-proposals will be ranked to determine funding levels for each at which time applicants will be notified via email of approved funding amounts.Full proposals are due within 60 days of email notification of funding level (by 11:59 pm Eastern Standard Time). If grant request will be combined with Interjurisdictional AIS Grant (solicited under separate NOFO), then full proposal will be due 60 days after notice of both Interjurisdictional AIS Grant opportunity funding level and this NOFO funding level. Applicants must submit full proposal applications, for the approved funding amounts, via GrantSolutions."
-      },
-      "forecastLabel": null,
-      "geography": null,
-      "contact": {
-        "name": "Fish and Wildlife Service",
-        "email": "nathan_evans@fws.gov",
-        "phone": "22041-3803"
-      },
-      "alsoListedAt": null,
-      "guidelinesUrl": null,
-      "sourceUpdated": "2026-06-10"
     },
     {
       "id": "fed-362752",
@@ -22380,92 +22293,6 @@
       "alsoListedAt": null,
       "guidelinesUrl": null,
       "sourceUpdated": "2026-07-29"
-    },
-    {
-      "id": "fed-363342",
-      "source": "federal",
-      "title": "Expanded Surveillance for Pediatric Infectious Diseases",
-      "agency": "Centers for Disease Control and Prevention - ERA",
-      "officialUrl": "https://www.grants.gov/search-results-detail/363342",
-      "firstSeen": "2026-12-30",
-      "firstSeenOpen": null,
-      "status": "upcoming",
-      "number": "RFA-IP-27-035",
-      "fundingTypes": [
-        "cooperative-agreement"
-      ],
-      "categories": [
-        "Health & Social Services"
-      ],
-      "shortText": "The purpose of this Notice of Funding Opportunity (NOFO) is to support a network of U.S. institutions that will conduct standardized, prospective, active surveillance of pediatric acute respiratory il",
-      "description": "The purpose of this Notice of Funding Opportunity (NOFO) is to support a network of U.S. institutions that will conduct standardized, prospective, active surveillance of pediatric acute respiratory illness (ARI) and acute gastroenteritis (AGE). The network will focus on respiratory and enteric viruses among pediatric patients seeking healthcare.\n\nIn addition, the network will generate robust estimates of the effectiveness of influenza, rotavirus, respiratory syncytial virus (RSV) and other prevention products against respiratory and enteric viral illnesses in this population.\n\nRecipients will identify AGE and ARI illnesses among patients seeking healthcare or diagnostic testing for acute illness among inpatient and emergency department populations. Recipients may also include patients seeking care in outpatient clinics, such as urgent care centers, as an optional activity.\n\nThis is a multi-component NOFO. You must apply for ComponentA (Core Component). You may also apply for one or more optional components.\n\nComponent A – Core Component (Required)\n\n * Support inpatient and emergency department pediatric surveillance\n * Follow the standardized protocol established by CDC\n\nOptional Components\n\n * Component B: Support outpatient pediatric surveillance\n * Component C: Study immune response and infection\n * Component D: Study immune response and immunization\n\nRecipients will enroll patients meeting standard symptom criteria and confirm viral infections using approved molecular assays. The network will use the data to estimate prevention product effectiveness, hospitalization rates, and information on the natural history of medically attended diseases.\n\nFindings of this NOFO will:\n\n * Improve best practices for diagnosis and treatment protocols\n * Inform prevention product recommendations\n * Guide public health strategies\n * Reduce viral illness-associated hospitalizations and healthcare utilization among children",
-      "eligibilityNotes": null,
-      "amountMin": 850000,
-      "amountMax": 1140000,
-      "matching": {
-        "required": false,
-        "note": null
-      },
-      "opens": "2026-10-30",
-      "opensNote": null,
-      "deadline": {
-        "kind": "date",
-        "date": "2026-12-31",
-        "note": "Electronically submitted applications must be submitted no later than 11:59 pm ET on the listed application due date."
-      },
-      "forecastLabel": "may-be-delayed",
-      "geography": null,
-      "contact": {
-        "name": "Jamal Bankhead",
-        "email": "JBankhead@cdc.gov",
-        "phone": "404-718-4108"
-      },
-      "alsoListedAt": null,
-      "guidelinesUrl": null,
-      "sourceUpdated": "2026-07-29"
-    },
-    {
-      "id": "fed-363343",
-      "source": "federal",
-      "title": "Improving Protection against Influenza and Other Respiratory Pathogens: the US Flu VE Network",
-      "agency": "Centers for Disease Control and Prevention - ERA",
-      "officialUrl": "https://www.grants.gov/search-results-detail/363343",
-      "firstSeen": "2026-12-30",
-      "firstSeenOpen": null,
-      "status": "upcoming",
-      "number": "RFA-IP-27-026",
-      "fundingTypes": [
-        "cooperative-agreement"
-      ],
-      "categories": [
-        "Health & Social Services"
-      ],
-      "shortText": "The purpose of this notice of funding opportunity (NOFO) is to continue the work of the US Influenza Vaccine Effectiveness (Flu VE) Network. Influenza and other respiratory pathogens are important cau",
-      "description": "The purpose of this notice of funding opportunity (NOFO) is to continue the work of the US Influenza Vaccine Effectiveness (Flu VE) Network. Influenza and other respiratory pathogens are important causes of morbidity, mortality, and healthcare burden across the age spectrum. This network provides evidence needed to improve the effectiveness of influenza and other respiratory pathogen vaccines. You would propose work under this NOFO to include: 1) annual VE and correlates of protection surveillance from active enrollment and systematic respiratory pathogen testing of outpatients; 2) electronic acute respiratory illness and VE surveillance; 3) household transmission research studies; and 4) immunogenicity research studies.  \n\nThis is a multi-component NOFO of Component A, B, C and D. The anticipated award number for each component is: five for Component A (VE and correlates of protection), one for Component B (Coordination and surge capacity), two for Component C (Household transmission studies) and three for Component D (Immunogenicity studies). You are required to apply for either Component A (VE and correlates of protection) or B (Coordination and surge capacity) but not both.  If you apply for Component A, you may also apply for optional Components C (Household transmission studies) or D (Immunogenicity studies) or both.  If you apply for Component B, you may also apply for optional Component D.\n\nWe expect to fund 5 sites for Component A up to $1,800,000 per site annually and 1 site for Component B up to $1,800,000 annually.  Up to 2 sites selected for Component A may be awarded optional Component C to be funded up to $1,00,000 per site annually.  Up to 3 sites selected for either Components A or B may be awarded optional Component D to be funded up to $750,000 per site annually.",
-      "eligibilityNotes": null,
-      "amountMin": 1350000,
-      "amountMax": 3550000,
-      "matching": {
-        "required": false,
-        "note": null
-      },
-      "opens": "2026-10-30",
-      "opensNote": null,
-      "deadline": {
-        "kind": "date",
-        "date": "2026-12-31",
-        "note": "Electronically submitted applications must be submitted no later than 11:59 pm ET on the listed application due date."
-      },
-      "forecastLabel": "may-be-delayed",
-      "geography": null,
-      "contact": {
-        "name": "Jocelyn Patterson Mosley",
-        "email": "jpatterson@cdc.gov",
-        "phone": "404-639-6437"
-      },
-      "alsoListedAt": null,
-      "guidelinesUrl": null,
-      "sourceUpdated": "2026-07-28"
     },
     {
       "id": "fed-363349",
@@ -29047,7 +28874,7 @@
         "date": "2027-03-02",
         "note": "Electronically submitted applications must be submitted no later than 11:59 pm Eastern Standard Time on the listed application due date."
       },
-      "forecastLabel": "expected",
+      "forecastLabel": "may-be-delayed",
       "geography": null,
       "contact": {
         "name": "Nicole Stoakley",
@@ -29090,7 +28917,7 @@
         "date": "2027-03-02",
         "note": "Electronically submitted applications must be submitted no later than 11:59 pm Eastern Standard Time on the listed application due date."
       },
-      "forecastLabel": "expected",
+      "forecastLabel": "may-be-delayed",
       "geography": null,
       "contact": {
         "name": "Nicole Stoakley",

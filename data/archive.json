@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "fed-362303",
+    "source": "federal",
+    "title": "F26AS00084 Aquatic Invasive Species Grants to Great Lakes Tribes - Fiscal Year 2026 Great Lakes Restoration Initiative",
+    "agency": "Fish and Wildlife Service",
+    "officialUrl": "https://www.grants.gov/search-results-detail/362303",
+    "firstSeen": "2026-12-30",
+    "firstSeenOpen": "2026-12-30",
+    "deadline": "2026-12-31",
+    "reason": "closed",
+    "archivedOn": "2027-01-01"
+  },
+  {
+    "id": "fed-362498",
+    "source": "federal",
+    "title": "F26AS00085 Aquatic Invasive Species Interjurisdictional Grants to the Great Lakes States and Tribes - Fiscal Year 2026 Great Lakes Restoration Initiative",
+    "agency": "Fish and Wildlife Service",
+    "officialUrl": "https://www.grants.gov/search-results-detail/362498",
+    "firstSeen": "2026-12-30",
+    "firstSeenOpen": "2026-12-30",
+    "deadline": "2026-12-31",
+    "reason": "closed",
+    "archivedOn": "2027-01-01"
+  },
+  {
+    "id": "fed-362749",
+    "source": "federal",
+    "title": "F26AS00083 Aquatic Invasive Species Grants to Great Lakes States - Fiscal Year 2026 Great Lakes Restoration Initiative",
+    "agency": "Fish and Wildlife Service",
+    "officialUrl": "https://www.grants.gov/search-results-detail/362749",
+    "firstSeen": "2026-12-30",
+    "firstSeenOpen": "2026-12-30",
+    "deadline": "2026-12-31",
+    "reason": "closed",
+    "archivedOn": "2027-01-01"
+  },
+  {
+    "id": "fed-363342",
+    "source": "federal",
+    "title": "Expanded Surveillance for Pediatric Infectious Diseases",
+    "agency": "Centers for Disease Control and Prevention - ERA",
+    "officialUrl": "https://www.grants.gov/search-results-detail/363342",
+    "firstSeen": "2026-12-30",
+    "firstSeenOpen": null,
+    "deadline": "2026-12-31",
+    "reason": "closed",
+    "archivedOn": "2027-01-01"
+  },
+  {
+    "id": "fed-363343",
+    "source": "federal",
+    "title": "Improving Protection against Influenza and Other Respiratory Pathogens: the US Flu VE Network",
+    "agency": "Centers for Disease Control and Prevention - ERA",
+    "officialUrl": "https://www.grants.gov/search-results-detail/363343",
+    "firstSeen": "2026-12-30",
+    "firstSeenOpen": null,
+    "deadline": "2026-12-31",
+    "reason": "closed",
+    "archivedOn": "2027-01-01"
+  }
+]
