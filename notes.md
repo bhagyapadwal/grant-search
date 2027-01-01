@@ -21,11 +21,11 @@ Wait for the owner. Step 1A.6 still needs a successful scheduled run before 1B.6
 
 **1A.6 Run it every day.** Finish this before 1B.6. One check remains:
 
-- Check the [scheduled runs](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule) and record the first successful one with its link. The next slot is January 1, 2027, at 5:23 a.m. California time. If that run is missing too, ask the owner about another way to trigger the job.
+- Record the first successful [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule) with its link.
 
-At 10:47 a.m. California time on December 31, GitHub still showed no run for the 5:17 a.m. slot. The workflow was active on the default branch `main` with the correct UTC schedule from 9:45 p.m. the prior evening. Both manual runs had finished. The run history and Actions checks on `3c35408` showed no scheduled attempt or job log. The grant collector never started for that slot.
+GitHub has started no scheduled run. It missed the 5:17 a.m. California slot on December 31, and the 5:23 a.m. slot on January 1 had not started by 12:04 p.m. The workflow is active on the default branch, the owner made the last schedule edit, and `23 13 * * *` is correct. GitHub reported no Actions incident on January 1. [GitHub's documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) says busy periods can delay or drop scheduled jobs. The cause here is not established.
 
-The [reported runner delay](https://www.githubstatus.com/incidents/7tc25rmr251l) ended before the workflow was created. [GitHub's troubleshooting guide](https://docs.github.com/en/actions/how-tos/troubleshoot-workflows#scheduled-workflows-running-at-unexpected-times) lists scheduling delays, dropped jobs and inactive schedule accounts. The available records do not establish which, if any, occurred here.
+Proposed on January 1, awaiting the owner: add 2:07 p.m. and 5:37 p.m. times to the schedule as a same-day test and daily backups. If those fail too, use a free Cloudflare timer to start the workflow, which needs the owner’s approval and a GitHub token limited to this repository.
 
 The [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) passed with both options off. It fetched 26 California and 798 federal records without failures. The [workflow commit](https://github.com/bhagyapadwal/grant-search/commit/3c354080a6059a49eb2802369a36a679032a42ac) changed only the two source timestamps. The owner confirmed receiving GitHub's notification for the [deliberate failure](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673), which stopped before checkout.
 
@@ -119,6 +119,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2027-01-01, Claude:** Checked the schedule through GitHub’s public API. No scheduled run exists. By mistake, `gh auth status` read the owner’s GitHub login settings in `~/.config/gh` outside the project. It changed nothing and the token was hidden from the output. Use the public API instead.
 - **2026-12-31, Claude:** Recorded the owner’s site name and web address in `plan.md`. Whether `cabusinessgrants` is available on Cloudflare has not been checked.
 - **2026-12-31, Claude:** Guided the owner through creating the Cloudflare token and GitHub secrets. Nothing was deployed or pushed.
 - **2026-12-31, Claude:** Added the owner-approved federal eligibility sentence. It appears on all 587 federal pages with notes and on none of the other 107. All 174 tests and 26 browser tests passed, and load times did not change. The owner approved the About wording.
