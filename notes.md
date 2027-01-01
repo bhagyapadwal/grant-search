@@ -109,15 +109,17 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 ## Waiting on owner
 
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
+- **Federal “Who can apply” wording:** 374 of 668 federal listings start “Other Eligible Applicants” and name only extra applicant types. Only 30 of the 587 with notes mention businesses, although our Grants.gov search requires codes 22, 23 or 99. Readers could think businesses cannot apply. Proposed: one introductory sentence, with no data change. Needs the owner’s approval.
 - **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
 ## Parked ideas
 
 - Consider a smaller keyword download if the measured first-search delay warrants it. Keep full-text coverage.
-- Some federal eligibility notes contain joined words such as “ApplicantsIndian”. Check against the source before any data cleanup.
+- Some federal eligibility notes contain joined words such as “ApplicantsIndian”. Checked one live listing (356204) on 2026-12-31: Grants.gov sends the text that way, so our cleaner is not the cause.
 
 ## Session log
 
+- **2026-12-31, Claude:** Independently reran the 1B.5 checks on `f33aa89` (173 tests, 26 browser tests, all passed) and viewed the main screenshots at both widths. No layout faults needing a fix. Found the federal “Who can apply” gap listed under “Waiting on owner”.
 - **2026-12-31, Codex:** Finished 1B.5. Balanced amount and date wrapping, separated Saved countdowns, collapsed oversized whitespace only for display, kept decorative symbols out of the Filters label and cleared loading dots after failed requests. Added full-page shots and tests for the longest titles and mixed Saved statuses.
 - **2026-12-31, Codex:** Added About and the 1B.5 quality suite. Fixed header focus and labels. Corrected a missing space after the Grants.gov link found in built HTML. Confirmed the existing preview serves About and left it running. Chromium initially lacked system libraries.
 - **2026-12-31, Codex:** Applied the two approved 1B.4 follow-ups. Verified the tag on [fed-362979](http://127.0.0.1:4321/grants/fed-362979/) and the January 1 deadline message on [fed-363342](http://127.0.0.1:4321/grants/fed-363342/) and Saved with a simulated clock. The first HTML assertion missed Astro’s escaped apostrophe. It now checks the decoded sentence.
