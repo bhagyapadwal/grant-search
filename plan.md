@@ -488,7 +488,7 @@ Merge both sources, combine grants whose official numbers match, apply the forec
 
 > **Approved exception (2026-12-31):** steps 1B.1 to 1B.5 may go ahead while 1A.6 waits for its first successful scheduled run. **1A.6 must be finished before 1B.6 starts.** Until then, the owner starts the job by hand on GitHub every day or two so the data stays fresh.
 
-Add a GitHub Actions workflow with a daily schedule and a manual button. Schedule it at `23 13 * * *` (5:23 or 6:23 a.m. in California), because GitHub warns of delays at the start of each hour. It runs the job, pulls the latest code, then commits `data/grants.json` and `data/archive.json`.
+Add a GitHub Actions workflow with a daily schedule and a manual button. Schedule it at `23 13 * * *` (5:23 or 6:23 a.m. in California), because GitHub warns of delays at the start of each hour. The owner added backups at `7 22 * * *` and `37 1 * * *` on 2027-01-01 because GitHub skipped or delayed runs. It runs the job, pulls the latest code, then commits `data/grants.json` and `data/archive.json`.
 
 **Only the owner changes the schedule line, from their own GitHub account.** GitHub sends failure emails for scheduled runs to whoever last edited it, so an agent's edit could send them nowhere.
 

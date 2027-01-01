@@ -8,26 +8,19 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Current status
 
-- **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
+- **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and finished on 2027-01-01. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
+- **1A.6 evidence:** the first [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/runs/53198161906) passed on January 1 at 12:53 p.m. California time. It published 690 grants (26 California open, 456 federal open, 208 upcoming) and the first 5 archived ones. A [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) also passed. The owner made the latest schedule edit (`2c1bbb4`) and received the [failure notification](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673).
 - **Last finished step:** 1B.5 [About page and quality check](http://127.0.0.1:4321/about/). The owner installed the missing system libraries on 2026-12-31. Chromium ran from the project. All 26 Playwright cases passed. The full keyboard search journey worked at both widths. Axe reported zero critical, serious, moderate or minor violations in 44 scans. Reviewed all 44 screenshots, including open Filters, the longest titles, delayed forecasts and mixed Saved statuses. No real screen reader was tested.
-- **Checks:** `npm run check` passed 174 tests, zero Astro diagnostics and 699 pages. Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
+- **Checks:** `npm run check` passed 174 tests, zero Astro diagnostics and 700 pages with the January 1 data. Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
 - **Speed:** Cold gzip loads in seconds (computer/phone) were Search 4.277/4.282, grant ca-1086 1.478/1.478, Upcoming 2.744/2.755, Saved 2.174/2.174, About 1.390/1.374 and 404 0.956/0.920. Search loaded 109,152 bytes initially. First keyword “water” added 258,766 bytes and 5.812 seconds at both widths. “Loading listings…” and “Searching…” were visible during both waits.
 
 ## Next step
 
-Wait for the owner. Step 1A.6 still needs a successful scheduled run before 1B.6 can start.
+1B.6 Launch. Wait for the owner’s go-ahead, which must also approve the first push since 1A.6 and the first Cloudflare deployment.
 
 ## Unfinished work
 
-**1A.6 Run it every day.** Finish this before 1B.6. One check remains:
-
-- Record the first successful [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml?query=event%3Aschedule) with its link.
-
-GitHub has started no scheduled run. It missed the 5:17 a.m. California slot on December 31, and the 5:23 a.m. slot on January 1 had not started by 12:04 p.m. The workflow is active on the default branch, the owner made the last schedule edit, and `23 13 * * *` is correct. GitHub reported no Actions incident on January 1. [GitHub's documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) says busy periods can delay or drop scheduled jobs. The cause here is not established.
-
-Proposed on January 1, awaiting the owner: add 2:07 p.m. and 5:37 p.m. times to the schedule as a same-day test and daily backups. If those fail too, use a free Cloudflare timer to start the workflow, which needs the owner’s approval and a GitHub token limited to this repository.
-
-The [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) passed with both options off. It fetched 26 California and 798 federal records without failures. The [workflow commit](https://github.com/bhagyapadwal/grant-search/commit/3c354080a6059a49eb2802369a36a679032a42ac) changed only the two source timestamps. The owner confirmed receiving GitHub's notification for the [deliberate failure](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673), which stopped before checkout.
+None. Keep watching the schedule. GitHub started no run for the 5:17 a.m. slot on December 31, and the January 1 run began 7.5 hours after its 5:23 a.m. slot, 46 minutes after the owner added the 2:07 p.m. and 5:37 p.m. backups. Which slot it served is not shown publicly. The 2:07 p.m. run had not started by 2:24 p.m. If whole days are missed, ask the owner about a free Cloudflare timer that starts the workflow.
 
 ## How to run
 
@@ -74,7 +67,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Serialize manual and scheduled runs. Pull with autostash after collection and stop if main's data changed during the fetch. Check before publishing only the two data files. Report collection failure after publishing so healthy source updates survive.
 - Manual `test_failure` exits before checkout so the notification check cannot affect grant data. Both manual options default to off.
 
-- The owner confirmed changing the schedule line to `23 13 * * *` from their own GitHub account (commit `9e318d6`). That 1A.6 owner check is complete. Do not edit the line.
+- The owner set the schedule to `23 13`, `7 22` and `37 1` daily (UTC) from their own GitHub account so a dropped run has backups. Do not edit these lines.
 - Reuse the daily job's read-only `readState` validation at build time. Keep the archive separate for grant pages. Generate `/grant-list.json` with summaries and source timestamps and `/grant-search.json` with the four keyword fields keyed by ID so the browser can defer the larger download. The list includes eligibility notes and geography for open results only. Removing the primary official URLs in 1B.3 reduced it to 97,512 bytes gzipped on December 31.
 - Sort Newest by `firstSeenOpen` so a former forecast counts when first seen open. Search titles go to the local grant page. Keep the second source link in results for cross-listings and show both links on the grant page.
 
@@ -109,7 +102,6 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
 - **Cloudflare:** on 2026-12-31 the owner kept Cloudflare Pages after comparing alternatives, and added the GitHub secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Only the names were seen. The values and the Pages permission are untested until the first deployment, which still needs the owner’s approval.
 
 ## Parked ideas
@@ -119,11 +111,12 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2027-01-01, Claude:** Confirmed the first scheduled run and finished 1A.6. Rebased local main onto the new data, which changed local commit IDs. All 174 tests and the 14 page tests passed with it. The speed tests were not rerun because no code changed. Two archived pages showed the right wording.
 - **2027-01-01, Claude:** Checked the schedule through GitHub’s public API. No scheduled run exists. By mistake, `gh auth status` read the owner’s GitHub login settings in `~/.config/gh` outside the project. It changed nothing and the token was hidden from the output. Use the public API instead.
 - **2026-12-31, Claude:** Recorded the owner’s site name and web address in `plan.md`. Whether `cabusinessgrants` is available on Cloudflare has not been checked.
 - **2026-12-31, Claude:** Guided the owner through creating the Cloudflare token and GitHub secrets. Nothing was deployed or pushed.
 - **2026-12-31, Claude:** Added the owner-approved federal eligibility sentence. It appears on all 587 federal pages with notes and on none of the other 107. All 174 tests and 26 browser tests passed, and load times did not change. The owner approved the About wording.
-- **2026-12-31, Claude:** Independently reran the 1B.5 checks on `f33aa89` (173 tests, 26 browser tests, all passed) and viewed the main screenshots at both widths. No layout faults needing a fix. Found the federal “Who can apply” gap listed under “Waiting on owner”.
+- **2026-12-31, Claude:** Independently reran the 1B.5 checks on `d7a5dad` (173 tests, 26 browser tests, all passed) and viewed the main screenshots at both widths. No layout faults needing a fix. Found the federal “Who can apply” gap listed under “Waiting on owner”.
 - **2026-12-31, Codex:** Finished 1B.5. Balanced amount and date wrapping, separated Saved countdowns, collapsed oversized whitespace only for display, kept decorative symbols out of the Filters label and cleared loading dots after failed requests. Added full-page shots and tests for the longest titles and mixed Saved statuses.
 - **2026-12-31, Codex:** Added About and the 1B.5 quality suite. Fixed header focus and labels. Corrected a missing space after the Grants.gov link found in built HTML. Confirmed the existing preview serves About and left it running. Chromium initially lacked system libraries.
 - **2026-12-31, Codex:** Applied the two approved 1B.4 follow-ups. Verified the tag on [fed-362979](http://127.0.0.1:4321/grants/fed-362979/) and the January 1 deadline message on [fed-363342](http://127.0.0.1:4321/grants/fed-363342/) and Saved with a simulated clock. The first HTML assertion missed Astro’s escaped apostrophe. It now checks the decoded sentence.
