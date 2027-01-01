@@ -1,0 +1,53 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID:
+        required: true
+      CLOUDFLARE_API_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # Lock before checkout. A queued run may be older than the daily data push.
+    concurrency:
+      group: production-pages
+      queue: max
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26.x'
+      - run: npm ci --no-fund
+      - run: npm run check
+      - name: Skip builds superseded on main during checks
+        id: latest
+        run: |
+          git fetch --no-tags origin main
+          built=$(git rev-parse HEAD)
+          latest=$(git rev-parse FETCH_HEAD)
+          if [[ "$built" == "$latest" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer main commit has its own deployment queued."
+          fi
+      - name: Verify the Pages address and deploy dist
+        if: steps.latest.outputs.current == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+          WRANGLER_WRITE_LOGS: 'false'
+        run: node scripts/deploy.ts

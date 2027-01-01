@@ -11,16 +11,18 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and finished on 2027-01-01. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
 - **1A.6 evidence:** the first [scheduled run](https://github.com/bhagyapadwal/grant-search/actions/runs/53198161906) passed on January 1 at 12:53 p.m. California time. It published 690 grants (26 California open, 456 federal open, 208 upcoming) and the first 5 archived ones. A [manual run](https://github.com/bhagyapadwal/grant-search/actions/runs/52910719458) also passed. The owner made the latest schedule edit (`2c1bbb4`) and received the [failure notification](https://github.com/bhagyapadwal/grant-search/actions/runs/52911001673).
 - **Last finished step:** 1B.5 [About page and quality check](http://127.0.0.1:4321/about/). The owner installed the missing system libraries on 2026-12-31. Chromium ran from the project. All 26 Playwright cases passed. The full keyboard search journey worked at both widths. Axe reported zero critical, serious, moderate or minor violations in 44 scans. Reviewed all 44 screenshots, including open Filters, the longest titles, delayed forecasts and mixed Saved statuses. No real screen reader was tested.
-- **Checks:** `npm run check` passed 174 tests, zero Astro diagnostics and 700 pages with the January 1 data. Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
-- **Speed:** Cold gzip loads in seconds (computer/phone) were Search 4.277/4.282, grant ca-1086 1.478/1.478, Upcoming 2.744/2.755, Saved 2.174/2.174, About 1.390/1.374 and 404 0.956/0.920. Search loaded 109,152 bytes initially. First keyword “water” added 258,766 bytes and 5.812 seconds at both widths. “Loading listings…” and “Searching…” were visible during both waits.
+- **1B.6 is unfinished.** Local preparation passed `npm run check` with 188 tests, zero Astro diagnostics and 700 pages. All 14 quality and 12 speed cases passed. Both workflows parsed with Astro’s YAML loader, all 10 shell steps passed `bash -n`, and six fake Git cases passed. The schedule block matches the original byte for byte. No push, workflow run, Cloudflare API call or deployment during preparation.
+- **Earlier 1B.5 checks.** Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
+- **1B.6 speed checks.** Cold gzip loads in seconds (computer/phone) were Search 4.248/4.254, grant 1.493/1.472, Upcoming 2.748/2.740, Saved 2.181/2.170, About 1.402/1.382 and 404 0.939/0.919. Search loaded 108,042 bytes. First keyword “water” added 257,335 bytes and 5.756/5.775 seconds. Loading messages were visible.
 
 ## Next step
 
-1B.6 Launch. On 2027-01-01 the owner approved uploading the code to the public repository, the first deployment to `cabusinessgrants.pages.dev` and automatic deployments. Ask before using any other address.
+1B.6 Launch. Review the local commit, run `git pull --rebase` before pushing main, then check the [deploy run](https://github.com/bhagyapadwal/grant-search/actions/workflows/deploy.yml) and public site. On 2027-01-01 the owner approved uploading the code to the public repository, the first deployment to `cabusinessgrants.pages.dev` and automatic deployments. Ask before using any other address.
 
 ## Unfinished work
 
-None. Keep watching the schedule. GitHub started no run for the 5:17 a.m. slot on December 31, and the January 1 run began 7.5 hours after its 5:23 a.m. slot, 46 minutes after the owner added the 2:07 p.m. and 5:37 p.m. backups. Which slot it served is not shown publicly. The 2:07 p.m. run had not started by 2:24 p.m. If whole days are missed, ask the owner about a free Cloudflare timer that starts the workflow.
+- Verify the first automatic production deployment, address availability, both secrets and Pages Edit permission. Check real routes, custom 404 status, JSON revalidation and analytics settings. Confirm a subsequent [daily run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml) updates public timestamps and a failed build leaves production unchanged. Local tests cannot prove GitHub scheduling, concurrency, failure emails, API responses or serving behavior.
+- Keep watching the schedule. GitHub started no run for the 5:17 a.m. slot on December 31, and the January 1 run began 7.5 hours after its 5:23 a.m. slot, 46 minutes after the owner added the 2:07 p.m. and 5:37 p.m. backups. Which slot it served is not shown publicly. The 2:07 p.m. run had not started by 2:24 p.m. If whole days are missed, ask the owner about a free Cloudflare timer that starts the workflow.
 
 ## How to run
 
@@ -33,6 +35,7 @@ export HOME="$PWD/.local-home" TMPDIR="$PWD/.tmp" XDG_CACHE_HOME="$PWD/.cache"
 export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data"
 export npm_config_userconfig="$HOME/npmrc" npm_config_globalconfig="$HOME/npm-global"
 export PLAYWRIGHT_BROWSERS_PATH=0 ASTRO_TELEMETRY_DISABLED=1
+export WRANGLER_SEND_METRICS=false WRANGLER_LOG_PATH="$XDG_CONFIG_HOME/.wrangler/logs"
 npm ci --offline --no-fund
 npm run check
 )
@@ -40,16 +43,23 @@ npm run check
 
 The offline install was verified with the populated project cache. On a fresh checkout, omit `--offline` to fill it from npm. Skip the install if dependencies are already current. The individual checks are `npm test`, `npm run typecheck` and `npm run build`.
 
-For 1B.5 use `npm run build && npm run test:browser` with the exports above. To save time, run `npm run test:browser -- quality --fully-parallel --workers=6`, then `npm run test:browser -- speed` alone so other work does not skew the timings. The second run clears the first run’s screenshots unless you pass `--output`. Playwright starts and stops a gzip server on 127.0.0.1:4391. Screenshots go in ignored `test-results/`. The installed browser is inside `node_modules` and a clean install removes it. To reinstall only Playwright’s headless shell with these locked packages and the same exports, use `node -e 'const {registry}=require("playwright-core/lib/coreBundle").registry; registry.install([registry.findExecutable("chromium-headless-shell")])'`.
+For browser checks use `npm run build && npm run test:browser` with the exports above. To save time, run `npm run test:browser -- quality --fully-parallel --workers=6`, then `npm run test:browser -- speed --output=test-results/speed` alone so other work does not skew the timings. The separate output folder preserves the first run’s screenshots. Playwright starts and stops a gzip server on 127.0.0.1:4391. Screenshots go in ignored `test-results/`. The installed browser is inside `node_modules` and a clean install removes it. To reinstall only Playwright’s headless shell with these locked packages and the same exports, use `node -e 'const {registry}=require("playwright-core/lib/coreBundle").registry; registry.install([registry.findExecutable("chromium-headless-shell")])'`.
 
 After a build, run `./node_modules/.bin/astro preview --host 127.0.0.1 --port 4321` with the same project-local exports. Astro starts a background server here. Stop it with `./node_modules/.bin/astro preview stop` and confirm with `./node_modules/.bin/astro preview status`. The home page, shared search, CSS, script and both JSON files returned HTTP 200.
 
 Use `npm run ingest:dry` locally for checks and samples without saving. The workflow runs `npm run ingest` to save both files. Manual `force` passes `-- --force` only for verified count drops. It bypasses count thresholds for both sources, including zero California business listings, but does not override invalid responses or failed requests.
 
+- To redeploy the latest main without collecting data, open [Deploy to Cloudflare Pages](https://github.com/bhagyapadwal/grant-search/actions/workflows/deploy.yml), select **Run workflow**, select **main**, then **Run workflow**. Check the production address and update dates.
+- To [roll back](https://developers.cloudflare.com/pages/configuration/rollbacks/), let any running deployment finish. In Cloudflare, open **Workers & Pages → cabusinessgrants → Deployments**, find the last good production deployment under **All deployments**, open **… → Rollback to this deployment** and confirm. Verify the site. Fix or revert the bad code on main before the next push or daily update replaces the rollback.
+
 ## Decisions
 
+- Push, manual and daily deployments use `deploy.yml`. Separate [queues](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency) for collection and production keep the caller from blocking its own deploy. Each allows up to 100 waiting jobs or runs. Check out main under the production lock, run `npm run check` and skip if main advanced. Only the data job needs write access.
+- Run manual workflows on main. Only a successful data push sets the deploy flag. Report collection errors in a final job so good data publishes first, even though GitHub normally skips jobs after a failure. An unchanged snapshot, failed check, failed push or notification test cannot start deployment.
+- Only the final step gets the two secrets. Create a missing Pages project only on HTTP 404 with Wrangler’s project error 8000007. Verify exact subdomain and production branch every time before uploading `dist/`. A [random suffix](https://developers.cloudflare.com/pages/get-started/direct-upload/) leaves an empty project. Stop and ask the owner. Suppress Wrangler output, logs and metrics. Wrangler 4.177.0 can exit zero before confirmation, so check for a new successful production deployment and block uploads while one is active.
+- [Pages defaults](https://developers.cloudflare.com/pages/configuration/serving-pages/) serve directory indexes, static JSON and the root `404.html` with status 404 for missing paths. Normal JSON requests revalidate via ETag and zero max-age. No custom headers needed.
 - Above federal eligibility notes, on grant pages and in Eligibility disclosures, say “Grants.gov lists this as open to businesses or to any applicant. The agency adds these notes:” (owner approved 2026-12-31). Most federal notes name only extra applicant types. The sentence holds because the daily job requests only codes 22, 23 and 99. Recheck it if those codes change.
-- Describe updates as scheduled because the first scheduled success is unconfirmed. Recheck About’s privacy wording at launch against actual hosting, URL logging and analytics settings. No host promises.
+- Keep “scheduled” because runs can be late or missed. About accurately describes local search and storage. Even without analytics, Cloudflare processes [IP addresses](https://www.cloudflare.com/privacypolicy/) and [requested URLs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/), including queries on reload or shared links. No claim about retention.
 - Use `*.pw.ts` to separate browser tests from Vitest. Check 1280×800 and 375×812 with a keyboard, axe and screenshots. Speed tests disable caching and use 400 kbps down, 200 kbps up and 400 ms latency. Use real grants and advance the browser clock for closure because the archive is empty.
 - Skip links bypass navigation and filters. Identify the grant in eligibility disclosures, match saved button labels to the visible state and use level-two headings for ungrouped results.
 - Use Astro's default static build and empty folder placeholders to keep the layout in Git without starting later steps. The sample test checks the required Node major version.
@@ -86,6 +96,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Problems and lessons
 
+- The first polling test timed out because fake timers missed Node’s promise timer. Mocking that module directly fixed it. Offline clean install and Wrangler version worked inside the project despite npm warnings about esbuild and workerd postinstall scripts. Verified local Wrangler logs under `.local-home/config/.wrangler/logs`.
 - The first 1B.5 Chromium run passed 23 of 24 cases. On phones, returning to search collapses Filters. The test now reopens it by keyboard before checking the saved category. It also checks the expansion state and visible loading messages.
 
 - On 2026-12-31, Claude Code ran `astro preview status` without the project-local exports. Going by Astro's code, that created or updated `~/.config/astro/config.json`, outside `grant`, with a notice date and Astro's default telemetry setting. That command's code sends no telemetry. With the owner's permission, the file was checked and deleted the same day. It held only those two values. The empty `~/.config/astro` folder was then removed too, also with permission. Use the exports for every Astro command, including `status` and `stop`.
@@ -102,6 +113,8 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
+- **After deployment**, open [California Business Grant Finder](https://cabusinessgrants.pages.dev/) on a computer and phone. Confirm it looks right on both and typing in search feels quick on the phone.
+- **Privacy wording** on [About](http://127.0.0.1:4321/about/) is unchanged. The proposed addition for approval is “Our host, Cloudflare, receives your IP address and the page addresses you open, including any search words and filters in them.”
 - **Cloudflare:** on 2026-12-31 the owner kept Cloudflare Pages after comparing alternatives, and added the GitHub secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Only the names were seen. The values and the Pages permission are untested until the first deployment.
 
 ## Parked ideas
@@ -111,6 +124,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2027-01-01, Codex** prepared and tested 1B.6 locally with fake Pages responses. Left the preview running and the approved site text unchanged.
 - **2027-01-01, Claude:** Confirmed the first scheduled run and finished 1A.6. Rebased local main onto the new data, which changed local commit IDs. All 174 tests and the 14 page tests passed with it. The speed tests were not rerun because no code changed. Two archived pages showed the right wording.
 - **2027-01-01, Claude:** Checked the schedule through GitHub’s public API. No scheduled run exists. By mistake, `gh auth status` read the owner’s GitHub login settings in `~/.config/gh` outside the project. It changed nothing and the token was hidden from the output. Use the public API instead.
 - **2026-12-31, Claude:** Recorded the owner’s site name and web address in `plan.md`. Whether `cabusinessgrants` is available on Cloudflare has not been checked.
@@ -133,17 +147,6 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's schedule confirmation and their decision to hide test listings, now step 1B.8 in `plan.md`. No code changes.
 - **2026-12-31, Claude Code (Opus 5.6):** Recorded the owner's approval to start 1B before 1A.6 is finished. Added design preferences, a design check in 1B.2 and the new schedule time to `plan.md`. Rebased local main onto the schedule change made on GitHub. Nothing pushed.
 - **2026-12-31, Codex:** Traced the missing 1A.6 run to scheduling before job startup. Verified the live workflow, GitHub history and incident timing. No workflow or data changes.
-- **2026-12-30, Codex:** Recorded the owner's confirmation of the failure notification. Only the scheduled run remains for 1A.6.
-- **2026-12-30, Codex:** Pushed main and verified the successful manual run and its data commit. Used the approved temporary credential for the push and workflow tests. Triggered the intentional failure after the owner enabled notifications.
-- **2026-12-30, Codex:** Connected the approved public repository and resolved the initial ignore file conflict for 1A.6.
-- **2026-12-30, Codex:** Added and locally checked the daily and manual workflow for 1A.6.
-- **2026-12-30, Codex:** Owner confirmed 1A.4. Completed 1A.5. Two live runs produced the same 694 visible listings, excluding 130 stale forecasts including FDA REACH.
-- **2026-12-30, Codex:** Owner confirmed 1A.3. Added California conversion, fixtures and dry run. All 26 records converted. Stopped at the 1A.4 owner check.
-- **2026-12-30, Codex:** Implemented the federal dry run and tested ten fixtures. All 798 details converted. Stopped at the 1A.3 owner check.
-- **2026-12-30, Codex:** Completed 1A.2. Added grant and archive validation, category mappings and California date helpers. All 37 tests passed, including winter and summer midnight boundaries.
-- **2026-12-30, Codex:** Set up Git, Astro, TypeScript 6, Vitest, agent instructions and local caches. Verified the offline install and all three checks.
-- **2026-12-30, Claude Code (Opus 5.6):** Added the "Stay on task" scope and stopping rules to `plan.md`, as asked by the owner. No code written.
-- **2026-12-30, Claude Code (Opus 5.6):** Reviewed outside criticism against live data and updated `plan.md`, as approved by the owner. Email alerts are now Phase 2 and the application checker is Phase 3. No code written.
-- **2026-12-30, Claude Code (Opus 5.6):** Added the "Stay inside the project folder" rule to `plan.md`, as asked by the owner. No code written.
-- **2026-12-30, Claude Code (Opus 5.6):** Added "When something is unclear" to `plan.md`, as approved by the owner. No code written.
-- **2026-12-30, Claude Code (Opus 5.6):** Tested both APIs, agreed the plan with the owner, and wrote `plan.md` and `notes.md`. No code written.
+- **2026-12-30, Codex** set up 1A.6, resolved the initial Git conflict, confirmed the manual data update and recorded owner confirmation of the notification test.
+- **2026-12-30, Codex** completed 1A.1–1A.5 with real fixtures, owner comparisons, two live runs and 694 visible listings.
+- **2026-12-30, Claude Code (Opus 5.6)** prepared the plan and notes with the owner, including scope and folder rules, and moved email alerts to Phase 2.

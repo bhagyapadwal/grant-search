@@ -19,15 +19,21 @@ on:
         default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: daily-grant-update
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.publish.outputs.published }}
+      collection: ${{ steps.ingest.outcome }}
     steps:
       - name: Deliberately fail for the owner notification check
         if: github.event_name == 'workflow_dispatch' && inputs.test_failure
@@ -68,6 +74,7 @@ jobs:
           npm run check
 
       - name: Publish changed data
+        id: publish
         run: |
           git add -- data/grants.json data/archive.json
           if git diff --cached --quiet; then
@@ -77,7 +84,24 @@ jobs:
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m "Update daily grant data" -- data/grants.json data/archive.json
           git push origin HEAD:main
+          echo "published=true" >> "$GITHUB_OUTPUT"
 
-      - name: Report collection failure after saving good updates
-        if: steps.ingest.outcome == 'failure'
-        run: exit 1
+  deploy:
+    needs: update
+    if: needs.update.outputs.published == 'true'
+    uses: ./.github/workflows/deploy.yml
+    secrets:
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+  # Defer the intentional failure so good data can deploy. Report it even
+  # when no data changed and GitHub skipped the deploy job.
+  report:
+    needs: [update, deploy]
+    if: ${{ !cancelled() && needs.update.outputs.collection == 'failure' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report collection failure
+        run: |
+          echo "::error::Grant collection failed. See the Collect grants step."
+          exit 1
