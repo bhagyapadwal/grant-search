@@ -113,7 +113,7 @@ article h2, h3 { font-size: 17px; line-height: 1.35; }
 article h2 a, h3 a { text-decoration: none; }
 .agency { font-size: 15px; margin: 4px 0 var(--small); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tags span {
+.tags span, .not-open {
   padding: 3px 9px;
   font-size: 14px;
   line-height: 1.3;
@@ -122,6 +122,14 @@ article h2 a, h3 a { text-decoration: none; }
   color: #30363d;
 }
 .tags .loan { background: #f7e7c6; color: #5f4200; }
+.not-open {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
+  font-weight: normal;
+  color: var(--urgent);
+  background: #fbe9e6;
+}
 details { font-size: 15px; margin-top: var(--small); }
 summary { width: fit-content; }
 details p { margin-top: 6px; white-space: pre-line; }
@@ -176,6 +184,7 @@ footer p + p { margin-top: 6px; }
   .amount, #saved article > p { align-self: center; }
   .when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
   .when strong { font-size: 16px; }
+  .when .not-open { flex: none; margin-top: 0; }
   .amount { text-align: left; }
 }
 @media (max-width: 700px) {

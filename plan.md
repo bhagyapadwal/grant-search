@@ -577,7 +577,7 @@ Follow "Design preferences" above. Build the tabs, cards, keyword search, filter
 - **[Owner check]** You have opened the page and approve how it looks, at both computer and phone width. The agent must start a local preview and give you the link. Do not start 1B.3 before this, because later pages reuse the same style.
 
 ### 1B.3 Grant pages
-Show the key facts, tags, description, eligibility notes, contact details and a clear "View official listing" button. For archived grants, show a short page: "This grant closed on [date]" or "This grant is no longer listed", with the official link and a link back to search. Add a helpful "page not found" page for anything older.
+Show the key facts, tags, description, eligibility notes, contact details and a clear "View official listing" button. For archived grants, show a short page: "This grant closed on [date]" or "This grant is no longer listed", with the official link and a link back to search. For a forecast whose expected deadline passed without it opening, say "This grant's expected deadline has passed, and we never saw it open." (approved by the owner on 2026-12-31). Add a helpful "page not found" page for anything older.
 
 **Done when:** every current and archived record has a page, archived grants never appear in search, and records with missing amounts, dates or contacts still read well.
 

@@ -1,4 +1,4 @@
-import { calendarLabels, deadlineTiming, forecastLabel, forecastNames, forecastOpening } from "../lib/dates";
+import { closedMessage, deadlineTiming, forecastLabel, forecastNames, forecastOpening } from "../lib/dates";
 import { searchReturn } from "../lib/search";
 import { watchDates } from "./dates";
 import { saveButton } from "./save";
@@ -24,7 +24,7 @@ watchDates({ california: california ?? null, federal: federal ?? null }, today =
     const timing = deadlineTiming(deadline, today);
     if (timing.closed) {
       for (const node of document.querySelectorAll<HTMLElement>("[data-current]")) node.hidden = true;
-      status.textContent = `This grant closed on ${calendarLabels(deadline).full}.`;
+      status.textContent = closedMessage(deadline, forecast !== null);
       return;
     }
     if (!forecast) {
@@ -44,7 +44,14 @@ watchDates({ california: california ?? null, federal: federal ?? null }, today =
     if (forecast.dataset.opens) {
       const opening = forecastOpening(forecast.dataset.opens, null, label);
       document.querySelector("#opening-label")!.textContent = opening.heading;
-      document.querySelector("#opening-date")!.textContent = opening.value;
+      const date = document.querySelector("#opening-date")!;
+      date.textContent = opening.value;
+      if (opening.tag) {
+        const tag = document.createElement("span");
+        tag.className = "not-open";
+        tag.textContent = opening.tag;
+        date.append(tag);
+      }
     }
   }
 });

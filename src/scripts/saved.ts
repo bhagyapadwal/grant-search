@@ -57,7 +57,7 @@ function render() {
     }
     body.append(heading, tags);
     const when = document.createElement("p");
-    const upcoming = current?.status === "upcoming";
+    const upcoming = current?.status === "upcoming" || status === "Expected deadline passed";
     const label = !href ? "Deadline when saved" : upcoming ? "Expected deadline" : "Deadline";
     when.textContent = deadline ? `${label}: ${calendarLabels(deadline).full}`
       : current?.deadline.kind === "ongoing" ? "Ongoing"

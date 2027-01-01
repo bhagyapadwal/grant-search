@@ -42,13 +42,14 @@ export function changeSaved({ id, title, deadline }: Bookmark, save: boolean) {
 }
 
 type Current = Pick<Grant, "id" | "title" | "status" | "deadline" | "opens" | "sourceUpdated" | "fundingTypes">;
-type Archived = Pick<ArchivedGrant, "id" | "title" | "reason" | "deadline">;
+type Archived = Pick<ArchivedGrant, "id" | "title" | "reason" | "deadline" | "firstSeenOpen">;
 type RecordSummary = Current | Archived;
 
 function complete(row: RecordSummary) {
   if (!/^(ca|fed)-\d+$/.test(row.id) || typeof row.title !== "string" || !row.title.trim()) return false;
   if ("reason" in row) {
     return (row.reason === "closed" || row.reason === "removed") &&
+      (row.firstSeenOpen === null || isCalendarDate(row.firstSeenOpen)) &&
       (row.deadline === null || isCalendarDate(row.deadline));
   }
   return (row.status === "open" || row.status === "upcoming") &&
@@ -78,12 +79,15 @@ export function savedListing(saved: Bookmark, directory: ReturnType<typeof saved
     return { ...saved, href, status: directory ? "No longer listed" : "Status unavailable" };
   }
   const { title, id } = row;
+  const neverOpened = "reason" in row ? row.firstSeenOpen === null : row.status === "upcoming";
+  const closedStatus = neverOpened ? "Expected deadline passed" : "Closed";
   if ("reason" in row) {
-    return { id, title, href, deadline: row.deadline, status: row.reason === "closed" ? "Closed" : "No longer listed" };
+    const status = row.reason === "removed" ? "No longer listed" : closedStatus;
+    return { id, title, href, deadline: row.deadline, status };
   }
   const deadline = row.deadline.date;
   const label = forecastLabel(row.opens, deadline, row.sourceUpdated, today);
-  const status = deadline && isBefore(deadline, today) ? "Closed"
+  const status = deadline && isBefore(deadline, today) ? closedStatus
     : row.status === "open" ? "Open"
     : label ? forecastNames[label] : "No longer listed";
   return { id, title, href, deadline, status, current: row };

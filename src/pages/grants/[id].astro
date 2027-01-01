@@ -1,7 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import Site from "../../layouts/Site.astro";
-import { calendarLabels, californiaToday, deadlineNote, deadlineTiming, forecastLabel, forecastNames, forecastOpening, sourceDates } from "../../lib/dates";
+import { calendarLabels, californiaToday, closedMessage, deadlineNote, deadlineTiming, forecastLabel, forecastNames, forecastOpening, sourceDates } from "../../lib/dates";
 import { grantPages } from "../../lib/grants";
 import { award, fundingNames } from "../../lib/search";
 import "../../styles/grant.css";
@@ -22,8 +22,7 @@ const grant = "status" in record && !timing?.closed && (record.status === "open"
 const upcoming = grant?.status === "upcoming";
 const opening = upcoming ? forecastOpening(grant.opens, grant.opensNote, label) : null;
 const removed = "reason" in record ? record.reason === "removed" : !grant && !timing?.closed;
-const status = removed ? "This grant is no longer listed."
-  : date ? `This grant closed on ${calendarLabels(date).full}.` : "This grant closed.";
+const status = removed ? "This grant is no longer listed." : closedMessage(date, record.firstSeenOpen === null);
 const contact = [...new Set(Object.values(grant?.contact ?? {}).filter(Boolean))];
 const matching = grant?.matching;
 const note = deadlineNote(grant?.deadline.note ?? null);
@@ -63,7 +62,10 @@ const portals = { california: "California Grants Portal", federal: "Grants.gov" 
     </div>
     <div>
       <dt id="opening-label">{opening ? opening.heading : "Opened"}</dt>
-      <dd id="opening-date">{opening ? opening.value : grant.opens ? calendarLabels(grant.opens).full : grant.opensNote || "Not listed"}</dd>
+      <dd id="opening-date">
+        {opening ? opening.value : grant.opens ? calendarLabels(grant.opens).full : grant.opensNote || "Not listed"}
+        {opening?.tag && <span class="not-open">{opening.tag}</span>}
+      </dd>
     </div>
   </dl>}
   <div class="grant-page">

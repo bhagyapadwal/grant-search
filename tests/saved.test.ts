@@ -68,12 +68,31 @@ test("missing storage, quota failures, ignored writes and failed removals report
 });
 
 test.each(["closed", "removed"] as const)("an archived %s record keeps its reason and link", reason => {
-  const row = { ...bookmark, reason, deadline: "2026-12-30" };
+  const row = { ...bookmark, reason, deadline: "2026-12-30", firstSeenOpen: "2026-12-29" };
   const directory = savedDirectory(JSON.stringify([row]), 1);
   expect(savedListing(bookmark, directory, today)).toMatchObject({
     status: reason === "closed" ? "Closed" : "No longer listed",
     deadline: row.deadline, href: `/grants/${id}/`,
   });
+});
+
+test("a saved forecast that never opened has the same expired status before and after archiving", () => {
+  const current = { ...grant, opens: "2026-10-30", deadline: { ...grant.deadline, date: today } };
+  const directory = savedDirectory(JSON.stringify([current]), 1);
+  expect(savedListing(bookmark, directory, today).status).toBe("May be delayed");
+  const archived = { ...bookmark, deadline: today, reason: "closed", firstSeenOpen: null };
+  for (const pages of [directory, savedDirectory(JSON.stringify([archived]), 1)]) {
+    expect(savedListing(bookmark, pages, "2027-01-01")).toMatchObject({
+      status: "Expected deadline passed", deadline: today, href: `/grants/${id}/`,
+    });
+  }
+  const removed = savedDirectory(JSON.stringify([{ ...archived, reason: "removed" }]), 1);
+  expect(savedListing(bookmark, removed, "2027-01-01").status).toBe("No longer listed");
+});
+
+test("an incomplete archive entry cannot imply the grant never opened", () => {
+  const directory = savedDirectory(JSON.stringify([{ ...bookmark, reason: "closed" }]), 1);
+  expect(savedListing(bookmark, directory, today).status).toBe("Status unavailable");
 });
 
 test("a missing page after archive expiry keeps the saved text without a link", () => {

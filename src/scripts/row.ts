@@ -17,6 +17,7 @@ export function row(grant: Listing & GrantList["listingInfo"][string], today: st
   if (upcoming) {
     const opening = forecastOpening(grant.opens, grant.opensNote, grant.forecastLabel);
     when.append(element("span", opening.heading, "muted"), element("strong", opening.value));
+    if (opening.tag) when.append(element("span", opening.tag, "not-open"));
   } else if (date) {
     const { relative, urgent } = deadlineTiming(date, today);
     const labels = calendarLabels(date);

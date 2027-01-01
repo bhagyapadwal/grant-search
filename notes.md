@@ -10,7 +10,7 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
 - **Last finished step:** 1B.4 Saved and upcoming grants. The owner confirmed on 2026-12-31 that saved grants survived a real browser restart. The owner reported overdue forecasts appearing first with a red "Closes today" on grants that never opened and chose to keep all visible forecasts with missed openings in their own section at the bottom. That change is implemented.
-- **Tests:** 168 tests passed, Astro reported zero diagnostics and 698 pages built. Fixture tests cover removal, closure and archive expiry. The built HTML had no countdowns on all 209 forecasts and kept them on all 451 dated open grants. The running preview matched the rebuilt Upcoming page and script, Search, Saved and two sample grant pages.
+- **Tests:** 171 tests passed, Astro reported zero diagnostics and 698 pages built. Fixture tests cover removal, closure, never-opened forecasts and archive expiry. Of 694 built grant pages, only the 49 delayed forecasts had the red tag. All 209 forecasts omitted countdowns. The running preview matched the rebuilt Upcoming, Saved and three sample grant pages, including scripts and styles.
 - **Verification limits:** The built scripts ran with DOM stand-ins. The snapshot showed 160 expected or undated openings and 49 delayed on December 31, then 160 and 47 on January 1 as two deadlines passed. Bridge2AI moved to delayed on January 2. There is no project-local test browser. The revised layout on computer and phone and actual keyboard and screen reader use remain unverified.
 
 ## Next step
@@ -83,6 +83,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Use the same forecast date rules in the collector and browser. Recheck on California date changes and keep date arithmetic for forecasts usable in browsers without Temporal.
 
 - On [Upcoming](http://127.0.0.1:4321/upcoming/), sort by opening date, undated last in the first section. Show missed openings most recent first and keep snapshot order for ties. Use the recalculated forecast label for both placement and wording so they change together at California midnight. Only open grants show a deadline countdown because forecasts cannot accept applications.
+- Keep the “Not open yet” tag separate from the bold date so it can wrap as a unit on phones. Saved uses current status and adds only `firstSeenOpen` to archive summaries to distinguish expired forecasts from grants that opened. Removal takes priority over either deadline message.
 
 ## Problems and lessons
 
@@ -109,6 +110,7 @@ None.
 
 ## Session log
 
+- **2026-12-31, Codex:** Applied the two approved 1B.4 follow-ups. Verified the tag on [fed-362979](http://127.0.0.1:4321/grants/fed-362979/) and the January 1 deadline message on [fed-363342](http://127.0.0.1:4321/grants/fed-363342/) and Saved with a simulated clock. The first HTML assertion missed Astro’s escaped apostrophe. It now checks the decoded sentence.
 - **2026-12-31, Codex:** Finished 1B.4 after the owner confirmed restart persistence. Reordered Upcoming, clarified missed dates on rows and grant pages and removed forecast countdowns. Left the preview running.
 - **2026-12-31, Codex:** Implemented 1B.4, fixed the initial forecast label type error by preserving the listing type, and checked the built scripts and existing preview. Awaiting the restart check. No data, mockup or dependency changes.
 - **2026-12-31, Claude Code (Opus 5.6):** Reviewed 1B.3. All 694 pages matched the saved data. Fixed the back link, which dropped the search, and raw timestamps on eight California pages.

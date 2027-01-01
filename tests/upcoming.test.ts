@@ -106,7 +106,11 @@ test("the list and grant page refresh at California midnight without a forecast 
       const [sectionHeading, article] = list.children[0].children;
       expect(sectionHeading).toMatchObject({ tag: "h2", textContent: title });
       const [when, body] = article.children;
-      expect(when.children.map(n => n.textContent)).toEqual([heading, value]);
+      const tags = label === "May be delayed"
+        ? [{ tag: "span", className: "not-open", textContent: "Not open yet" }] : [];
+      expect(when.children).toMatchObject([
+        { tag: "span", textContent: heading }, { tag: "strong", textContent: value }, ...tags,
+      ]);
       expect(when.children.some(n => n.className === "urgent")).toBe(false);
       expect(body.children[0].tag).toBe("h3");
       expect(body.children[2].children[0].textContent).toBe(label);
@@ -114,18 +118,19 @@ test("the list and grant page refresh at California midnight without a forecast 
       expect(nodes["#forecast"].textContent).toBe(label);
       expect(nodes["#opening-label"].textContent).toBe(heading);
       expect(nodes["#opening-date"].textContent).toBe(value);
+      expect(nodes["#opening-date"].children).toMatchObject(tags);
     }
     expect(nodes["#count"].textContent).toBe("1 forecast in total.");
     checkSection("Expected openings", "Expected opening", "December 31, 2026", "Expected");
     vi.advanceTimersByTime(60_000);
     expect(nodes["#count"].textContent).toBe("1 forecast in total. 1 may be delayed.");
     checkSection("Expected opening date has passed", "Was expected to open",
-      "December 31, 2026. Not open yet.", "May be delayed");
+      "December 31, 2026", "May be delayed");
     vi.setSystemTime("2027-01-02T07:59:00Z");
     vi.advanceTimersByTime(60_000);
     expect(list.children).toEqual([]);
     expect(nodes["#count"].textContent).toBe("No upcoming listings right now.");
-    expect(nodes["#status"].textContent).toBe("This grant closed on January 1, 2027.");
+    expect(nodes["#status"].textContent).toBe("This grant's expected deadline has passed, and we never saw it open.");
   } finally {
     vi.useRealTimers();
     vi.unstubAllGlobals();

@@ -69,6 +69,7 @@ test.each([
   for (const phrase of ["Upcoming", label, heading, "Expected deadline", wording, "Not announced"]) {
     expect(html).toContain(phrase);
   }
+  expect(html.includes('<span class="not-open">Not open yet</span>')).toBe(label === "May be delayed");
   expect(html).not.toContain('id="relative"');
 });
 
@@ -78,11 +79,29 @@ test.each([
   const deadline = { ...upcoming.deadline, date };
   const html = await render({ ...upcoming, opens: "2026-10-30", deadline });
   expect(html).toContain("Was expected to open");
-  expect(html).toContain("October 30, 2026. Not open yet.");
+  expect(html).toMatch(/<dd id="opening-date">\s*October 30, 2026\s*<span class="not-open">Not open yet<\/span>\s*<\/dd>/);
   expect(html).not.toContain("Expected opening");
   expect(html).not.toContain('id="relative"');
   expect(html).not.toContain(countdown);
   expect(await render({ ...fed, deadline })).toContain(`id="relative" class="urgent">${countdown}</small>`);
+});
+
+test("a forecast's expected deadline passes at California midnight and keeps the same message in the archive", async () => {
+  const grant = { ...upcoming, opens: "2026-10-30", deadline: { ...upcoming.deadline, date: day } };
+  expect(await render(grant)).toContain("Not open yet");
+  vi.setSystemTime("2027-01-01T08:00:00Z");
+  const { id, title, agency, source, firstSeen, firstSeenOpen, officialUrl } = grant;
+  const archived = {
+    id, title, agency, source, firstSeen, firstSeenOpen, officialUrl, deadline: day, archivedOn: "2027-01-01",
+  };
+  for (const html of [await render(grant), await render({ ...archived, reason: "closed" })]) {
+    expect(html.replaceAll("&#39;", "'")).toContain("This grant's expected deadline has passed, and we never saw it open.");
+    expect(html).not.toMatch(/This grant closed|Not open yet|Who can apply/);
+    expect(html).toContain(`href="${officialUrl}"`);
+  }
+  const removed = await render({ ...archived, reason: "removed" });
+  expect(removed).toContain("This grant is no longer listed.");
+  expect(removed).not.toContain("we never saw it open");
 });
 
 test.each(["closed", "removed"] as const)("a %s archive page gives the reason and a way back", async reason => {

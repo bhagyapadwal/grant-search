@@ -110,8 +110,13 @@ export const forecastNames = {
 export function forecastOpening(opens: string | null, note: string | null, label: keyof typeof forecastNames | null) {
   const date = opens ? calendarLabels(opens).full : note || "Not announced";
   return label === "may-be-delayed"
-    ? { heading: "Was expected to open", value: `${date}. Not open yet.` }
-    : { heading: "Expected opening", value: date };
+    ? { heading: "Was expected to open", value: date, tag: "Not open yet" }
+    : { heading: "Expected opening", value: date, tag: null };
+}
+
+export function closedMessage(date: string | null, neverOpened: boolean) {
+  if (neverOpened) return "This grant's expected deadline has passed, and we never saw it open.";
+  return date ? `This grant closed on ${calendarLabels(date).full}.` : "This grant closed.";
 }
 
 // The collector and the browser must hide the same forecasts on the same day.
