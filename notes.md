@@ -16,7 +16,7 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 
 ## Next step
 
-1B.6 Launch. Wait for the owner’s go-ahead, which must also approve the first push since 1A.6 and the first Cloudflare deployment.
+1B.6 Launch. On 2027-01-01 the owner approved uploading the code to the public repository, the first deployment to `cabusinessgrants.pages.dev` and automatic deployments. Ask before using any other address.
 
 ## Unfinished work
 
@@ -67,7 +67,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Serialize manual and scheduled runs. Pull with autostash after collection and stop if main's data changed during the fetch. Check before publishing only the two data files. Report collection failure after publishing so healthy source updates survive.
 - Manual `test_failure` exits before checkout so the notification check cannot affect grant data. Both manual options default to off.
 
-- The owner set the schedule to `23 13`, `7 22` and `37 1` daily (UTC) from their own GitHub account so a dropped run has backups. Do not edit these lines.
+- The owner set the schedule to `23 13`, `7 22` and `37 1` daily (UTC) from their own GitHub account so a dropped run has backups. Do not edit these lines. The owner asked for the GitHub Actions schedule to be marked “subject to change” in the public code.
 - Reuse the daily job's read-only `readState` validation at build time. Keep the archive separate for grant pages. Generate `/grant-list.json` with summaries and source timestamps and `/grant-search.json` with the four keyword fields keyed by ID so the browser can defer the larger download. The list includes eligibility notes and geography for open results only. Removing the primary official URLs in 1B.3 reduced it to 97,512 bytes gzipped on December 31.
 - Sort Newest by `firstSeenOpen` so a former forecast counts when first seen open. Search titles go to the local grant page. Keep the second source link in results for cross-listings and show both links on the grant page.
 
@@ -102,7 +102,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- **Cloudflare:** on 2026-12-31 the owner kept Cloudflare Pages after comparing alternatives, and added the GitHub secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Only the names were seen. The values and the Pages permission are untested until the first deployment, which still needs the owner’s approval.
+- **Cloudflare:** on 2026-12-31 the owner kept Cloudflare Pages after comparing alternatives, and added the GitHub secrets `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`. Only the names were seen. The values and the Pages permission are untested until the first deployment.
 
 ## Parked ideas
 

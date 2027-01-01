@@ -1,6 +1,8 @@
 name: Daily grant update
 
 on:
+  # Subject to change: GitHub Actions runs this schedule. It skipped the December 31, 2026 run
+  # and started the January 1, 2027 run hours late. Only the owner edits these times.
   schedule:
     - cron: '23 13 * * *'
     - cron: '7 22 * * *'

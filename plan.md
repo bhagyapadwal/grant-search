@@ -173,7 +173,7 @@ Visitors never contact the government APIs. If a source is down, the site keeps 
 | Styling | Plain CSS with shared variables for colours and spacing. No Tailwind or component library |
 | Search | Our own simple text match. No search library |
 | Tests | Vitest for logic, Playwright for the main visitor journeys |
-| Daily job | GitHub Actions |
+| Daily job | GitHub Actions runs our schedule. **Subject to change**, because it skipped the December 31, 2026 run and started the January 1, 2027 run hours late |
 | Hosting | Cloudflare Pages, deployed from GitHub Actions |
 
 **Approved libraries**
