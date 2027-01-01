@@ -1,0 +1,7 @@
+# Cloudflare Pages reads this file. Keep other sites from showing ours inside their pages.
+/*
+  X-Frame-Options: DENY
+
+# These filenames change whenever their contents do, so browsers can keep them.
+/_astro/*
+  Cache-Control: public, max-age=31556952, immutable
