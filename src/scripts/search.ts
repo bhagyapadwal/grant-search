@@ -193,5 +193,6 @@ function start(data: GrantList) {
 
 toggle.onclick = () => toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
 fetchData<GrantList>("/grant-list.json").then(start).catch(() => {
+  for (const button of tabs) button.querySelector("span")!.textContent = "–";
   count.textContent = "Could not load listings. Reload the page to try again.";
 });

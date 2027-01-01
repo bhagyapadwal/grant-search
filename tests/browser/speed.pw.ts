@@ -20,6 +20,10 @@ for (const [name, path, ready] of [
     });
 
     await page.goto(path);
+    if (name === "Search") {
+      await expect(page.getByRole("status")).toHaveText("Loading listings…");
+      await expect(page.getByRole("status")).toBeInViewport();
+    }
     await page.waitForFunction(selector => {
       const element = document.querySelector(selector);
       return element && !element.textContent?.startsWith("Loading");
@@ -40,6 +44,8 @@ for (const [name, path, ready] of [
       await page.getByRole("searchbox").focus();
       const start = await page.evaluate(() => performance.now());
       await page.keyboard.type("water");
+      await expect(page.getByRole("status")).toHaveText("Searching…");
+      await expect(page.getByRole("status")).toBeInViewport();
       await page.waitForFunction(() => document.querySelector("#count")!.textContent!.includes("matching"));
       console.log(info.project.name, "first keyword including debounce", await page.evaluate(s => ({
         readyMs: Math.round(performance.now() - s),

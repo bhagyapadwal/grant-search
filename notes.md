@@ -9,19 +9,15 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 ## Current status
 
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
-- **Last finished step:** 1B.4 Saved and upcoming grants. The owner confirmed on 2026-12-31 that saved grants survived a real browser restart. The owner reported overdue forecasts appearing first with a red "Closes today" on grants that never opened and chose to keep all visible forecasts with missed openings in their own section at the bottom. That change is implemented.
-- **1B.5 unfinished.** Built [About](http://127.0.0.1:4321/about/) and updated keyboard navigation and labels. `npm run check` passed with 172 tests, zero Astro diagnostics and 699 pages. Playwright discovered 24 cases, but Chromium could not start. Neither completion check is verified.
-- Static checks found one main heading and an About link on all 699 pages, unique IDs per page, and labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines on white 4.39:1 or better. Header focus was 2.82:1 because the general focus rule won. The more specific white outline gives 12.39:1 on navy.
+- **Last finished step:** 1B.5 [About page and quality check](http://127.0.0.1:4321/about/). The owner installed the missing system libraries on 2026-12-31. Chromium ran from the project. All 26 Playwright cases passed. The full keyboard search journey worked at both widths. Axe reported zero critical, serious, moderate or minor violations in 44 scans. Reviewed all 44 screenshots, including open Filters, the longest titles, delayed forecasts and mixed Saved statuses. No real screen reader was tested.
+- **Checks:** `npm run check` passed 173 tests, zero Astro diagnostics and 699 pages. Static checks found labels for all 25 search inputs and selects. Text contrast from CSS was at least 5.90:1, field borders 3.64:1 and keyboard outlines at least 4.39:1. Sample pages had no horizontal overflow at widths from 320 to 1280.
+- **Speed:** Cold gzip loads in seconds (computer/phone) were Search 4.277/4.282, grant ca-1086 1.478/1.478, Upcoming 2.744/2.755, Saved 2.174/2.174, About 1.390/1.374 and 404 0.956/0.920. Search loaded 109,152 bytes initially. First keyword “water” added 258,766 bytes and 5.812 seconds at both widths. “Loading listings…” and “Searching…” were visible during both waits.
 
 ## Next step
 
-Do step **1B.5 About page and quality check** in `plan.md`. The owner said to start it on 2026-12-31, and GPT is doing the website steps at their request. Do not start 1B.6.
-Resume with the browser suite after the owner resolves the missing system libraries. Review screenshots at both widths, axe findings, keyboard navigation and slow connection timings, fix issues and rerun.
+Wait for the owner. Step 1A.6 still needs a successful scheduled run before 1B.6 can start.
 
 ## Unfinished work
-
-**1B.5.** Project-local Playwright Chromium headless shell 1260 exited before the first test with `error while loading shared libraries: libnspr4.so: cannot open shared object file: No such file or directory`. Neither browser completion check has run. No system packages installed. No axe results, keyboard or screen reader verification, visual review or browser timings yet.
-- Node gzip totals for a cold visit, in bytes include CSS, imported scripts and initial JSON. Search uses 109,079 (97,512 list), keyword search adds 258,766, grant pages 8,766–12,529, Upcoming 47,731, Saved 43,190, About 5,130, 404 2,857. These are sizes only.
 
 **1A.6 Run it every day.** Finish this before 1B.6. One check remains:
 
@@ -96,6 +92,8 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Problems and lessons
 
+- The first 1B.5 Chromium run passed 23 of 24 cases. On phones, returning to search collapses Filters. The test now reopens it by keyboard before checking the saved category. It also checks the expansion state and visible loading messages.
+
 - On 2026-12-31, Claude Code ran `astro preview status` without the project-local exports. Going by Astro's code, that created or updated `~/.config/astro/config.json`, outside `grant`, with a notice date and Astro's default telemetry setting. That command's code sends no telemetry. With the owner's permission, the file was checked and deleted the same day. It held only those two values. The empty `~/.config/astro` folder was then removed too, also with permission. Use the exports for every Astro command, including `status` and `stop`.
 - Until December 31, the schedule line was last edited by the `codex@localhost` identity. GitHub's documentation says failure emails for scheduled runs go to its last editor, so the owner might not get them. The earlier notification test was a manual run and did not cover this. It is not known whether this also caused the missed run.
 - Plain pull with rebase tried to replay the local history again after the merge. Aborted the replay, verified origin/main was already an ancestor and added `--ff-only` to the pull. It succeeded without rewriting local commits.
@@ -110,17 +108,18 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- **1B.5:** system library installation requires separate owner permission. Chromium reported missing `libnspr4.so`. The parent agent also flagged `libnss3.so`, `libnssutil3.so` and `libasound.so.2`.
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
 - **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
 ## Parked ideas
 
-None.
+- Consider a smaller keyword download if the measured first-search delay warrants it. Keep full-text coverage.
+- Some federal eligibility notes contain joined words such as “ApplicantsIndian”. Check against the source before any data cleanup.
 
 ## Session log
 
-- **2026-12-31, Codex:** Added About and the 1B.5 quality suite. Fixed header focus and labels. Corrected a missing space after the Grants.gov link found in built HTML. Confirmed the existing preview serves About and left it running. Browser checks blocked.
+- **2026-12-31, Codex:** Finished 1B.5. Balanced amount and date wrapping, separated Saved countdowns, collapsed oversized whitespace only for display, kept decorative symbols out of the Filters label and cleared loading dots after failed requests. Added full-page shots and tests for the longest titles and mixed Saved statuses.
+- **2026-12-31, Codex:** Added About and the 1B.5 quality suite. Fixed header focus and labels. Corrected a missing space after the Grants.gov link found in built HTML. Confirmed the existing preview serves About and left it running. Chromium initially lacked system libraries.
 - **2026-12-31, Codex:** Applied the two approved 1B.4 follow-ups. Verified the tag on [fed-362979](http://127.0.0.1:4321/grants/fed-362979/) and the January 1 deadline message on [fed-363342](http://127.0.0.1:4321/grants/fed-363342/) and Saved with a simulated clock. The first HTML assertion missed Astro’s escaped apostrophe. It now checks the decoded sentence.
 - **2026-12-31, Codex:** Finished 1B.4 after the owner confirmed restart persistence. Reordered Upcoming, clarified missed dates on rows and grant pages and removed forecast countdowns. Left the preview running.
 - **2026-12-31, Codex:** Implemented 1B.4, fixed the initial forecast label type error by preserving the listing type, and checked the built scripts and existing preview. Awaiting the restart check. No data, mockup or dependency changes.

@@ -62,7 +62,7 @@ function render() {
     when.textContent = deadline ? `${label}: ${calendarLabels(deadline).full}`
       : current?.deadline.kind === "ongoing" ? "Ongoing"
       : upcoming ? "Expected deadline not announced" : "Deadline not listed";
-    if (deadline && status === "Open") when.textContent += " · " + deadlineTiming(deadline, today).relative;
+    if (deadline && status === "Open") when.append(document.createElement("br"), deadlineTiming(deadline, today).relative);
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "save";

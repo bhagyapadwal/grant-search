@@ -1,5 +1,5 @@
 import { calendarLabels, deadlineTiming, forecastNames, forecastOpening } from "../lib/dates";
-import { award, fundingNames, sources, type GrantList, type Listing } from "../lib/search";
+import { award, displayText, fundingNames, sources, type GrantList, type Listing } from "../lib/search";
 import { saveButton } from "./save";
 
 export function element<K extends keyof HTMLElementTagNameMap>(tag: K, text = "", className = "") {
@@ -50,7 +50,7 @@ export function row(grant: Listing & GrantList["listingInfo"][string], today: st
     const summary = element("summary", kind === "not-listed" && note ? "Eligibility and deadline notes" : "Eligibility");
     summary.ariaLabel = summary.textContent + " for " + grant.title;
     details.append(summary);
-    if (grant.eligibilityNotes) details.append(element("p", grant.eligibilityNotes));
+    if (grant.eligibilityNotes) details.append(element("p", displayText(grant.eligibilityNotes)));
     if (grant.geography) details.append(element("p", "Location: " + grant.geography));
     if (kind === "not-listed" && note) details.append(element("p", "Deadline: " + note));
     body.append(details);

@@ -3,7 +3,7 @@ import { convertCalifornia } from "../scripts/ingest/california";
 import { convertFederal } from "../scripts/ingest/federal";
 import { compactList, grantPages, loadGrants, searchText } from "../src/lib/grants";
 import {
-  award, findListings, matchesAmount, readSearch, searchAddress, searchReturn, type Listing,
+  award, displayText, findListings, matchesAmount, readSearch, searchAddress, searchReturn, type Listing,
 } from "../src/lib/search";
 import business from "./fixtures/california/business.json";
 import undated from "./fixtures/federal/280970.json";
@@ -20,6 +20,10 @@ const text = Object.fromEntries(records.map(g => [
 const search = (query: string) => readSearch(new URLSearchParams(query));
 const ids = (rows: Listing[]) => rows.map(g => g.id);
 const results = (query: string, day = today) => findListings(records, search(query), day, text);
+
+test("display keeps paragraphs while collapsing oversized gaps from listings", () => {
+  expect(displayText("1.\u00a0\u00a0\u00a0Public college\n\n\n\n\n2. City")).toBe("1. Public college\n\n2. City");
+});
 
 test("California opens first and only open listings count, including today's deadlines", () => {
   expect(search("")).toMatchObject({ tab: "california", sort: "deadline", includeUnlisted: true });

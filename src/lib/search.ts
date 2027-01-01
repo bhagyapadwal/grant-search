@@ -128,6 +128,11 @@ export function findListings(grants: Listing[], search: Search, today: string, i
   return results;
 }
 
+// Source text sometimes uses nonbreaking spaces for indentation and several blank lines between paragraphs.
+export function displayText(text: string) {
+  return text.replace(/\u00a0{2,}/g, " ").replace(/\n{3,}/g, "\n\n");
+}
+
 export function money(value: number): string {
   return value >= 1e6 && value % 1e5 === 0
     ? `$${(value / 1e6).toLocaleString("en-US")} million`

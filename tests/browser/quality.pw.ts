@@ -12,7 +12,8 @@ const delayed = grants.find(g => g.status === "upcoming" &&
 const grantPath = (id: string) => "/grants/" + id + "/";
 
 async function audit(page: Page, state: string) {
-  await page.screenshot({ path: test.info().outputPath(state + ".png") });
+  // Keep the section boundary in view for the overdue shot. Upcoming captures the entire list.
+  await page.screenshot({ path: test.info().outputPath(state + ".png"), fullPage: state !== "overdue" });
   expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), state).toBe(0);
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
   const result = await new AxeBuilder({ page }).analyze();
@@ -40,6 +41,14 @@ async function tabTo(page: Page, target: Locator, reverse = false) {
 test("keyboard search, filters, both sources, sorting, saving and returning", async ({ page }, info) => {
   await page.goto("/");
   const key = (name: string) => page.keyboard.press(name);
+  async function openFilters() {
+    if (info.project.name !== "phone") return;
+    const toggle = page.getByRole("button", { name: "Filters", exact: true });
+    await tabTo(page, toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await key("Enter");
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  }
   const keyword = page.getByRole("searchbox", { name: "Search title, agency, number or description" });
   const ca = page.getByRole("tab", { name: /^California/ });
   const fed = page.getByRole("tab", { name: /^Federal/ });
@@ -52,10 +61,7 @@ test("keyboard search, filters, both sources, sorting, saving and returning", as
   await tabTo(page, keyword);
   await page.keyboard.type("water");
   await expect(page.getByRole("status")).toContainText("matching California");
-  if (info.project.name === "phone") {
-    await tabTo(page, page.getByRole("button", { name: /^Filters/ }));
-    await key("Enter");
-  }
+  await openFilters();
   const category = page.getByRole("checkbox", { name: "Environment & Water" });
   await tabTo(page, category);
   await key("Space");
@@ -98,9 +104,10 @@ test("keyboard search, filters, both sources, sorting, saving and returning", as
   await key("Enter");
   await expect(page).toHaveURL(search);
   await expect(keyword).toHaveValue("water");
+  await openFilters();
   await expect(category).toBeChecked();
   await expect(first.getByRole("button", { pressed: true })).toBeVisible();
-  await tabTo(page, page.getByRole("link", { name: "Saved", exact: true }));
+  await tabTo(page, page.getByRole("link", { name: "Saved", exact: true }), info.project.name === "phone");
   await key("Enter");
   const remove = page.getByRole("button", { name: "Remove " + name + " from Saved" });
   await tabTo(page, remove);
@@ -165,6 +172,30 @@ test("upcoming, missed opening and closed grant", async ({ page }) => {
   await audit(page, "closed");
 });
 
+test("longest open and forecast titles and a mix of saved statuses", async ({ page }) => {
+  const byLength = [...grants].sort((a, b) => b.title.length - a.title.length);
+  const open = byLength.find(g => g.status === "open")!;
+  const forecast = byLength.find(g => g.status === "upcoming")!;
+  const loan = grants.find(g => g.fundingTypes.includes("loan"))!;
+  const selection = new Set([open, forecast, loan, dated, delayed]);
+  for (const grant of selection) {
+    await page.goto(grantPath(grant.id));
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(grant.title);
+    const save = page.getByRole("button", { pressed: false });
+    await tabTo(page, save);
+    await page.keyboard.press("Space");
+    await expect(page.getByRole("button", { pressed: true })).toBeVisible();
+    if (grant === open || grant === forecast) await audit(page, "long-" + grant.status);
+  }
+  await page.clock.setFixedTime(new Date(dated.deadline.date + "T12:00:00Z").getTime() + 86_400_000);
+  await page.goto("/saved/");
+  await expect(page.getByRole("article")).toHaveCount(selection.size);
+  for (const status of ["Open", "Closed", "May be delayed"]) {
+    await expect(page.getByText(status, { exact: true }).first()).toBeVisible();
+  }
+  await audit(page, "mixed-saved");
+});
+
 test("About, funding terms and missing page", async ({ page }) => {
   await page.goto("/not-a-page/");
   await tabTo(page, page.getByRole("link", { name: "Search grants and loans" }));
@@ -184,6 +215,7 @@ for (const file of ["grant-list", "grant-search"]) {
     await page.route("**/" + file + ".json", route => route.abort());
     await page.goto("/?q=water");
     await expect(page.getByRole("status")).toContainText("Could not load");
+    await expect(page.getByRole("tablist")).not.toContainText("…");
     await tabTo(page, page.getByRole("searchbox"));
     await audit(page, file + "-failure");
     if (file === "grant-search") {

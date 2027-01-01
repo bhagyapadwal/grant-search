@@ -3,7 +3,7 @@ import type { InferGetStaticPropsType } from "astro";
 import Site from "../../layouts/Site.astro";
 import { calendarLabels, californiaToday, closedMessage, deadlineNote, deadlineTiming, forecastLabel, forecastNames, forecastOpening, sourceDates } from "../../lib/dates";
 import { grantPages } from "../../lib/grants";
-import { award, fundingNames } from "../../lib/search";
+import { award, displayText, fundingNames } from "../../lib/search";
 import "../../styles/grant.css";
 
 export function getStaticPaths() {
@@ -81,9 +81,9 @@ const portals = { california: "California Grants Portal", federal: "Grants.gov" 
           We can’t tell you whether your business qualifies.</p>
         {note && <p><strong>Deadline note</strong><br />{note}</p>}
         <h2>Who can apply</h2>
-        <p>{grant.eligibilityNotes || "The listing has no eligibility notes. Check the official page."}</p>
+        <p>{grant.eligibilityNotes ? displayText(grant.eligibilityNotes) : "The listing has no eligibility notes. Check the official page."}</p>
         <h2>About this funding</h2>
-        <p>{grant.description || "See the official page for a description."}</p>
+        <p>{displayText(grant.description) || "See the official page for a description."}</p>
         {(grant.matching.required || grant.matching.note) && <>
           <h2>Matching funds</h2>
           {grant.matching.required && <p>Matching funds are money or resources you contribute toward the project.</p>}
