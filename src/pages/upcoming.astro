@@ -10,29 +10,17 @@ const forecasts = grants.filter(g => g.status === "upcoming").map(grant => ({
 <Site title="Upcoming grants" section="upcoming" lastUpdated={lastUpdated}>
   <div class="collection">
     <h1>Upcoming grants</h1>
-    <p>These listings aren’t open for applications yet. Dates can change.</p>
-    <p><strong>Expected</strong> means the agency has given an estimated opening date or deadline.</p>
-    <p><strong>May be delayed</strong> means the expected opening date has passed, but the listing still says upcoming.</p>
+    <p>These grants aren’t open for applications yet. The soonest expected openings come first. Dates can change.</p>
+    <p><strong>Expected</strong> means the agency has estimated an opening date or deadline.</p>
     <p><strong>Date not announced</strong> means the agency hasn’t given an exact opening date or deadline.</p>
+    <p><strong>May be delayed</strong> means the expected opening date has passed. These forecasts appear last.</p>
     <p class="notice">Federal grants are nationwide. Some have location limits. Check the official listing for eligibility.</p>
     <p id="warning" class="urgent" role="alert" hidden></p>
     <p id="count" role="status">Loading forecasts…</p>
     <noscript>Turn on JavaScript to see upcoming grants.</noscript>
-    <div id="forecasts" data-grants={JSON.stringify(forecasts)}></div>
+    <div id="forecasts" class="list" data-grants={JSON.stringify(forecasts)}></div>
   </div>
   <script>
-    import { upcomingListings, type GrantList, type Listing } from "../lib/search";
-    import { watchDates } from "../scripts/dates";
-    import { row } from "../scripts/row";
-
-    const list = document.querySelector<HTMLElement>("#forecasts")!;
-    const { california, federal } = document.querySelector<HTMLElement>("#updates")!.dataset;
-    const grants: (Listing & GrantList["listingInfo"][string])[] = JSON.parse(list.dataset.grants!);
-    watchDates({ california: california ?? null, federal: federal ?? null }, today => {
-      const visible = upcomingListings(grants, today);
-      document.querySelector("#count")!.textContent = visible.length
-        ? `${visible.length} upcoming listing${visible.length === 1 ? "" : "s"}` : "No upcoming listings right now.";
-      list.replaceChildren(...visible.map(grant => row(grant, today, false)));
-    });
+    import "../scripts/upcoming";
   </script>
 </Site>

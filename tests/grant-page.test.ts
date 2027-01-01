@@ -65,9 +65,24 @@ test.each([
     ...upcoming, opens, opensNote: !opens && !date ? wording : null,
     deadline: { kind: date ? "date" : "not-listed", date, note: null },
   });
-  for (const phrase of ["Upcoming", label, "Expected opening", "Expected deadline", wording, "Not announced"]) {
+  const heading = label === "May be delayed" ? "Was expected to open" : "Expected opening";
+  for (const phrase of ["Upcoming", label, heading, "Expected deadline", wording, "Not announced"]) {
     expect(html).toContain(phrase);
   }
+  expect(html).not.toContain('id="relative"');
+});
+
+test.each([
+  [day, "Closes today"], ["2027-01-01", "Tomorrow"], ["2027-01-05", "In 5 days"],
+])("only open grants count down to %s", async (date, countdown) => {
+  const deadline = { ...upcoming.deadline, date };
+  const html = await render({ ...upcoming, opens: "2026-10-30", deadline });
+  expect(html).toContain("Was expected to open");
+  expect(html).toContain("October 30, 2026. Not open yet.");
+  expect(html).not.toContain("Expected opening");
+  expect(html).not.toContain('id="relative"');
+  expect(html).not.toContain(countdown);
+  expect(await render({ ...fed, deadline })).toContain(`id="relative" class="urgent">${countdown}</small>`);
 });
 
 test.each(["closed", "removed"] as const)("a %s archive page gives the reason and a way back", async reason => {

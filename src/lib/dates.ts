@@ -107,6 +107,13 @@ export const forecastNames = {
   "date-not-announced": "Date not announced",
 };
 
+export function forecastOpening(opens: string | null, note: string | null, label: keyof typeof forecastNames | null) {
+  const date = opens ? calendarLabels(opens).full : note || "Not announced";
+  return label === "may-be-delayed"
+    ? { heading: "Was expected to open", value: `${date}. Not open yet.` }
+    : { heading: "Expected opening", value: date };
+}
+
 // The collector and the browser must hide the same forecasts on the same day.
 export function forecastLabel(opens: string | null, deadline: string | null, updated: string | null, today: string) {
   if (deadline && isBefore(deadline, today)) return null;

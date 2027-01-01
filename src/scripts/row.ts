@@ -1,4 +1,4 @@
-import { calendarLabels, deadlineTiming, forecastNames } from "../lib/dates";
+import { calendarLabels, deadlineTiming, forecastNames, forecastOpening } from "../lib/dates";
 import { award, fundingNames, sources, type GrantList, type Listing } from "../lib/search";
 import { saveButton } from "./save";
 
@@ -14,18 +14,20 @@ export function row(grant: Listing & GrantList["listingInfo"][string], today: st
   const when = element("div", "", "when");
   const { date, kind, note } = grant.deadline;
   const upcoming = grant.status === "upcoming";
-  if (upcoming) when.append(element("span", "Expected deadline", "muted"));
-  if (date) {
+  if (upcoming) {
+    const opening = forecastOpening(grant.opens, grant.opensNote, grant.forecastLabel);
+    when.append(element("span", opening.heading, "muted"), element("strong", opening.value));
+  } else if (date) {
     const { relative, urgent } = deadlineTiming(date, today);
     const labels = calendarLabels(date);
     when.append(element("strong", grouped ? labels.short : labels.full),
       element("span", relative, urgent ? "urgent" : "muted"));
   } else {
-    when.append(element("strong", kind === "ongoing" ? "Ongoing" : upcoming ? "Not announced" : "Deadline not listed"));
+    when.append(element("strong", kind === "ongoing" ? "Ongoing" : "Deadline not listed"));
   }
 
   const body = element("div");
-  const heading = element(upcoming ? "h2" : "h3");
+  const heading = element("h3");
   const link = element("a", grant.title);
   link.href = `/grants/${grant.id}/`;
   heading.append(link);
@@ -33,9 +35,9 @@ export function row(grant: Listing & GrantList["listingInfo"][string], today: st
   for (const type of grant.fundingTypes) tags.append(element("span", fundingNames[type], type));
   body.append(heading, element("p", grant.agency, "agency"), tags);
   if (upcoming && grant.forecastLabel) {
-    const opening = grant.opens ? calendarLabels(grant.opens).full : grant.opensNote || "Not announced";
+    const deadline = date ? calendarLabels(date).full : kind === "ongoing" ? "Ongoing" : "Not announced";
     tags.prepend(element("strong", forecastNames[grant.forecastLabel]), element("span", sources[grant.source]));
-    body.append(element("p", "Expected opening: " + opening));
+    body.append(element("p", "Expected deadline: " + deadline));
   }
   if (grant.alsoListedAt) {
     const other = element("a", `Also listed at ${grant.alsoListedAt.source === "federal" ? "Grants.gov" : "California Grants Portal"}`);

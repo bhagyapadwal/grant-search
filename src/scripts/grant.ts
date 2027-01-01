@@ -1,4 +1,4 @@
-import { calendarLabels, deadlineTiming, forecastLabel, forecastNames } from "../lib/dates";
+import { calendarLabels, deadlineTiming, forecastLabel, forecastNames, forecastOpening } from "../lib/dates";
 import { searchReturn } from "../lib/search";
 import { watchDates } from "./dates";
 import { saveButton } from "./save";
@@ -27,16 +27,24 @@ watchDates({ california: california ?? null, federal: federal ?? null }, today =
       status.textContent = `This grant closed on ${calendarLabels(deadline).full}.`;
       return;
     }
-    const relative = document.querySelector<HTMLElement>("#relative")!;
-    relative.textContent = timing.relative;
-    relative.classList.toggle("urgent", timing.urgent);
+    if (!forecast) {
+      const relative = document.querySelector<HTMLElement>("#relative")!;
+      relative.textContent = timing.relative;
+      relative.classList.toggle("urgent", timing.urgent);
+    }
   }
   if (forecast) {
     const label = forecastLabel(forecast.dataset.opens ?? null, deadline ?? null, forecast.dataset.updated ?? null, today);
-    if (label) forecast.textContent = forecastNames[label];
-    else {
+    if (!label) {
       for (const node of document.querySelectorAll<HTMLElement>("[data-current]")) node.hidden = true;
       status.textContent = "This grant is no longer listed.";
+      return;
+    }
+    forecast.textContent = forecastNames[label];
+    if (forecast.dataset.opens) {
+      const opening = forecastOpening(forecast.dataset.opens, null, label);
+      document.querySelector("#opening-label")!.textContent = opening.heading;
+      document.querySelector("#opening-date")!.textContent = opening.value;
     }
   }
 });

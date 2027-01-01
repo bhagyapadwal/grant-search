@@ -9,20 +9,15 @@ Read `plan.md` first, then this file. The rules for keeping it up to date are in
 ## Current status
 
 - **Phase:** 1B. The owner approved the 1B.2 search page. Step 1A.6 is live on [grant-search](https://github.com/bhagyapadwal/grant-search) and still needs a successful scheduled run. Local main tracks origin/main. The owner authorized the first push and no-cost workflow runs.
-- **In progress:** 1B.4 is implemented but unfinished pending a real browser restart check.
-- **Last finished step:** 1B.3, grant pages and a static 404. On 2026-12-31, after being asked to check the 1B.2 Professional list search page at computer and phone width, the owner replied "everything looks fine". Only `src/lib/grants.ts` accesses the current and archived snapshots for the website.
-- **Tests:** `npm run check` passed with 163 tests, zero Astro diagnostics and 698 pages built. The preview served matching HTML at all 694 grant URLs, Search, Saved and Upcoming. There are no archived records in this snapshot. Fixture tests cover closure, removal, return to open status and archive expiry.
-- **Verification limits:** Temporary DOM and storage stand-ins exercised the built controls on 485 open results and 209 federal forecasts, including blocked storage, removal, incomplete page data and California date changes. Forecasts matched the collector on three later dates. T3’s browser lacks system libraries and there is no project-local test browser. Persistence across a real restart, layout on computer and phone, and actual keyboard and screen reader use remain unverified.
+- **Last finished step:** 1B.4 Saved and upcoming grants. The owner confirmed on 2026-12-31 that saved grants survived a real browser restart. The owner reported overdue forecasts appearing first with a red "Closes today" on grants that never opened and chose to keep all visible forecasts with missed openings in their own section at the bottom. That change is implemented.
+- **Tests:** 168 tests passed, Astro reported zero diagnostics and 698 pages built. Fixture tests cover removal, closure and archive expiry. The built HTML had no countdowns on all 209 forecasts and kept them on all 451 dated open grants. The running preview matched the rebuilt Upcoming page and script, Search, Saved and two sample grant pages.
+- **Verification limits:** The built scripts ran with DOM stand-ins. The snapshot showed 160 expected or undated openings and 49 delayed on December 31, then 160 and 47 on January 1 as two deadlines passed. Bridge2AI moved to delayed on January 2. There is no project-local test browser. The revised layout on computer and phone and actual keyboard and screen reader use remain unverified.
 
 ## Next step
 
-Do step **1B.4 Saved and upcoming grants** in `plan.md`. The owner said to start it on 2026-12-31, after getting links to the finished 1B.3 pages, and asked for GPT to do it.
-
-Only the browser check below remains for 1B.4. Wait for the owner. Do not start 1B.5.
+Wait for the owner. Do not start 1B.5.
 
 ## Unfinished work
-
-**1B.4 Saved and upcoming grants.** Verify persistence in a real browser at the same preview address. The automated storage test reloads from a stand-in only.
 
 **1A.6 Run it every day.** Finish this before 1B.6. One check remains:
 
@@ -87,6 +82,8 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Store one localStorage entry per grant so a damaged entry does not block the others. Saved embeds the current and archived page summaries together to avoid a second request that could fail or return a different build. Only known pages get links.
 - Use the same forecast date rules in the collector and browser. Recheck on California date changes and keep date arithmetic for forecasts usable in browsers without Temporal.
 
+- On [Upcoming](http://127.0.0.1:4321/upcoming/), sort by opening date, undated last in the first section. Show missed openings most recent first and keep snapshot order for ties. Use the recalculated forecast label for both placement and wording so they change together at California midnight. Only open grants show a deadline countdown because forecasts cannot accept applications.
+
 ## Problems and lessons
 
 - On 2026-12-31, Claude Code ran `astro preview status` without the project-local exports. Going by Astro's code, that created or updated `~/.config/astro/config.json`, outside `grant`, with a notice date and Astro's default telemetry setting. That command's code sends no telemetry. With the owner's permission, the file was checked and deleted the same day. It held only those two values. The empty `~/.config/astro` folder was then removed too, also with permission. Use the exports for every Astro command, including `status` and `stop`.
@@ -103,8 +100,6 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Waiting on owner
 
-- **1B.4:** In a regular browser window, [save a grant](http://127.0.0.1:4321/grants/ca-193827/), quit the browser fully, reopen [Saved](http://127.0.0.1:4321/saved/) in the same profile, confirm the grant remains and choose Remove.
-- **1B.4 preview:** [Search](http://127.0.0.1:4321/) and [Upcoming](http://127.0.0.1:4321/upcoming/) have Save on each row. Open a forecast and use Back to Upcoming to return to the list.
 - **1A.6:** start the job by hand every day or two until the schedule works. The manual-run notification check passed.
 - **Before 1B.6:** choose a site name. The site uses "California Business Grant Finder" until then.
 
@@ -114,6 +109,7 @@ None.
 
 ## Session log
 
+- **2026-12-31, Codex:** Finished 1B.4 after the owner confirmed restart persistence. Reordered Upcoming, clarified missed dates on rows and grant pages and removed forecast countdowns. Left the preview running.
 - **2026-12-31, Codex:** Implemented 1B.4, fixed the initial forecast label type error by preserving the listing type, and checked the built scripts and existing preview. Awaiting the restart check. No data, mockup or dependency changes.
 - **2026-12-31, Claude Code (Opus 5.6):** Reviewed 1B.3. All 694 pages matched the saved data. Fixed the back link, which dropped the search, and raw timestamps on eight California pages.
 - **2026-12-31, Codex:** Completed 1B.3 and checked the built site. Left the existing [preview](http://127.0.0.1:4321/) running. Examples include [full details](http://127.0.0.1:4321/grants/ca-193827/), [missing amount](http://127.0.0.1:4321/grants/ca-195684/), [loan](http://127.0.0.1:4321/grants/ca-1848/), [forecast](http://127.0.0.1:4321/grants/fed-359142/) and [long title](http://127.0.0.1:4321/grants/fed-357288/).

@@ -1,7 +1,7 @@
 ---
 import type { InferGetStaticPropsType } from "astro";
 import Site from "../../layouts/Site.astro";
-import { calendarLabels, californiaToday, deadlineNote, deadlineTiming, forecastLabel, forecastNames, sourceDates } from "../../lib/dates";
+import { calendarLabels, californiaToday, deadlineNote, deadlineTiming, forecastLabel, forecastNames, forecastOpening, sourceDates } from "../../lib/dates";
 import { grantPages } from "../../lib/grants";
 import { award, fundingNames } from "../../lib/search";
 import "../../styles/grant.css";
@@ -20,6 +20,7 @@ const label = "status" in record && record.status === "upcoming"
   ? forecastLabel(record.opens, date, record.sourceUpdated, today) : null;
 const grant = "status" in record && !timing?.closed && (record.status === "open" || label) ? record : null;
 const upcoming = grant?.status === "upcoming";
+const opening = upcoming ? forecastOpening(grant.opens, grant.opensNote, label) : null;
 const removed = "reason" in record ? record.reason === "removed" : !grant && !timing?.closed;
 const status = removed ? "This grant is no longer listed."
   : date ? `This grant closed on ${calendarLabels(date).full}.` : "This grant closed.";
@@ -50,7 +51,7 @@ const portals = { california: "California Grants Portal", federal: "Grants.gov" 
       <dd>
         {date ? calendarLabels(date).full : grant.deadline.kind === "ongoing" ? "Ongoing"
           : upcoming ? "Not announced" : "Deadline not listed"}
-        {timing && <small id="relative" class:list={[{ urgent: timing.urgent }]}>{timing.relative}</small>}
+        {!upcoming && timing && <small id="relative" class:list={[{ urgent: timing.urgent }]}>{timing.relative}</small>}
         {grant.deadline.kind === "ongoing" && <small>No fixed deadline</small>}
       </dd>
     </div>
@@ -61,8 +62,8 @@ const portals = { california: "California Grants Portal", federal: "Grants.gov" 
         {percentage && `, ${percentage}`}</dd>
     </div>
     <div>
-      <dt>{upcoming ? "Expected opening" : "Opened"}</dt>
-      <dd>{grant.opens ? calendarLabels(grant.opens).full : grant.opensNote || (upcoming ? "Not announced" : "Not listed")}</dd>
+      <dt id="opening-label">{opening ? opening.heading : "Opened"}</dt>
+      <dd id="opening-date">{opening ? opening.value : grant.opens ? calendarLabels(grant.opens).full : grant.opensNote || "Not listed"}</dd>
     </div>
   </dl>}
   <div class="grant-page">

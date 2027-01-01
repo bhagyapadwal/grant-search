@@ -89,11 +89,22 @@ function compareListings(a: Listing, b: Listing, sort: string): number {
 }
 
 export function upcomingListings<T extends Listing>(grants: T[], today: string) {
-  return grants.flatMap<T>(grant => {
-    if (grant.status !== "upcoming") return [];
+  const upcoming: T[] = [];
+  const delayed: T[] = [];
+  for (const grant of grants) {
+    if (grant.status !== "upcoming") continue;
     const label = forecastLabel(grant.opens, grant.deadline.date, grant.sourceUpdated, today);
-    return label ? [{ ...grant, forecastLabel: label }] : [];
-  }).sort((a, b) => compareListings(a, b, "deadline"));
+    if (!label) continue;
+    const section = label === "may-be-delayed" ? delayed : upcoming;
+    section.push({ ...grant, forecastLabel: label });
+  }
+  upcoming.sort((a, b) => {
+    if (a.opens && b.opens) return compareDays(a.opens, b.opens);
+    return Number(!a.opens) - Number(!b.opens);
+  });
+  // Only a dated opening can have passed.
+  delayed.sort((a, b) => compareDays(b.opens!, a.opens!));
+  return { upcoming, delayed };
 }
 
 export function findListings(grants: Listing[], search: Search, today: string, index: SearchIndex) {
