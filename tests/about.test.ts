@@ -17,5 +17,6 @@ test("About identifies both sources, shows their freshness and explains browser 
   else expect(html).toMatch(/id="warning"[^>]+hidden/);
   expect(html).toContain("browser stores its ID, title and deadline");
   expect(html).toContain("Search words and filters appear in the");
+  expect(html.replace(/\s+/g, " ")).toContain("Our host, Cloudflare, receives your IP address and the page addresses you open, including any search words and filters in them.");
   expect(html).toContain("No government agency runs it.");
 });

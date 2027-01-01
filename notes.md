@@ -59,7 +59,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 - Only the final step gets the two secrets. Create a missing Pages project only on HTTP 404 with Wrangler’s project error 8000007. Verify exact subdomain and production branch every time before uploading `dist/`. A [random suffix](https://developers.cloudflare.com/pages/get-started/direct-upload/) leaves an empty project. Stop and ask the owner. Suppress Wrangler output, logs and metrics. Wrangler 4.177.0 can exit zero before confirmation, so check for a new successful production deployment and block uploads while one is active.
 - [Pages defaults](https://developers.cloudflare.com/pages/configuration/serving-pages/) serve directory indexes, static JSON and the root `404.html` with status 404 for missing paths. Normal JSON requests revalidate via ETag and zero max-age. No custom headers needed.
 - Above federal eligibility notes, on grant pages and in Eligibility disclosures, say “Grants.gov lists this as open to businesses or to any applicant. The agency adds these notes:” (owner approved 2026-12-31). Most federal notes name only extra applicant types. The sentence holds because the daily job requests only codes 22, 23 and 99. Recheck it if those codes change.
-- Keep “scheduled” because runs can be late or missed. About accurately describes local search and storage. Even without analytics, Cloudflare processes [IP addresses](https://www.cloudflare.com/privacypolicy/) and [requested URLs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/), including queries on reload or shared links. No claim about retention.
+- Keep “scheduled” because runs can be late or missed. About accurately describes local search and storage. Even without analytics, Cloudflare processes [IP addresses](https://www.cloudflare.com/privacypolicy/) and [requested URLs](https://developers.cloudflare.com/logs/logpush/logpush-job/datasets/zone/http_requests/), including queries on reload or shared links. The owner approved the sentence on About that says so. No claim about retention. Recheck it if analytics or the host changes.
 - Use `*.pw.ts` to separate browser tests from Vitest. Check 1280×800 and 375×812 with a keyboard, axe and screenshots. Speed tests disable caching and use 400 kbps down, 200 kbps up and 400 ms latency. Use real grants and advance the browser clock for closure because the archive is empty.
 - Skip links bypass navigation and filters. Identify the grant in eligibility disclosures, match saved button labels to the visible state and use level-two headings for ungrouped results.
 - Use Astro's default static build and empty folder placeholders to keep the layout in Git without starting later steps. The sample test checks the required Node major version.
@@ -114,8 +114,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 ## Waiting on owner
 
 - **After deployment**, open [California Business Grant Finder](https://cabusinessgrants.pages.dev/) on a computer and phone. Confirm it looks right on both and typing in search feels quick on the phone.
-- **Privacy wording** on [About](http://127.0.0.1:4321/about/) is unchanged. The proposed addition for approval is “Our host, Cloudflare, receives your IP address and the page addresses you open, including any search words and filters in them.”
-- **Own domain:** on 2027-01-01 the owner asked about using a name.com domain. Cloudflare Pages can keep hosting. A subdomain such as `www` needs only a CNAME record at name.com. The bare domain needs its nameservers moved to Cloudflare. Waiting for the domain name and the choice.
+- **Own domain (optional):** the owner can get a name.com domain free for one year only. Advised staying on the free address through 1B.7 and claiming a domain only if they will pay to renew it, because a lapsed domain breaks links and could be bought by someone else. Cloudflare can keep hosting either way. Saved grants do not carry over to a new address.
 
 ## Parked ideas
 
@@ -124,6 +123,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2027-01-01, Claude:** Added the owner-approved Cloudflare sentence to About and published it.
 - **2027-01-01, Claude:** Reviewed `d1c71a4` line by line, confirmed `queue: max` in GitHub’s docs and error 8000007 in Wrangler’s source, reran the checks, pushed main and verified the live site.
 - **2027-01-01, Codex** prepared and tested 1B.6 locally with fake Pages responses. Left the preview running and the approved site text unchanged.
 - **2027-01-01, Claude:** Confirmed the first scheduled run and finished 1A.6. Rebased local main onto the new data, which changed local commit IDs. All 174 tests and the 14 page tests passed with it. The speed tests were not rerun because no code changed. Two archived pages showed the right wording.
