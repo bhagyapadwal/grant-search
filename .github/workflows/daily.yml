@@ -3,6 +3,8 @@ name: Daily grant update
 on:
   schedule:
     - cron: '23 13 * * *'
+    - cron: '7 22 * * *'
+    - cron: '37 1 * * *'
   workflow_dispatch:
     inputs:
       force:
