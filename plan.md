@@ -523,7 +523,8 @@ Add a GitHub Actions workflow with a daily schedule and a manual button. Schedul
 - **Design:** "2. Professional list" in `frontend_design.html`. Filters stay at the side, and grants run as rows in deadline order. The file is a mockup to follow for looks, not code or data to reuse as is.
 - **Colours:** the ones in that design. The owner named no others to use or avoid.
 - **Example websites:** none given.
-- **Site name and logo:** not chosen yet. Use "California Business Grant Finder" as plain text until the owner picks a name before 1B.6.
+- **Site name and logo:** "California Business Grant Finder", shown as plain text (chosen by the owner on 2026-12-31). No logo has been chosen.
+- **Web address:** `cabusinessgrants.pages.dev`, so the Cloudflare Pages project name is `cabusinessgrants` (chosen by the owner on 2026-12-31). If it is taken, ask the owner before using another.
 
 Whatever the style, keep text easy to read and meet the accessibility rules in 1B.5. Never copy another site's logo, images or text.
 
