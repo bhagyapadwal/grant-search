@@ -4,9 +4,7 @@ on:
   # Subject to change: GitHub Actions runs this schedule. It skipped the December 31, 2026 run
   # and started the January 1, 2027 run hours late. Only the owner edits these times.
   schedule:
-    - cron: '23 13 * * *'
-    - cron: '7 22 * * *'
-    - cron: '37 1 * * *'
+        - cron: '23 13-23,0-1 * * *'
   workflow_dispatch:
     inputs:
       force:
