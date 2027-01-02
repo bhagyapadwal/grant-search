@@ -46,10 +46,21 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '26.x'
-      - run: npm ci --no-fund
+
+      # The schedule tries every hour because GitHub skips or delays runs. Once the live site
+      # shows today's update, later tries skip every step below. Runs started by hand never skip.
+      - name: Check whether today's update is already live
+        id: today
+        if: github.event_name == 'schedule'
+        run: node scripts/updated-today.ts | tee -a "$GITHUB_OUTPUT"
+
+      - name: Install packages
+        if: steps.today.outputs.done != 'true'
+        run: npm ci --no-fund
 
       - name: Collect grants
         id: ingest
+        if: steps.today.outputs.done != 'true'
         # A source failure still leaves validated updates from the healthy source.
         continue-on-error: true
         env:
@@ -62,6 +73,7 @@ jobs:
           fi
 
       - name: Pull latest code and check the update
+        if: steps.today.outputs.done != 'true'
         run: |
           base=$(git rev-parse HEAD)
           git pull --rebase --autostash origin main
@@ -73,6 +85,7 @@ jobs:
 
       - name: Publish changed data
         id: publish
+        if: steps.today.outputs.done != 'true'
         run: |
           git add -- data/grants.json data/archive.json
           if git diff --cached --quiet; then
