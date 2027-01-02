@@ -1,12 +1,12 @@
 {
   "sources": {
     "california": {
-      "lastUpdated": "2027-01-01T20:53:59.427Z",
+      "lastUpdated": "2027-01-02T00:23:08.824Z",
       "count": 27,
       "tableSize": 2072
     },
     "federal": {
-      "lastUpdated": "2027-01-01T20:53:59.427Z",
+      "lastUpdated": "2027-01-02T00:23:08.824Z",
       "count": 795
     }
   },
