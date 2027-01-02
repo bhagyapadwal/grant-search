@@ -227,3 +227,23 @@ for (const file of ["grant-list", "grant-search"]) {
     }
   });
 }
+
+test("the security policy blocks injected scripts and nothing the pages need", async ({ page }) => {
+  const blocked: string[] = [];
+  await page.exposeFunction("reportBlocked", (rule: string) => blocked.push(rule));
+  await page.addInitScript(() => document.addEventListener("securitypolicyviolation", event =>
+    (window as unknown as { reportBlocked(rule: string): void }).reportBlocked(
+      event.effectiveDirective + " " + event.blockedURI + " " + location.pathname)));
+  for (const path of ["/?q=water", "/upcoming/", "/saved/", "/about/", grantPath(dated.id), "/missing/"]) {
+    const response = await page.goto(path, { waitUntil: "networkidle" });
+    expect(response!.headers()["content-security-policy"], path).toContain("default-src 'self'");
+  }
+  expect(blocked).toEqual([]);
+  await page.evaluate(() => {
+    const script = document.createElement("script");
+    script.textContent = "document.title = 'injected'";
+    document.body.append(script);
+  });
+  await expect.poll(() => blocked).toEqual(["script-src-elem inline /missing/"]);
+  await expect(page).not.toHaveTitle("injected");
+});

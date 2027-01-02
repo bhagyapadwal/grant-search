@@ -1,6 +1,8 @@
-# Cloudflare Pages reads this file. Keep other sites from showing ours inside their pages.
+# Cloudflare Pages reads this file. Keep other sites from showing ours inside their pages,
+# and load only our own files. Allow any outside tool here before adding it to the site.
 /*
   X-Frame-Options: DENY
+  Content-Security-Policy: default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 
 # These filenames change whenever their contents do, so browsers can keep them.
 /_astro/*
