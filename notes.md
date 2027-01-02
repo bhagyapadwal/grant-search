@@ -21,10 +21,10 @@ Finish 1B.6: see “Unfinished work” and “Waiting on owner”. Every push to
 
 ## Unfinished work
 
-- Confirm that the next [daily run](https://github.com/bhagyapadwal/grant-search/actions/workflows/daily.yml) deploys and changes the public update dates. None has run since the first deployment.
+- Partly done: a daily update reaches the live site by itself. The owner started a [daily run](https://github.com/bhagyapadwal/grant-search/actions/runs/53222342015) by hand on 2027-01-01 at 4:22 p.m. It published `97798db` and deployed it in under two minutes, and the live `grant-list.json` update time moved from 12:53 p.m. to 4:23 p.m. Only the update times changed, not the listings. Still to confirm: a run started by the schedule does the same. None has started since the first deployment.
 - Done: a failed build leaves the live site unchanged. With the owner’s approval, a deliberately failing test was pushed on 2027-01-01. The [run](https://github.com/bhagyapadwal/grant-search/actions/runs/53218339628) failed at `npm run check` and skipped the upload. A marker file never appeared, all 711 live files stayed identical and the site kept answering. The change was reverted (`d9677f9`) and the next deployment passed.
 - Done: a code change deploys itself. The [About change](https://github.com/bhagyapadwal/grant-search/actions/runs/53214297908) (`81f6f09`) went live about a minute after the push on 2027-01-01, and the live page matched the local build.
-- Keep watching the schedule. GitHub started no run for the 5:17 a.m. slot on December 31, and the January 1 run began 7.5 hours after its 5:23 a.m. slot, 46 minutes after the owner added the 2:07 p.m. and 5:37 p.m. backups. Which slot it served is not shown publicly. The 2:07 p.m. run had not started by 2:24 p.m. If whole days are missed, ask the owner about a free Cloudflare timer that starts the workflow.
+- Keep watching the schedule. GitHub started no run for the 5:17 a.m. slot on December 31, and the January 1 run began 7.5 hours after its 5:23 a.m. slot, 46 minutes after the owner added the 2:07 p.m. and 5:37 p.m. backups. Which slot it served is not shown publicly. On January 1, neither the 2:07 p.m. nor the 5:37 p.m. run had started by 6:10 p.m. If whole days are missed, ask the owner about a free Cloudflare timer that starts the workflow.
 
 ## How to run
 
@@ -125,6 +125,7 @@ Use `npm run ingest:dry` locally for checks and samples without saving. The work
 
 ## Session log
 
+- **2027-01-01, Claude:** Confirmed that the owner's manual daily run updated the live site without an upload by hand. Pulled the new data. No code changes.
 - **2027-01-01, Claude:** Added the owner-approved security policy. All 188 tests, 16 quality tests and 12 speed tests passed, with load times within 0.1 seconds of before.
 - **2027-01-01, Claude:** Found that the history was rewritten locally and on GitHub at 3:11 p.m. to drop co-author lines, with identical files. I did not do it, so it was probably the owner. Updated the commit IDs in these notes. Older GitHub runs still show the old IDs. Add no attribution lines to commits.
 - **2027-01-01, Claude:** Added `public/_headers`. In Cloudflare’s local simulator, both rules applied, another page could not embed the site, a copy without the rule could be embedded, and all 14 quality tests passed. The owner then approved the upload, and both rules are confirmed on the live site.
